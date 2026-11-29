@@ -364,6 +364,96 @@ export const en: Dictionary = {
         },
       ],
     },
+    tipCalculator: {
+      title: "Tip Calculator — AppKitX",
+      metaDescription:
+        "Free tip calculator: add a tip to any bill, choose a 10–25% preset or a custom rate, and split the total between any number of people. Runs in your browser.",
+      name: "Tip Calculator",
+      description:
+        "Work out the tip, the total bill, and each person's share — with preset percentages or any custom rate.",
+      cardDescription:
+        "Add a tip and split the total between any number of people.",
+      keywords: [
+        "tip calculator",
+        "tip",
+        "gratuity",
+        "bill split",
+        "split bill",
+        "restaurant tip",
+        "service tip",
+        "percentage tip",
+        "how much to tip",
+        "tip per person",
+      ],
+      billLabel: "Bill amount",
+      billHint: "Enter the bill before tip. Amounts use the bill's currency.",
+      tipLabel: "Tip percentage",
+      tipHint: "Choose a preset or enter any custom rate, including decimals.",
+      presetsLabel: "Quick tips",
+      presetLabel: "{percent}%",
+      peopleLabel: "Number of people",
+      peopleHint: "A whole number, 1 or more.",
+      resultLabel: "Total per person",
+      resultSingleLabel: "Total for one person",
+      resultCaption: "Tip included and split evenly between {count} people.",
+      resultSingleCaption: "One person pays the full bill plus tip.",
+      emptyCaption: "Enter a bill amount to see the total per person.",
+      breakdownHeading: "Breakdown",
+      billRow: "Bill",
+      tipRow: "Tip ({percent}%)",
+      totalRow: "Total",
+      peopleRow: "People",
+      roundingNote:
+        "Amounts are shown to two decimals. The per-person share is rounded for display, so multiplying it by the party size can differ from the total by one cent.",
+      privacyTitle: "Calculated locally",
+      privacyBody:
+        "The bill, tip, and party size stay in this browser. Nothing is sent to a server or stored.",
+      errors: {
+        billRequired: "Enter a bill amount.",
+        billNegative: "The bill amount cannot be negative.",
+        tipRequired: "Enter a tip percentage.",
+        tipNegative: "The tip percentage cannot be negative.",
+        peopleRequired: "Enter the number of people.",
+        peopleInvalid: "Enter a whole number of people.",
+        peopleFractional: "Enter a whole number of people, not a fraction.",
+        peopleRange: "There must be at least one person.",
+        peopleTooLarge: "That number of people is too large.",
+        tooLarge:
+          "These values are too large to calculate. Enter a smaller bill or tip.",
+      },
+      sections: [
+        {
+          heading: "How it works",
+          paragraphs: [
+            "Enter the bill, choose or type the tip percentage, and set how many people share it. The calculator shows the tip, the total, and the total per person.",
+            "After the first calculation, changing any valid input updates the result immediately. The Calculate button checks the form and marks anything that needs fixing.",
+          ],
+        },
+        {
+          heading: "Rounding",
+          paragraphs: [
+            "The tip is `bill × percentage ÷ 100`, the total is `bill + tip`, and the per-person share is `total ÷ people`. Full precision is kept until the moment it is displayed.",
+            "Amounts are shown to two decimals. The per-person share is rounded for display only, so multiplying the shown share by the party size can differ from the shown total by one cent. The tip and total are never added up from rounded parts.",
+          ],
+        },
+        {
+          heading: "Splitting and currency",
+          paragraphs: [
+            "When the party size is one, the result shows the full total without implying a split. With more people, the total is divided evenly, regardless of what each person ordered.",
+            "There is no currency selector and no exchange-rate lookup: amounts are plain numbers in the bill's currency. Use the [percentage calculator](/percentage-calculator) to work out a percentage without a bill, or the [discount calculator](/discount-calculator) to take a percentage off a price.",
+          ],
+        },
+        {
+          heading: "Assumptions and edge cases",
+          items: [
+            "The bill may be zero; the tip can be zero or a decimal; the party size must be a whole number of at least one.",
+            "Negative bills or tips and fractional party sizes are rejected instead of being silently adjusted.",
+            "Very large values are rejected if the result would no longer be a finite number.",
+            "Nothing is saved, so a new bill starts from an empty form.",
+          ],
+        },
+      ],
+    },
     loanCalculator: {
       title: "Loan Calculator — AppKitX",
       metaDescription:

@@ -1,0 +1,580 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import usersIcon from "lucide-static/icons/users.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+import { interpolate } from "../i18n/interpolate";
+import {
+  TIP_DEFAULT_PEOPLE,
+  TIP_DEFAULT_PERCENT,
+  TIP_PRESETS,
+} from "../lib/tip";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.tipCalculator;
+const localeMeta = getLocale(locale);
+
+/*
+ * Strings for the client script — JSON-safe slice of the dictionary plus
+ * the locale's Intl formatting locale (calculation stays locale-free).
+ */
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+  intlLocale: localeMeta.intlLocale,
+};
+---
+
+<div data-tip-calculator data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-tip-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <div class="space-y-5">
+        <div>
+          <label for="tip-input-bill" class="text-label text-text-primary">
+            {tool.billLabel}
+          </label>
+          <input
+            id="tip-input-bill"
+            name="bill"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="tip-hint-bill tip-error-bill"
+            data-input-bill
+          />
+          <p id="tip-hint-bill" class="mt-1 text-caption text-text-muted">
+            {tool.billHint}
+          </p>
+          <p
+            id="tip-error-bill"
+            class="field-error mt-1"
+            hidden
+            data-error-bill
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-bill></span>
+          </p>
+        </div>
+
+        <div>
+          <label for="tip-input-percent" class="text-label text-text-primary">
+            {tool.tipLabel}
+          </label>
+          <input
+            id="tip-input-percent"
+            name="percent"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            value={TIP_DEFAULT_PERCENT}
+            aria-describedby="tip-hint-percent tip-error-percent"
+            data-input-percent
+          />
+          <p id="tip-hint-percent" class="mt-1 text-caption text-text-muted">
+            {tool.tipHint}
+          </p>
+          <p
+            id="tip-error-percent"
+            class="field-error mt-1"
+            hidden
+            data-error-percent
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-percent></span>
+          </p>
+
+          <fieldset class="mt-3 min-w-0">
+            <legend class="text-caption text-text-secondary">
+              {tool.presetsLabel}
+            </legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {TIP_PRESETS.map((preset) => (
+                <button
+                  type="button"
+                  class="btn btn-secondary h-11 min-w-14 px-3 font-mono tabular-nums aria-pressed:border-accent aria-pressed:bg-accent-subtle aria-pressed:text-accent"
+                  data-tip-preset={preset}
+                  aria-pressed={
+                    preset === TIP_DEFAULT_PERCENT ? "true" : "false"
+                  }
+                >
+                  {interpolate(tool.presetLabel, { percent: preset })}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+
+        <div>
+          <label for="tip-input-people" class="text-label text-text-primary">
+            {tool.peopleLabel}
+          </label>
+          <input
+            id="tip-input-people"
+            name="people"
+            type="number"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            class="input mt-2 font-mono tabular-nums"
+            value={TIP_DEFAULT_PEOPLE}
+            aria-describedby="tip-hint-people tip-error-people"
+            data-input-people
+          />
+          <p id="tip-hint-people" class="mt-1 text-caption text-text-muted">
+            {tool.peopleHint}
+          </p>
+          <p
+            id="tip-error-people"
+            class="field-error mt-1"
+            hidden
+            data-error-people
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-people></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button type="submit" class="btn btn-primary w-full">
+          {t.calculator.calculate}
+        </button>
+        <button type="button" class="btn btn-secondary mt-3 w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+
+      <div
+        class="mt-4 flex items-start gap-2 rounded-lg bg-error-subtle p-4 text-small text-error"
+        role="alert"
+        hidden
+        data-form-error
+      >
+        <span
+          class="mt-0.5 h-5 w-5 shrink-0 [&_svg]:h-5 [&_svg]:w-5"
+          aria-hidden="true"
+          set:html={alertIcon}
+        />
+        <p data-form-error-text></p>
+      </div>
+    </div>
+  </form>
+
+  <div
+    class="mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase" data-result-label>
+      {tool.resultLabel}
+    </p>
+    <p
+      class="mt-2 font-mono text-mono-result tabular-nums text-text-disabled"
+      data-per-person
+    >
+      —
+    </p>
+    <p class="mt-2 text-caption text-text-secondary" data-result-caption>
+      {tool.emptyCaption}
+    </p>
+
+    <div class="mt-5 border-t border-accent-subtle-border pt-4">
+      <h2 class="text-label text-text-primary">{tool.breakdownHeading}</h2>
+      <dl class="mt-3 space-y-2 text-small">
+        <div class="flex items-baseline justify-between gap-4">
+          <dt class="text-text-secondary">{tool.billRow}</dt>
+          <dd
+            class="font-mono tabular-nums text-text-disabled"
+            data-breakdown-bill
+          >
+            —
+          </dd>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <dt class="text-text-secondary" data-breakdown-tip-label>
+            {interpolate(tool.tipRow, { percent: TIP_DEFAULT_PERCENT })}
+          </dt>
+          <dd
+            class="font-mono tabular-nums text-text-disabled"
+            data-breakdown-tip
+          >
+            —
+          </dd>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <dt class="text-text-secondary">{tool.totalRow}</dt>
+          <dd
+            class="font-mono tabular-nums text-text-disabled"
+            data-breakdown-total
+          >
+            —
+          </dd>
+        </div>
+        <div class="flex items-baseline justify-between gap-4">
+          <dt class="flex items-center gap-1.5 text-text-secondary">
+            <span
+              class="h-4 w-4 [&_svg]:h-4 [&_svg]:w-4"
+              aria-hidden="true"
+              set:html={usersIcon}
+            />
+            {tool.peopleRow}
+          </dt>
+          <dd
+            class="font-mono tabular-nums text-text-disabled"
+            data-breakdown-people
+          >
+            —
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <p class="mt-4 text-caption text-text-muted">{tool.roundingNote}</p>
+  </div>
+
+  <div class="mt-4 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    calculateTip,
+    formatTipAmount,
+    formatTipPercent,
+    parsePeopleInput,
+  } from "../lib/tip";
+  import { parseLocaleNumber } from "../lib/number-input";
+  import { interpolate } from "../i18n/interpolate";
+  import type {
+    CalculatorStrings,
+    TipCalculatorToolStrings,
+  } from "../i18n/dictionary";
+
+  const root = document.querySelector<HTMLElement>("[data-tip-calculator]");
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: TipCalculatorToolStrings;
+      intlLocale: string;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Tip calculator: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-tip-form]");
+    const billInput = requireEl<HTMLInputElement>("[data-input-bill]");
+    const percentInput = requireEl<HTMLInputElement>("[data-input-percent]");
+    const peopleInput = requireEl<HTMLInputElement>("[data-input-people]");
+    const billError = requireEl<HTMLElement>("[data-error-bill]");
+    const billErrorText = requireEl<HTMLElement>("[data-error-text-bill]");
+    const percentError = requireEl<HTMLElement>("[data-error-percent]");
+    const percentErrorText = requireEl<HTMLElement>(
+      "[data-error-text-percent]",
+    );
+    const peopleError = requireEl<HTMLElement>("[data-error-people]");
+    const peopleErrorText = requireEl<HTMLElement>("[data-error-text-people]");
+    const formError = requireEl<HTMLElement>("[data-form-error]");
+    const formErrorText = requireEl<HTMLElement>("[data-form-error-text]");
+    const resultLabel = requireEl<HTMLElement>("[data-result-label]");
+    const perPersonEl = requireEl<HTMLElement>("[data-per-person]");
+    const resultCaption = requireEl<HTMLElement>("[data-result-caption]");
+    const breakdownBill = requireEl<HTMLElement>("[data-breakdown-bill]");
+    const breakdownTip = requireEl<HTMLElement>("[data-breakdown-tip]");
+    const breakdownTipLabel = requireEl<HTMLElement>(
+      "[data-breakdown-tip-label]",
+    );
+    const breakdownTotal = requireEl<HTMLElement>("[data-breakdown-total]");
+    const breakdownPeople = requireEl<HTMLElement>("[data-breakdown-people]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+    const presetButtons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-tip-preset]"),
+    );
+
+    const intlLocale = i18n.intlLocale;
+    const tool = i18n.tool;
+
+    interface FieldMessages {
+      bill?: string;
+      percent?: string;
+      people?: string;
+    }
+
+    interface Values {
+      bill: number;
+      percent: number;
+      people: number;
+    }
+
+    const fieldRefs = {
+      bill: {
+        input: billInput,
+        wrap: billError,
+        text: billErrorText,
+      },
+      percent: {
+        input: percentInput,
+        wrap: percentError,
+        text: percentErrorText,
+      },
+      people: {
+        input: peopleInput,
+        wrap: peopleError,
+        text: peopleErrorText,
+      },
+    } as const;
+
+    type FieldName = keyof typeof fieldRefs;
+
+    const clearField = (name: FieldName): void => {
+      const refs = fieldRefs[name];
+      refs.wrap.hidden = true;
+      refs.text.textContent = "";
+      refs.input.removeAttribute("aria-invalid");
+    };
+
+    const clearAllErrors = (): void => {
+      for (const name of Object.keys(fieldRefs) as FieldName[]) {
+        clearField(name);
+      }
+      formError.hidden = true;
+      formErrorText.textContent = "";
+    };
+
+    const showField = (name: FieldName, message: string): void => {
+      const refs = fieldRefs[name];
+      refs.wrap.hidden = false;
+      refs.text.textContent = message;
+      refs.input.setAttribute("aria-invalid", "true");
+    };
+
+    const showFormError = (message: string): void => {
+      formError.hidden = false;
+      formErrorText.textContent = message;
+    };
+
+    /* Parse and range-check every field. Messages are returned, not shown. */
+    const readValues = (): { values?: Values; messages: FieldMessages } => {
+      const messages: FieldMessages = {};
+      let bill = 0;
+      let percent = 0;
+      let people = 0;
+
+      if (billInput.value.trim() === "") {
+        messages.bill = tool.errors.billRequired;
+      } else {
+        const parsed = parseLocaleNumber(billInput.value, intlLocale);
+        if (!parsed.ok) {
+          messages.bill =
+            parsed.issue === "ambiguous"
+              ? i18n.calculator.ambiguousNumber
+              : i18n.calculator.invalidNumber;
+        } else if (parsed.value < 0) {
+          messages.bill = tool.errors.billNegative;
+        } else {
+          bill = parsed.value;
+        }
+      }
+
+      if (percentInput.value.trim() === "") {
+        messages.percent = tool.errors.tipRequired;
+      } else {
+        const parsed = parseLocaleNumber(percentInput.value, intlLocale);
+        if (!parsed.ok) {
+          messages.percent =
+            parsed.issue === "ambiguous"
+              ? i18n.calculator.ambiguousNumber
+              : i18n.calculator.invalidNumber;
+        } else if (parsed.value < 0) {
+          messages.percent = tool.errors.tipNegative;
+        } else {
+          percent = parsed.value;
+        }
+      }
+
+      const parsedPeople = parsePeopleInput(peopleInput.value);
+      if (!parsedPeople.ok) {
+        messages.people =
+          parsedPeople.issue === "empty"
+            ? tool.errors.peopleRequired
+            : parsedPeople.issue === "fractional"
+              ? tool.errors.peopleFractional
+              : parsedPeople.issue === "range"
+                ? tool.errors.peopleRange
+                : parsedPeople.issue === "tooLarge"
+                  ? tool.errors.peopleTooLarge
+                  : tool.errors.peopleInvalid;
+      } else {
+        people = parsedPeople.value;
+      }
+
+      if (Object.keys(messages).length > 0) return { messages };
+      return { values: { bill, percent, people }, messages };
+    };
+
+    const setValue = (el: HTMLElement, text: string): void => {
+      el.textContent = text;
+      el.classList.replace("text-text-disabled", "text-text-primary");
+    };
+
+    const clearResult = (): void => {
+      resultLabel.textContent = tool.resultLabel;
+      perPersonEl.textContent = "—";
+      perPersonEl.classList.replace("text-text-primary", "text-text-disabled");
+      resultCaption.textContent = tool.emptyCaption;
+      for (const el of [
+        breakdownBill,
+        breakdownTip,
+        breakdownTotal,
+        breakdownPeople,
+      ]) {
+        el.textContent = "—";
+        el.classList.replace("text-text-primary", "text-text-disabled");
+      }
+      const parsedPercent = parseLocaleNumber(percentInput.value, intlLocale);
+      breakdownTipLabel.textContent = interpolate(tool.tipRow, {
+        percent: formatTipPercent(
+          parsedPercent.ok ? parsedPercent.value : 0,
+          intlLocale,
+        ),
+      });
+      formError.hidden = true;
+      formErrorText.textContent = "";
+    };
+
+    const updatePresets = (): void => {
+      const parsed = parseLocaleNumber(percentInput.value, intlLocale);
+      const current = parsed.ok ? parsed.value : null;
+      for (const button of presetButtons) {
+        const preset = Number(button.dataset.tipPreset);
+        button.setAttribute(
+          "aria-pressed",
+          current === preset ? "true" : "false",
+        );
+      }
+    };
+
+    const renderResult = (values: Values): boolean => {
+      const result = calculateTip(values.bill, values.percent, values.people);
+      if (result === null) {
+        clearResult();
+        showFormError(tool.errors.tooLarge);
+        return false;
+      }
+
+      const single = values.people === 1;
+      resultLabel.textContent = single
+        ? tool.resultSingleLabel
+        : tool.resultLabel;
+      setValue(perPersonEl, formatTipAmount(result.perPerson, intlLocale));
+      resultCaption.textContent = single
+        ? tool.resultSingleCaption
+        : interpolate(tool.resultCaption, {
+            count: values.people.toLocaleString(intlLocale),
+          });
+
+      setValue(breakdownBill, formatTipAmount(values.bill, intlLocale));
+      setValue(breakdownTip, formatTipAmount(result.tipAmount, intlLocale));
+      breakdownTipLabel.textContent = interpolate(tool.tipRow, {
+        percent: formatTipPercent(values.percent, intlLocale),
+      });
+      setValue(breakdownTotal, formatTipAmount(result.totalAmount, intlLocale));
+      setValue(breakdownPeople, values.people.toLocaleString(intlLocale));
+
+      formError.hidden = true;
+      formErrorText.textContent = "";
+      return true;
+    };
+
+    /* Live recalculation: valid input updates results; invalid clears them. */
+    const recalculate = (): void => {
+      const { values } = readValues();
+      if (!values) {
+        clearResult();
+        return;
+      }
+      renderResult(values);
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearAllErrors();
+
+      const { values, messages } = readValues();
+      if (!values) {
+        for (const name of ["bill", "percent", "people"] as FieldName[]) {
+          const message = messages[name];
+          if (message) showField(name, message);
+        }
+        const first = (["bill", "percent", "people"] as FieldName[]).find(
+          (name) => messages[name] !== undefined,
+        );
+        if (first) fieldRefs[first].input.focus();
+        clearResult();
+        return;
+      }
+
+      renderResult(values);
+    });
+
+    for (const name of ["bill", "percent", "people"] as FieldName[]) {
+      const refs = fieldRefs[name];
+      refs.input.addEventListener("input", () => {
+        clearField(name);
+        formError.hidden = true;
+        formErrorText.textContent = "";
+        if (name === "percent") updatePresets();
+        recalculate();
+      });
+    }
+
+    for (const button of presetButtons) {
+      button.addEventListener("click", () => {
+        percentInput.value = String(button.dataset.tipPreset ?? "");
+        clearField("percent");
+        formError.hidden = true;
+        formErrorText.textContent = "";
+        updatePresets();
+        recalculate();
+        percentInput.focus();
+      });
+    }
+
+    resetButton.addEventListener("click", () => {
+      form.reset();
+      clearAllErrors();
+      clearResult();
+      updatePresets();
+      billInput.focus();
+    });
+
+    updatePresets();
+    clearResult();
+  }
+</script>

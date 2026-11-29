@@ -100,7 +100,7 @@ test("arrow keys wrap through results and Enter activates the selection", async 
   await page.goto("/");
   await openWithShortcut(page);
 
-  await expect(page.getByRole("option")).toHaveCount(23);
+  await expect(page.getByRole("option")).toHaveCount(24);
 
   await page.keyboard.press("ArrowDown");
   await expect(searchInput(page)).toHaveAttribute(
@@ -115,7 +115,7 @@ test("arrow keys wrap through results and Enter activates the selection", async 
   await page.keyboard.press("ArrowUp");
   await expect(searchInput(page)).toHaveAttribute(
     "aria-activedescendant",
-    "search-option-22",
+    "search-option-23",
   );
 
   await page.keyboard.press("ArrowDown");
@@ -146,7 +146,7 @@ test("typing filters results and shows the empty state", async ({ page }) => {
   await expect(searchInput(page)).toHaveAttribute("aria-expanded", "false");
 
   await searchInput(page).fill("");
-  await expect(page.getByRole("option")).toHaveCount(23);
+  await expect(page.getByRole("option")).toHaveCount(24);
   await expect(empty).toBeHidden();
   await expect(searchInput(page)).toHaveAttribute("aria-expanded", "true");
 });
@@ -205,7 +205,11 @@ test("searches and navigates from a tool page", async ({ page }) => {
   await expect(palette(page)).toBeVisible();
 
   await searchInput(page).fill("percent");
-  await expect(page.getByRole("option")).toHaveCount(1);
+  /* The tip calculator's keywords include "percentage tip". */
+  await expect(page.getByRole("option")).toHaveCount(2);
+  await expect(page.getByRole("option").first()).toContainText(
+    "Percentage Calculator",
+  );
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
 
@@ -243,6 +247,7 @@ test("only lists registered tools with unique routes", async ({ page }) => {
     "/scientific-calculator/",
     "/speed-converter/",
     "/time-zone-converter/",
+    "/tip-calculator/",
     "/unit-converter/",
     "/uuid-generator/",
     "/word-counter/",
@@ -469,7 +474,7 @@ test("uses the full-screen sheet at 320px without horizontal overflow", async ({
   if (!box) throw new Error("palette is not visible");
   expect(box.width).toBeGreaterThanOrEqual(319);
   await expect(searchInput(page)).toBeVisible();
-  await expect(page.getByRole("option")).toHaveCount(23);
+  await expect(page.getByRole("option")).toHaveCount(24);
 });
 
 test("the Spanish palette searches localized tools and stays localized", async ({
@@ -556,5 +561,5 @@ test("the Spanish palette finds the loan calculator and unit converter", async (
   await expect(page.getByRole("option")).toContainText("Calculadora de fechas");
 
   await searchInput(page).fill("");
-  await expect(page.getByRole("option")).toHaveCount(23);
+  await expect(page.getByRole("option")).toHaveCount(24);
 });

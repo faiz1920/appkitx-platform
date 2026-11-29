@@ -381,6 +381,101 @@ export const es: Dictionary = {
         },
       ],
     },
+    tipCalculator: {
+      title: "Calculadora de propinas — AppKitX",
+      metaDescription:
+        "Calculadora de propinas gratis: añade propina a cualquier cuenta, elige un porcentaje del 10 al 25 % o una tarifa personalizada y reparte el total entre varias personas. Funciona en tu navegador.",
+      name: "Calculadora de propinas",
+      description:
+        "Calcula la propina, el total de la cuenta y la parte de cada persona, con porcentajes predefinidos o cualquier tarifa personalizada.",
+      cardDescription:
+        "Añade una propina y reparte el total entre cualquier número de personas.",
+      keywords: [
+        "calculadora de propinas",
+        "propina",
+        "propinas",
+        "repartir cuenta",
+        "dividir cuenta",
+        "propina restaurante",
+        "porcentaje de propina",
+        "cuánto dejar de propina",
+        "propina por persona",
+      ],
+      billLabel: "Importe de la cuenta",
+      billHint:
+        "Introduce la cuenta antes de la propina. Los importes usan la moneda de la cuenta.",
+      tipLabel: "Porcentaje de propina",
+      tipHint:
+        "Elige una opción rápida o escribe cualquier porcentaje, incluidos los decimales.",
+      presetsLabel: "Propinas rápidas",
+      presetLabel: "{percent} %",
+      peopleLabel: "Número de personas",
+      peopleHint: "Un número entero, 1 o más.",
+      resultLabel: "Total por persona",
+      resultSingleLabel: "Total para una persona",
+      resultCaption:
+        "Propina incluida y repartida a partes iguales entre {count} personas.",
+      resultSingleCaption:
+        "Una persona paga la cuenta completa más la propina.",
+      emptyCaption:
+        "Introduce el importe de la cuenta para ver el total por persona.",
+      breakdownHeading: "Desglose",
+      billRow: "Cuenta",
+      tipRow: "Propina ({percent} %)",
+      totalRow: "Total",
+      peopleRow: "Personas",
+      roundingNote:
+        "Los importes se muestran con dos decimales. La parte por persona se redondea solo para mostrarla, así que al multiplicarla por el número de personas puede diferir del total en un céntimo.",
+      privacyTitle: "Calculado localmente",
+      privacyBody:
+        "La cuenta, la propina y el número de personas se quedan en este navegador. No se envía nada a un servidor ni se guarda nada.",
+      errors: {
+        billRequired: "Introduce el importe de la cuenta.",
+        billNegative: "El importe de la cuenta no puede ser negativo.",
+        tipRequired: "Introduce un porcentaje de propina.",
+        tipNegative: "El porcentaje de propina no puede ser negativo.",
+        peopleRequired: "Introduce el número de personas.",
+        peopleInvalid: "Introduce un número entero de personas.",
+        peopleFractional:
+          "Introduce un número entero de personas, no una fracción.",
+        peopleRange: "Debe haber al menos una persona.",
+        peopleTooLarge: "Ese número de personas es demasiado grande.",
+        tooLarge:
+          "Estos valores son demasiado grandes para calcularlos. Introduce una cuenta o una propina más pequeña.",
+      },
+      sections: [
+        {
+          heading: "Cómo funciona",
+          paragraphs: [
+            "Introduce la cuenta, elige o escribe el porcentaje de propina y define cuántas personas la comparten. La calculadora muestra la propina, el total y el total por persona.",
+            "Después del primer cálculo, cualquier cambio válido actualiza el resultado al instante. El botón Calcular revisa el formulario y señala lo que haya que corregir.",
+          ],
+        },
+        {
+          heading: "Redondeo",
+          paragraphs: [
+            "La propina es `cuenta × porcentaje ÷ 100`, el total es `cuenta + propina` y la parte por persona es `total ÷ personas`. Se conserva toda la precisión hasta el momento de mostrarla.",
+            "Los importes se muestran con dos decimales. La parte por persona se redondea solo para mostrarla, así que al multiplicarla por el número de personas puede diferir del total mostrado en un céntimo. La propina y el total nunca se acumulan a partir de partes redondeadas.",
+          ],
+        },
+        {
+          heading: "Reparto y moneda",
+          paragraphs: [
+            "Cuando solo hay una persona, el resultado muestra el total completo sin sugerir un reparto. Con más personas, el total se divide a partes iguales, independientemente de lo que haya pedido cada una.",
+            "No hay selector de moneda ni consulta de tipos de cambio: los importes son números en la moneda de la cuenta. Usa la [calculadora de porcentajes](/percentage-calculator) para calcular un porcentaje sin una cuenta, o la [calculadora de descuentos](/discount-calculator) para aplicar un porcentaje a un precio.",
+          ],
+        },
+        {
+          heading: "Supuestos y casos límite",
+          items: [
+            "La cuenta puede ser cero; la propina puede ser cero o decimal; el número de personas debe ser un entero de al menos uno.",
+            "Las cuentas o propinas negativas y los números de personas fraccionarios se rechazan en lugar de ajustarse.",
+            "Los valores muy grandes se rechazan si el resultado deja de ser un número finito.",
+            "No se guarda nada, así que una cuenta nueva empieza con el formulario vacío.",
+          ],
+        },
+      ],
+    },
     loanCalculator: {
       title: "Calculadora de préstamos — AppKitX",
       metaDescription:

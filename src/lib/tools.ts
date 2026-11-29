@@ -232,6 +232,23 @@ export const tools: readonly Tool[] = [
     dictionaryKey: "gpaCalculator",
   },
   {
+    title: "Tip Calculator",
+    href: "/tip-calculator",
+    description: "Add a tip and split the total between any number of people.",
+    category: "Calculators",
+    keywords: [
+      "tip calculator",
+      "tip",
+      "gratuity",
+      "bill split",
+      "split bill",
+      "restaurant tip",
+      "tip per person",
+    ],
+    icon: "hand-coins",
+    dictionaryKey: "tipCalculator",
+  },
+  {
     title: "Unit Converter",
     href: "/unit-converter",
     description: "Length, weight, temperature, area, and volume conversions.",
