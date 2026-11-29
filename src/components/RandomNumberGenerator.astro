@@ -1,0 +1,653 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import checkIcon from "lucide-static/icons/check.svg?raw";
+import copyIcon from "lucide-static/icons/copy.svg?raw";
+import dicesIcon from "lucide-static/icons/dices.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import FieldError from "./FieldError.astro";
+import ToggleSwitch from "./ToggleSwitch.astro";
+import { defaultLocale, getDictionary, type LocaleCode } from "../i18n/config";
+import {
+  RANDOM_DEFAULT_MAX,
+  RANDOM_DEFAULT_MIN,
+  RANDOM_DEFAULT_QUANTITY,
+  RANDOM_QUANTITY_MAX,
+  RANDOM_QUANTITY_MIN,
+} from "../lib/random-number";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.randomNumberGenerator;
+
+/*
+ * Strings for the client script — count templates, copy feedback, and the
+ * validation messages. The rest of the interface is server-rendered.
+ */
+const scriptStrings = {
+  countOne: tool.countOne,
+  countMany: tool.countMany,
+  copyNumber: tool.copyNumber,
+  copied: tool.copied,
+  copyFailed: tool.copyFailed,
+  errors: tool.errors,
+};
+---
+
+<div data-rng-tool data-i18n={JSON.stringify(scriptStrings)}>
+  <form
+    class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)"
+    novalidate
+    data-rng-form
+  >
+    <fieldset class="min-w-0">
+      <legend class="text-label text-text-primary">{tool.rangeHeading}</legend>
+      <div class="mt-2 grid grid-cols-1 gap-5 sm:grid-cols-3">
+        <div>
+          <label for="rng-min" class="text-label text-text-primary">
+            {tool.minimumLabel}
+          </label>
+          <input
+            id="rng-min"
+            name="min"
+            type="number"
+            class="input mt-2 font-mono tabular-nums"
+            step="1"
+            value={RANDOM_DEFAULT_MIN}
+            aria-describedby="rng-min-error"
+            data-rng-min
+          />
+          <FieldError field="min" id="rng-min-error" />
+        </div>
+
+        <div>
+          <label for="rng-max" class="text-label text-text-primary">
+            {tool.maximumLabel}
+          </label>
+          <input
+            id="rng-max"
+            name="max"
+            type="number"
+            class="input mt-2 font-mono tabular-nums"
+            step="1"
+            value={RANDOM_DEFAULT_MAX}
+            aria-describedby="rng-max-error"
+            data-rng-max
+          />
+          <FieldError field="max" id="rng-max-error" />
+        </div>
+
+        <div>
+          <label for="rng-quantity" class="text-label text-text-primary">
+            {tool.quantityLabel}
+          </label>
+          <input
+            id="rng-quantity"
+            name="quantity"
+            type="number"
+            class="input mt-2 font-mono tabular-nums"
+            min={RANDOM_QUANTITY_MIN}
+            max={RANDOM_QUANTITY_MAX}
+            step="1"
+            value={RANDOM_DEFAULT_QUANTITY}
+            inputmode="numeric"
+            aria-describedby="rng-quantity-hint rng-quantity-error"
+            data-rng-quantity
+          />
+          <p id="rng-quantity-hint" class="mt-1 text-caption text-text-muted">
+            {tool.quantityHint}
+          </p>
+          <FieldError field="quantity" id="rng-quantity-error" />
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="mt-6 min-w-0">
+      <legend class="text-label text-text-primary">
+        {tool.optionsHeading}
+      </legend>
+      <div class="mt-2 space-y-3">
+        <ToggleSwitch
+          name="rng-unique"
+          label={tool.uniqueLabel}
+          hint={tool.uniqueHint}
+        />
+        <ToggleSwitch
+          name="rng-sort"
+          label={tool.sortLabel}
+          hint={tool.sortHint}
+        />
+      </div>
+    </fieldset>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <button type="submit" class="btn btn-primary" data-rng-generate>
+        {tool.generate}
+      </button>
+      <button type="button" class="btn btn-ghost" data-rng-reset>
+        {tool.clear}
+      </button>
+    </div>
+  </form>
+
+  <div
+    class="mt-4 flex items-start gap-2 rounded-lg bg-error-subtle p-4 text-small text-error"
+    role="alert"
+    hidden
+    data-rng-unsupported
+  >
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={alertIcon}
+    />
+    <p>
+      <strong class="font-semibold">{tool.errors.unsupportedTitle}</strong>
+      {" — "}
+      {tool.errors.unsupportedBody}
+    </p>
+  </div>
+
+  <div
+    class="mt-4 flex items-start gap-2 rounded-lg bg-error-subtle p-4 text-small text-error"
+    role="alert"
+    hidden
+    data-rng-source-error
+  >
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={alertIcon}
+    />
+    <p data-rng-source-error-text></p>
+  </div>
+
+  <section class="mt-6" aria-labelledby="rng-results-heading">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 id="rng-results-heading" class="text-title text-text-primary">
+          {tool.resultsHeading}
+        </h2>
+        <p
+          class="mt-1 text-caption text-text-muted tabular-nums"
+          role="status"
+          aria-live="polite"
+          data-rng-count
+        ></p>
+      </div>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        disabled
+        data-rng-copy-all
+      >
+        <span
+          class="h-4 w-4 [&_svg]:h-4 [&_svg]:w-4"
+          aria-hidden="true"
+          set:html={copyIcon}
+        />
+        {tool.copyAll}
+      </button>
+    </div>
+
+    <p
+      class="mt-3 text-caption"
+      role="status"
+      aria-live="polite"
+      hidden
+      data-rng-feedback
+    ></p>
+
+    <div
+      class="mt-4 flex flex-col items-center rounded-lg border border-dashed border-border-control bg-surface-subtle px-6 py-10 text-center"
+      data-rng-empty
+    >
+      <span
+        class="flex h-10 w-10 items-center justify-center rounded-md bg-surface-muted text-text-muted [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        set:html={dicesIcon}
+      />
+      <p class="mt-3 text-label text-text-primary">{tool.emptyTitle}</p>
+      <p class="mt-1 max-w-[360px] text-caption text-text-muted">
+        {tool.emptyBody}
+      </p>
+    </div>
+
+    <ol class="mt-4 space-y-2" data-rng-list hidden></ol>
+
+    <template data-rng-row-template>
+      <li class="flex items-center gap-2 rounded-md border border-border-subtle bg-surface-subtle py-1 pr-1 pl-3">
+        <span
+          class="w-7 shrink-0 text-right font-mono text-caption text-text-muted tabular-nums"
+          aria-hidden="true"
+          data-rng-index
+        ></span>
+        <code
+          class="min-w-0 flex-1 font-mono text-mono-input break-all text-text-primary select-all"
+          data-rng-value
+        ></code>
+        <button
+          type="button"
+          class="btn btn-ghost h-11 w-11 shrink-0 px-0"
+          data-rng-copy
+        >
+          <span
+            class="h-4 w-4 [&_svg]:h-4 [&_svg]:w-4"
+            aria-hidden="true"
+            data-rng-copy-icon
+            set:html={copyIcon}
+          />
+          <span
+            class="h-4 w-4 text-success [&_svg]:h-4 [&_svg]:w-4"
+            aria-hidden="true"
+            hidden
+            data-rng-copied-icon
+            set:html={checkIcon}
+          />
+        </button>
+      </li>
+    </template>
+
+    <div class="mt-6 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+      <span
+        class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        set:html={shieldCheckIcon}
+      />
+      <div>
+        <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+        <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { interpolate } from "../i18n/interpolate";
+  import {
+    generateRandomNumbers,
+    parseIntegerInput,
+    parseQuantityInput,
+    randomSourceAvailable,
+    sortAscending,
+    RANDOM_DEFAULT_MAX,
+    RANDOM_DEFAULT_MIN,
+    RANDOM_DEFAULT_QUANTITY,
+    type IntegerInputIssue,
+    type QuantityInputIssue,
+    type RandomGenerationResult,
+  } from "../lib/random-number";
+
+  interface ScriptStrings {
+    countOne: string;
+    countMany: string;
+    copyNumber: string;
+    copied: string;
+    copyFailed: string;
+    errors: {
+      minRequired: string;
+      maxRequired: string;
+      quantityRequired: string;
+      integerInvalid: string;
+      integerUnsafe: string;
+      quantityRange: string;
+      rangeOrder: string;
+      uniqueCapacity: string;
+      unsupportedTitle: string;
+      unsupportedBody: string;
+      randomSource: string;
+    };
+  }
+
+  type FieldName = "min" | "max" | "quantity";
+
+  interface FieldRefs {
+    input: HTMLInputElement;
+    wrap: HTMLElement;
+    text: HTMLElement;
+  }
+
+  const root = document.querySelector<HTMLElement>("[data-rng-tool]");
+
+  if (root) {
+    const i18n: ScriptStrings = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Random number generator: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-rng-form]");
+    const minInput = requireEl<HTMLInputElement>("[data-rng-min]");
+    const maxInput = requireEl<HTMLInputElement>("[data-rng-max]");
+    const quantityInput = requireEl<HTMLInputElement>("[data-rng-quantity]");
+    const uniqueToggle = requireEl<HTMLInputElement>("#rng-unique");
+    const sortToggle = requireEl<HTMLInputElement>("#rng-sort");
+    const generateButton = requireEl<HTMLButtonElement>("[data-rng-generate]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-rng-reset]");
+    const copyAllButton = requireEl<HTMLButtonElement>("[data-rng-copy-all]");
+    const list = requireEl<HTMLOListElement>("[data-rng-list]");
+    const emptyState = requireEl<HTMLElement>("[data-rng-empty]");
+    const rowTemplate = requireEl<HTMLTemplateElement>(
+      "[data-rng-row-template]",
+    );
+    const count = requireEl<HTMLElement>("[data-rng-count]");
+    const feedback = requireEl<HTMLElement>("[data-rng-feedback]");
+    const unsupported = requireEl<HTMLElement>("[data-rng-unsupported]");
+    const sourceError = requireEl<HTMLElement>("[data-rng-source-error]");
+    const sourceErrorText = requireEl<HTMLElement>(
+      "[data-rng-source-error-text]",
+    );
+
+    const field = (name: FieldName, selector: string): FieldRefs => ({
+      input: requireEl<HTMLInputElement>(selector),
+      wrap: requireEl<HTMLElement>(`[data-error-for="${name}"]`),
+      text: requireEl<HTMLElement>(
+        `[data-error-for="${name}"] [data-error-text]`,
+      ),
+    });
+
+    const fields: Record<FieldName, FieldRefs> = {
+      min: field("min", "[data-rng-min]"),
+      max: field("max", "[data-rng-max]"),
+      quantity: field("quantity", "[data-rng-quantity]"),
+    };
+
+    const supportsCrypto = randomSourceAvailable();
+    let values: number[] = [];
+    let feedbackTimer: number | undefined;
+    let copyBusy = false;
+
+    const clearFieldError = (name: FieldName): void => {
+      const refs = fields[name];
+      refs.wrap.hidden = true;
+      refs.text.textContent = "";
+      refs.input.removeAttribute("aria-invalid");
+    };
+
+    const clearErrors = (): void => {
+      for (const name of ["min", "max", "quantity"] as const) {
+        clearFieldError(name);
+      }
+    };
+
+    const showFieldError = (name: FieldName, message: string): void => {
+      const refs = fields[name];
+      refs.wrap.hidden = false;
+      refs.text.textContent = message;
+      refs.input.setAttribute("aria-invalid", "true");
+    };
+
+    const integerMessage = (
+      name: "min" | "max",
+      issue: IntegerInputIssue,
+    ): string => {
+      if (issue === "empty") {
+        return name === "min"
+          ? i18n.errors.minRequired
+          : i18n.errors.maxRequired;
+      }
+      return issue === "unsafe"
+        ? i18n.errors.integerUnsafe
+        : i18n.errors.integerInvalid;
+    };
+
+    const quantityMessage = (issue: QuantityInputIssue): string =>
+      issue === "empty"
+        ? i18n.errors.quantityRequired
+        : i18n.errors.quantityRange;
+
+    const clearFeedback = (): void => {
+      window.clearTimeout(feedbackTimer);
+      feedback.hidden = true;
+      feedback.textContent = "";
+    };
+
+    const showFeedback = (message: string, isError: boolean): void => {
+      window.clearTimeout(feedbackTimer);
+      feedback.textContent = message;
+      feedback.hidden = false;
+      feedback.classList.toggle("text-error", isError);
+      feedback.classList.toggle("text-success", !isError);
+      feedbackTimer = window.setTimeout(() => {
+        feedback.hidden = true;
+      }, 3000);
+    };
+
+    const displayedValues = (): number[] =>
+      sortToggle.checked ? sortAscending(values) : values;
+
+    const setCount = (message: string, announce: boolean): void => {
+      /* Re-write the live region so a same-size new batch is announced too. */
+      if (!announce) {
+        if (count.textContent !== message) count.textContent = message;
+        return;
+      }
+      count.textContent = "";
+      window.requestAnimationFrame(() => {
+        count.textContent = message;
+      });
+    };
+
+    const buildRow = (value: number, index: number): HTMLLIElement => {
+      const fragment = rowTemplate.content.cloneNode(true) as DocumentFragment;
+      const row = fragment.querySelector<HTMLLIElement>("li");
+      if (!row) throw new Error("Random number generator: empty row template");
+
+      const indexLabel = row.querySelector<HTMLElement>("[data-rng-index]");
+      if (indexLabel) indexLabel.textContent = String(index + 1);
+
+      const valueLabel = row.querySelector<HTMLElement>("[data-rng-value]");
+      if (valueLabel) valueLabel.textContent = String(value);
+
+      const copyButton =
+        row.querySelector<HTMLButtonElement>("[data-rng-copy]");
+      if (copyButton) {
+        copyButton.dataset.rngCopyValue = String(value);
+        copyButton.setAttribute(
+          "aria-label",
+          interpolate(i18n.copyNumber, { index: index + 1 }),
+        );
+      }
+
+      return row;
+    };
+
+    const render = (announce = false): void => {
+      const display = displayedValues();
+      list.replaceChildren(...display.map(buildRow));
+      list.hidden = display.length === 0;
+      emptyState.hidden = display.length > 0;
+      copyAllButton.disabled = display.length === 0;
+
+      const message =
+        display.length === 0
+          ? ""
+          : interpolate(display.length === 1 ? i18n.countOne : i18n.countMany, {
+              count: display.length,
+            });
+      setCount(message, announce);
+    };
+
+    const markCopied = (button: HTMLButtonElement): void => {
+      const glyph = button.querySelector<HTMLElement>("[data-rng-copy-icon]");
+      const check = button.querySelector<HTMLElement>("[data-rng-copied-icon]");
+      if (glyph) glyph.hidden = true;
+      if (check) check.hidden = false;
+      window.setTimeout(() => {
+        if (glyph) glyph.hidden = false;
+        if (check) check.hidden = true;
+      }, 2000);
+    };
+
+    const copyText = async (
+      text: string,
+      button?: HTMLButtonElement,
+    ): Promise<void> => {
+      if (copyBusy) return;
+      copyBusy = true;
+      clearFeedback();
+      try {
+        await navigator.clipboard.writeText(text);
+        showFeedback(i18n.copied, false);
+        if (button) markCopied(button);
+      } catch {
+        showFeedback(i18n.copyFailed, true);
+      } finally {
+        copyBusy = false;
+      }
+    };
+
+    const failGeneration = (
+      result: RandomGenerationResult,
+      quantity: number,
+    ): void => {
+      if (result.ok) return;
+      switch (result.issue) {
+        case "uniqueCapacity":
+          showFieldError(
+            "quantity",
+            interpolate(i18n.errors.uniqueCapacity, {
+              count: quantity,
+              available: result.available ?? 0,
+            }),
+          );
+          quantityInput.focus();
+          return;
+        case "minUnsafe":
+          showFieldError("min", i18n.errors.integerUnsafe);
+          minInput.focus();
+          return;
+        case "maxUnsafe":
+          showFieldError("max", i18n.errors.integerUnsafe);
+          maxInput.focus();
+          return;
+        case "rangeOrder":
+          showFieldError("max", i18n.errors.rangeOrder);
+          maxInput.focus();
+          return;
+        case "quantityInvalid":
+          showFieldError("quantity", i18n.errors.quantityRange);
+          quantityInput.focus();
+          return;
+        case "randomSource":
+          sourceErrorText.textContent = i18n.errors.randomSource;
+          sourceError.hidden = false;
+          generateButton.disabled = true;
+          return;
+      }
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearErrors();
+      clearFeedback();
+      sourceError.hidden = true;
+      sourceErrorText.textContent = "";
+
+      if (!supportsCrypto) {
+        unsupported.hidden = false;
+        return;
+      }
+
+      const min = parseIntegerInput(minInput.value);
+      const max = parseIntegerInput(maxInput.value);
+      const quantity = parseQuantityInput(quantityInput.value);
+
+      let firstInvalid: HTMLInputElement | null = null;
+      if (!min.ok) {
+        showFieldError("min", integerMessage("min", min.issue));
+        firstInvalid ??= minInput;
+      }
+      if (!max.ok) {
+        showFieldError("max", integerMessage("max", max.issue));
+        firstInvalid ??= maxInput;
+      }
+      if (!quantity.ok) {
+        showFieldError("quantity", quantityMessage(quantity.issue));
+        firstInvalid ??= quantityInput;
+      }
+      if (!min.ok || !max.ok || !quantity.ok) {
+        firstInvalid?.focus();
+        return;
+      }
+
+      if (min.value > max.value) {
+        showFieldError("max", i18n.errors.rangeOrder);
+        maxInput.focus();
+        return;
+      }
+
+      const result = generateRandomNumbers({
+        min: min.value,
+        max: max.value,
+        quantity: quantity.value,
+        unique: uniqueToggle.checked,
+      });
+
+      if (!result.ok) {
+        failGeneration(result, quantity.value);
+        return;
+      }
+
+      values = result.values;
+      render(true);
+    });
+
+    for (const [name, refs] of Object.entries(fields) as Array<
+      [FieldName, FieldRefs]
+    >) {
+      refs.input.addEventListener("input", () => clearFieldError(name));
+    }
+
+    sortToggle.addEventListener("change", () => {
+      if (values.length === 0) return;
+      clearFeedback();
+      render();
+    });
+
+    list.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const button = target.closest<HTMLButtonElement>("[data-rng-copy]");
+      if (!button) return;
+
+      const value = button.dataset.rngCopyValue;
+      if (value === undefined) return;
+      void copyText(value, button);
+    });
+
+    copyAllButton.addEventListener("click", () => {
+      if (values.length === 0) return;
+      void copyText(displayedValues().join("\n"));
+    });
+
+    resetButton.addEventListener("click", () => {
+      values = [];
+      minInput.value = String(RANDOM_DEFAULT_MIN);
+      maxInput.value = String(RANDOM_DEFAULT_MAX);
+      quantityInput.value = String(RANDOM_DEFAULT_QUANTITY);
+      uniqueToggle.checked = false;
+      sortToggle.checked = false;
+      clearErrors();
+      clearFeedback();
+      sourceError.hidden = true;
+      sourceErrorText.textContent = "";
+      if (supportsCrypto) generateButton.disabled = false;
+      render();
+      minInput.focus();
+    });
+
+    if (!supportsCrypto) {
+      unsupported.hidden = false;
+      generateButton.disabled = true;
+    }
+
+    render();
+  }
+</script>

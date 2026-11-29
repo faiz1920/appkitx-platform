@@ -2233,6 +2233,102 @@ export const es: Dictionary = {
         },
       ],
     },
+    randomNumberGenerator: {
+      title: "Generador de números aleatorios — AppKitX",
+      metaDescription:
+        "Generador de números aleatorios gratis: elige enteros en cualquier rango inclusivo, crea hasta 100 a la vez, permite repeticiones o valores únicos y ordena los resultados. Funciona en tu navegador.",
+      name: "Generador de números aleatorios",
+      description:
+        "Genera números enteros aleatorios en un rango inclusivo, con hasta 100 valores por lote, modo único, ordenación y copia con un clic.",
+      cardDescription:
+        "Elige números enteros aleatorios en cualquier rango, con opciones de valores únicos y orden.",
+      keywords: [
+        "número aleatorio",
+        "números aleatorios",
+        "generador de números aleatorios",
+        "entero aleatorio",
+        "rng",
+        "sorteo",
+        "números de lotería",
+        "dado",
+        "muestra aleatoria",
+        "elegir un número",
+      ],
+      rangeHeading: "Rango",
+      minimumLabel: "Mínimo",
+      maximumLabel: "Máximo",
+      quantityLabel: "Cuántos números",
+      quantityHint: "Elige de 1 a 100.",
+      optionsHeading: "Opciones",
+      uniqueLabel: "Números únicos",
+      uniqueHint: "Sin repeticiones. Se aplica la próxima vez que generes.",
+      sortLabel: "Orden ascendente",
+      sortHint: "Reordena los números en pantalla y en los nuevos lotes.",
+      generate: "Generar números",
+      clear: "Restablecer",
+      resultsHeading: "Números generados",
+      countOne: "{count} número generado",
+      countMany: "{count} números generados",
+      copyNumber: "Copiar número {index}",
+      copyAll: "Copiar todo",
+      copied: "Copiado al portapapeles.",
+      copyFailed:
+        "No se pudo copiar. Selecciona el número y cópialo manualmente.",
+      emptyTitle: "Aún no hay números",
+      emptyBody:
+        "Define un rango y una cantidad, y genera. Todo se queda en este navegador.",
+      privacyTitle: "Generados localmente",
+      privacyBody:
+        "Los números proceden del generador aleatorio de tu navegador. No se envía nada a un servidor ni se guarda nada.",
+      errors: {
+        minRequired: "Introduce un valor mínimo.",
+        maxRequired: "Introduce un valor máximo.",
+        quantityRequired: "Introduce una cantidad.",
+        integerInvalid: "Introduce un número entero.",
+        integerUnsafe: "Introduce un número entero dentro del rango seguro.",
+        quantityRange: "Introduce un número entero del 1 al 100.",
+        rangeOrder: "El máximo debe ser mayor o igual que el mínimo.",
+        uniqueCapacity:
+          "El modo único necesita al menos {count} valores posibles. Este rango solo tiene {available}.",
+        unsupportedTitle: "La generación aleatoria no está disponible",
+        unsupportedBody:
+          "Este navegador no ofrece un generador de números aleatorios seguro, así que no se pueden generar números. Prueba una versión actual de Chrome, Firefox, Safari o Edge.",
+        randomSource:
+          "No se pudieron generar los números: la fuente aleatoria del navegador no está disponible.",
+      },
+      sections: [
+        {
+          heading: "Cómo funciona",
+          paragraphs: [
+            "Define el menor y el mayor de los números enteros que quieres, elige cuántos valores generar y pulsa Generar números. Ambos extremos están incluidos, así que un rango de 1 a 6 puede devolver un 1 o un 6.",
+            "Las repeticiones se permiten de forma predeterminada. Activa Números únicos cuando necesites una muestra sin repetidos; la herramienta rechaza una cantidad mayor que el rango en lugar de devolver valores duplicados.",
+          ],
+        },
+        {
+          heading: "Aleatoriedad y sesgo",
+          paragraphs: [
+            "Los números proceden de `crypto.getRandomValues()`, la fuente aleatoria segura del navegador, y nunca de `Math.random()`. Cada extracción usa muestreo por rechazo: se descartan los patrones de bytes que superan el mayor múltiplo exacto del rango, así que ningún valor sale favorecido. Los cálculos del rango usan enteros, no coma flotante.",
+            "El modo único extrae sin reemplazo barajando solo las posiciones necesarias, así que sigue siendo eficiente aunque el rango contenga billones de valores.",
+          ],
+        },
+        {
+          heading: "Cómo usar los resultados",
+          paragraphs: [
+            "Orden ascendente solo cambia el orden de presentación, así que puedes leer el mismo lote de menor a mayor sin volver a generarlo. Copia un valor desde su fila o todo el lote con Copiar todo.",
+            "Los valores generados y el rango se quedan en la página. No se sube nada, no se guarda nada y no se envía nada a analíticas. Para crear identificadores, usa el [generador de UUID](/uuid-generator); para comprobar archivos descargados, usa el [generador de hash](/hash-generator).",
+          ],
+        },
+        {
+          heading: "Supuestos y casos límite",
+          items: [
+            "El mínimo y el máximo deben ser números enteros dentro del rango seguro de JavaScript: de -9.007.199.254.740.991 a 9.007.199.254.740.991.",
+            "El cero y los valores negativos son válidos; un rango puede cruzar el cero.",
+            "Hasta 100 números por lote. Vuelve a generar para obtener otro lote.",
+            "Si el navegador no puede ofrecer una fuente aleatoria, la generación se desactiva en lugar de usar un método menos seguro.",
+          ],
+        },
+      ],
+    },
     wordCounter: {
       title: "Contador de palabras — AppKitX",
       metaDescription:

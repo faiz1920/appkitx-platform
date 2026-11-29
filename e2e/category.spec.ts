@@ -252,7 +252,7 @@ test("the English developer tools page lists the registered tools", async ({
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Open tool" });
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(6);
   await expect(cards.nth(0)).toContainText("Base64 Encoder");
   await expect(cards.nth(0)).toHaveAttribute("href", "/base64-encoder/");
   await expect(cards.nth(1)).toContainText("JSON Formatter");
@@ -263,6 +263,11 @@ test("the English developer tools page lists the registered tools", async ({
   await expect(cards.nth(3)).toHaveAttribute("href", "/uuid-generator/");
   await expect(cards.nth(4)).toContainText("Hash Generator");
   await expect(cards.nth(4)).toHaveAttribute("href", "/hash-generator/");
+  await expect(cards.nth(5)).toContainText("Random Number Generator");
+  await expect(cards.nth(5)).toHaveAttribute(
+    "href",
+    "/random-number-generator/",
+  );
 
   await page.screenshot({
     path: "test-results/category-developer-tools-en.png",
@@ -298,7 +303,7 @@ test("the Spanish developer tools page is fully localized", async ({
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Abrir herramienta" });
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(6);
   await expect(cards.nth(0)).toContainText("Codificador Base64");
   await expect(cards.nth(0)).toHaveAttribute("href", "/es/base64-encoder/");
   await expect(cards.nth(1)).toContainText("Formateador JSON");
@@ -309,6 +314,11 @@ test("the Spanish developer tools page is fully localized", async ({
   await expect(cards.nth(3)).toHaveAttribute("href", "/es/uuid-generator/");
   await expect(cards.nth(4)).toContainText("Generador de hash");
   await expect(cards.nth(4)).toHaveAttribute("href", "/es/hash-generator/");
+  await expect(cards.nth(5)).toContainText("Generador de números aleatorios");
+  await expect(cards.nth(5)).toHaveAttribute(
+    "href",
+    "/es/random-number-generator/",
+  );
 
   await page.screenshot({
     path: "test-results/category-developer-tools-es.png",
