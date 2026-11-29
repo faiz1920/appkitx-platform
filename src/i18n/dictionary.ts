@@ -864,6 +864,62 @@ export interface HashGeneratorToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** Random Number Generator page labels and interface strings. */
+export interface RandomNumberGeneratorToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  rangeHeading: string;
+  minimumLabel: string;
+  maximumLabel: string;
+  quantityLabel: string;
+  quantityHint: string;
+  optionsHeading: string;
+  uniqueLabel: string;
+  uniqueHint: string;
+  sortLabel: string;
+  sortHint: string;
+  generate: string;
+  clear: string;
+  resultsHeading: string;
+  /** Live result count, singular; token: {count}. */
+  countOne: string;
+  /** Live result count, plural; token: {count}. */
+  countMany: string;
+  /** Per-row copy button label; token: {index}. */
+  copyNumber: string;
+  copyAll: string;
+  copied: string;
+  copyFailed: string;
+  emptyTitle: string;
+  emptyBody: string;
+  privacyTitle: string;
+  privacyBody: string;
+  errors: {
+    minRequired: string;
+    maxRequired: string;
+    quantityRequired: string;
+    integerInvalid: string;
+    integerUnsafe: string;
+    quantityRange: string;
+    rangeOrder: string;
+    /** Tokens: {count}, {available}. */
+    uniqueCapacity: string;
+    unsupportedTitle: string;
+    unsupportedBody: string;
+    randomSource: string;
+  };
+  /** Explanation sections rendered by ProseText below the tool. */
+  sections: readonly ProseSectionStrings[];
+}
+
 /** Word Counter page labels and interface strings. */
 export interface WordCounterToolStrings {
   title: string;
@@ -1524,6 +1580,7 @@ export interface ToolsStrings {
   qrCodeGenerator: QrCodeGeneratorToolStrings;
   uuidGenerator: UuidGeneratorToolStrings;
   hashGenerator: HashGeneratorToolStrings;
+  randomNumberGenerator: RandomNumberGeneratorToolStrings;
   wordCounter: WordCounterToolStrings;
   caseConverter: CaseConverterToolStrings;
   dateCalculator: DateCalculatorToolStrings;

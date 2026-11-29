@@ -375,6 +375,24 @@ export const tools: readonly Tool[] = [
     dictionaryKey: "hashGenerator",
   },
   {
+    title: "Random Number Generator",
+    href: "/random-number-generator",
+    description:
+      "Pick random whole numbers in any range, with unique and sorted options.",
+    category: "Developer tools",
+    keywords: [
+      "random number",
+      "random number generator",
+      "random integer",
+      "number generator",
+      "rng",
+      "random pick",
+      "random sample",
+    ],
+    icon: "dices",
+    dictionaryKey: "randomNumberGenerator",
+  },
+  {
     title: "Date Calculator",
     href: "/date-calculator",
     description: "Days between dates, and add or subtract time.",

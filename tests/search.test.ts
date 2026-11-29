@@ -331,6 +331,9 @@ describe("searchTools", () => {
     expect(searchTools("hash", tools).map((tool) => tool.href)).toEqual([
       "/hash-generator",
     ]);
+    expect(
+      searchTools("random number", tools).map((tool) => tool.href),
+    ).toEqual(["/random-number-generator"]);
     expect(searchTools("bmi", tools).map((tool) => tool.href)).toEqual([
       "/bmi-calculator",
     ]);
@@ -345,6 +348,7 @@ describe("searchTools", () => {
       "/qr-code-generator",
       "/uuid-generator",
       "/hash-generator",
+      "/random-number-generator",
     ]);
   });
 
@@ -572,6 +576,9 @@ describe("localized search catalogs", () => {
       "/hash-generator",
     ]);
     expect(
+      searchTools("número aleatorio", catalog).map((tool) => tool.href),
+    ).toEqual(["/random-number-generator"]);
+    expect(
       searchTools("herramientas de desarrollo", catalog).map(
         (tool) => tool.href,
       ),
@@ -581,6 +588,7 @@ describe("localized search catalogs", () => {
       "/qr-code-generator",
       "/uuid-generator",
       "/hash-generator",
+      "/random-number-generator",
     ]);
   });
 

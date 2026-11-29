@@ -89,6 +89,7 @@ describe("category membership", () => {
         "/qr-code-generator",
         "/uuid-generator",
         "/hash-generator",
+        "/random-number-generator",
       ],
     );
     expect(toolsInCategory("Date & time").map((tool) => tool.href)).toEqual([
@@ -118,6 +119,7 @@ describe("category membership", () => {
     expect(toolCategory("/qr-code-generator")).toBe("Developer tools");
     expect(toolCategory("/uuid-generator")).toBe("Developer tools");
     expect(toolCategory("/hash-generator")).toBe("Developer tools");
+    expect(toolCategory("/random-number-generator")).toBe("Developer tools");
     expect(toolCategory("/date-calculator")).toBe("Date & time");
     expect(toolCategory("/time-zone-converter")).toBe("Date & time");
     expect(toolCategory("/age-calculator")).toBe("Date & time");

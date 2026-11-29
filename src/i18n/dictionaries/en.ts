@@ -2208,6 +2208,101 @@ export const en: Dictionary = {
         },
       ],
     },
+    randomNumberGenerator: {
+      title: "Random Number Generator — AppKitX",
+      metaDescription:
+        "Free random number generator: pick whole numbers in any inclusive range, create up to 100 at once, allow duplicates or draw unique values, and sort the results. Runs in your browser.",
+      name: "Random Number Generator",
+      description:
+        "Generate random whole numbers in an inclusive range, with up to 100 values per batch, unique mode, sorting, and one-click copy.",
+      cardDescription:
+        "Pick random whole numbers in any range, with unique and sorted options.",
+      keywords: [
+        "random number",
+        "random number generator",
+        "random integer",
+        "number generator",
+        "rng",
+        "random pick",
+        "lottery numbers",
+        "dice roller",
+        "random sample",
+        "pick a number",
+      ],
+      rangeHeading: "Range",
+      minimumLabel: "Minimum",
+      maximumLabel: "Maximum",
+      quantityLabel: "How many numbers",
+      quantityHint: "Choose from 1 to 100.",
+      optionsHeading: "Options",
+      uniqueLabel: "Unique numbers",
+      uniqueHint: "No repeats. Applies the next time you generate.",
+      sortLabel: "Sort ascending",
+      sortHint: "Reorders the numbers on screen and in new batches.",
+      generate: "Generate numbers",
+      clear: "Reset",
+      resultsHeading: "Generated numbers",
+      countOne: "{count} number generated",
+      countMany: "{count} numbers generated",
+      copyNumber: "Copy number {index}",
+      copyAll: "Copy all",
+      copied: "Copied to clipboard.",
+      copyFailed: "Copy failed — select the number and copy it manually.",
+      emptyTitle: "No numbers yet",
+      emptyBody:
+        "Set a range and quantity, then generate. Everything stays in this browser.",
+      privacyTitle: "Generated locally",
+      privacyBody:
+        "Numbers come from your browser's random number generator. Nothing is sent to a server or stored.",
+      errors: {
+        minRequired: "Enter a minimum value.",
+        maxRequired: "Enter a maximum value.",
+        quantityRequired: "Enter a quantity.",
+        integerInvalid: "Enter a whole number.",
+        integerUnsafe: "Enter a whole number within the safe integer range.",
+        quantityRange: "Enter a whole number from 1 to 100.",
+        rangeOrder: "Maximum must be greater than or equal to the minimum.",
+        uniqueCapacity:
+          "Unique mode needs at least {count} possible values. This range has {available}.",
+        unsupportedTitle: "Random generation is unavailable",
+        unsupportedBody:
+          "This browser does not provide a secure random number source, so numbers cannot be generated. Try a current version of Chrome, Firefox, Safari, or Edge.",
+        randomSource:
+          "Could not generate numbers — your browser's random source is unavailable.",
+      },
+      sections: [
+        {
+          heading: "How it works",
+          paragraphs: [
+            "Set the smallest and largest whole numbers you want, choose how many values to generate, and select Generate numbers. Both endpoints are included, so a range from 1 to 6 can return a 1 or a 6.",
+            "Duplicates are allowed by default. Turn on unique numbers when you need a sample without repeats; the tool rejects a quantity larger than the range instead of returning duplicate values.",
+          ],
+        },
+        {
+          heading: "Randomness and bias",
+          paragraphs: [
+            "Numbers come from `crypto.getRandomValues()`, the browser's secure random source, and never from `Math.random()`. Each draw uses rejection sampling: byte patterns beyond the largest exact multiple of the range are discarded, so no value is favoured. Range math uses integers, not floating point.",
+            "Unique mode draws without replacement by shuffling only the positions it needs, so it stays efficient even when the range contains trillions of values.",
+          ],
+        },
+        {
+          heading: "How to use the results",
+          paragraphs: [
+            "Sort ascending changes only the display order, so the same batch can be read from lowest to highest without being regenerated. Copy a single value from its row or copy the whole batch with Copy all.",
+            "Generated values and the range stay on the page. Nothing is uploaded, stored, or added to analytics. To create identifiers, use the [UUID generator](/uuid-generator); to check downloaded files, use the [hash generator](/hash-generator).",
+          ],
+        },
+        {
+          heading: "Assumptions and edge cases",
+          items: [
+            "Minimum and maximum must be whole numbers within JavaScript's safe integer range: -9,007,199,254,740,991 to 9,007,199,254,740,991.",
+            "Zero and negative values are valid; a range may cross zero.",
+            "Up to 100 numbers per batch. Generate again for another batch.",
+            "If the browser cannot provide a random source, generation is disabled instead of falling back to a weaker method.",
+          ],
+        },
+      ],
+    },
     wordCounter: {
       title: "Word Counter — AppKitX",
       metaDescription:
