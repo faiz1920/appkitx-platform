@@ -493,6 +493,60 @@ export interface DiscountToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** Tip Calculator page labels and interface strings. */
+export interface TipCalculatorToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  billLabel: string;
+  billHint: string;
+  tipLabel: string;
+  tipHint: string;
+  presetsLabel: string;
+  /** Preset button label; token: {percent}. */
+  presetLabel: string;
+  peopleLabel: string;
+  peopleHint: string;
+  /** Most prominent result label when the bill is split. */
+  resultLabel: string;
+  /** Most prominent result label when one person pays. */
+  resultSingleLabel: string;
+  /** Result caption when split; token: {count}. */
+  resultCaption: string;
+  resultSingleCaption: string;
+  emptyCaption: string;
+  breakdownHeading: string;
+  billRow: string;
+  /** Tip row label; token: {percent}. */
+  tipRow: string;
+  totalRow: string;
+  peopleRow: string;
+  roundingNote: string;
+  privacyTitle: string;
+  privacyBody: string;
+  errors: {
+    billRequired: string;
+    billNegative: string;
+    tipRequired: string;
+    tipNegative: string;
+    peopleRequired: string;
+    peopleInvalid: string;
+    peopleFractional: string;
+    peopleRange: string;
+    peopleTooLarge: string;
+    tooLarge: string;
+  };
+  /** Explanation sections rendered by ProseText below the calculator. */
+  sections: readonly ProseSectionStrings[];
+}
+
 /** Loan Calculator page labels and interface strings. */
 export interface LoanCalculatorToolStrings {
   title: string;
@@ -1565,6 +1619,7 @@ export interface TimeZoneConverterToolStrings {
 export interface ToolsStrings {
   percentage: PercentageToolStrings;
   discount: DiscountToolStrings;
+  tipCalculator: TipCalculatorToolStrings;
   loanCalculator: LoanCalculatorToolStrings;
   emiCalculator: EmiCalculatorToolStrings;
   compoundInterest: CompoundInterestToolStrings;
