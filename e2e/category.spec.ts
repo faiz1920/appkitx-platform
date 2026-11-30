@@ -441,11 +441,13 @@ test("the English text tools page lists the registered tools", async ({
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Open tool" });
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(3);
   await expect(cards.nth(0)).toContainText("Word Counter");
   await expect(cards.nth(0)).toHaveAttribute("href", "/word-counter/");
   await expect(cards.nth(1)).toContainText("Case Converter");
   await expect(cards.nth(1)).toHaveAttribute("href", "/case-converter/");
+  await expect(cards.nth(2)).toContainText("Character Counter");
+  await expect(cards.nth(2)).toHaveAttribute("href", "/character-counter/");
 
   await page.screenshot({
     path: "test-results/category-text-tools-en.png",
@@ -479,13 +481,15 @@ test("the Spanish text tools page is fully localized", async ({ page }) => {
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Abrir herramienta" });
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(3);
   await expect(cards.nth(0)).toContainText("Contador de palabras");
   await expect(cards.nth(0)).toHaveAttribute("href", "/es/word-counter/");
   await expect(cards.nth(1)).toContainText(
     "Conversor de mayúsculas y minúsculas",
   );
   await expect(cards.nth(1)).toHaveAttribute("href", "/es/case-converter/");
+  await expect(cards.nth(2)).toContainText("Contador de caracteres");
+  await expect(cards.nth(2)).toHaveAttribute("href", "/es/character-counter/");
 
   await page.screenshot({
     path: "test-results/category-text-tools-es.png",

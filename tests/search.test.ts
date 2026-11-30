@@ -359,13 +359,15 @@ describe("searchTools", () => {
     );
     expect(
       searchTools("character count", tools).map((tool) => tool.href),
-    ).toEqual(["/word-counter"]);
+      /* Character Counter's title contains "character count". */
+    ).toEqual(["/character-counter", "/word-counter"]);
     expect(searchTools("uppercase", tools).map((tool) => tool.href)).toEqual([
       "/case-converter",
     ]);
     expect(searchTools("text tools", tools).map((tool) => tool.href)).toEqual([
       "/word-counter",
       "/case-converter",
+      "/character-counter",
     ]);
   });
 
@@ -599,12 +601,13 @@ describe("localized search catalogs", () => {
     const catalog = localizedToolCatalog("es");
     expect(
       searchTools("contador de palabras", catalog).map((tool) => tool.href),
-    ).toEqual(["/word-counter"]);
+      /* Character Counter's keywords include "contador de palabras y caracteres". */
+    ).toEqual(["/word-counter", "/character-counter"]);
     expect(searchTools("mayúsculas", catalog).map((tool) => tool.href)).toEqual(
       ["/case-converter"],
     );
     expect(
       searchTools("herramientas de texto", catalog).map((tool) => tool.href),
-    ).toEqual(["/word-counter", "/case-converter"]);
+    ).toEqual(["/word-counter", "/case-converter", "/character-counter"]);
   });
 });

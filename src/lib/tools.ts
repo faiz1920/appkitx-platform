@@ -510,6 +510,24 @@ export const tools: readonly Tool[] = [
     icon: "case-sensitive",
     dictionaryKey: "caseConverter",
   },
+  {
+    title: "Character Counter",
+    href: "/character-counter",
+    description:
+      "Count characters, words, sentences, paragraphs, and reading time live.",
+    category: "Text tools",
+    keywords: [
+      "character counter",
+      "character count",
+      "count characters",
+      "letter counter",
+      "character count without spaces",
+      "text counter",
+      "unicode character counter",
+    ],
+    icon: "text-cursor-input",
+    dictionaryKey: "characterCounter",
+  },
 ];
 
 /*

@@ -101,6 +101,7 @@ describe("category membership", () => {
     expect(toolsInCategory("Text tools").map((tool) => tool.href)).toEqual([
       "/word-counter",
       "/case-converter",
+      "/character-counter",
     ]);
   });
 
@@ -127,6 +128,7 @@ describe("category membership", () => {
     expect(toolCategory("/age-calculator")).toBe("Date & time");
     expect(toolCategory("/word-counter")).toBe("Text tools");
     expect(toolCategory("/case-converter")).toBe("Text tools");
+    expect(toolCategory("/character-counter")).toBe("Text tools");
     expect(() => toolCategory("/not-a-tool")).toThrow(/unregistered tool/i);
   });
 });
