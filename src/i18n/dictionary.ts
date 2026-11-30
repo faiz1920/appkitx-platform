@@ -1017,6 +1017,53 @@ export interface WordCounterToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** Character Counter page labels and interface strings. */
+export interface CharacterCounterToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  inputLabel: string;
+  inputPlaceholder: string;
+  inputHint: string;
+  copyText: string;
+  clearText: string;
+  copySuccess: string;
+  copyFailure: string;
+  statsHeading: string;
+  statsHint: string;
+  readingNote: string;
+  /** Visible editor count, singular; token: {count}. */
+  countOne: string;
+  /** Visible editor count, plural; token: {count}. */
+  countMany: string;
+  emptyTitle: string;
+  emptyBody: string;
+  /** Debounced screen-reader summary; tokens: {characters}, {words}. */
+  liveSummary: string;
+  stats: {
+    characters: string;
+    charactersNoSpaces: string;
+    words: string;
+    sentences: string;
+    paragraphs: string;
+    lines: string;
+    readingTime: string;
+  };
+  /** Reading-time value template; token: {minutes}. */
+  readingValue: string;
+  privacyTitle: string;
+  privacyBody: string;
+  /** Explanation sections rendered by ProseText below the tool. */
+  sections: readonly ProseSectionStrings[];
+}
+
 /** Case Converter page labels and interface strings. */
 export interface CaseConverterToolStrings {
   title: string;
@@ -1637,6 +1684,7 @@ export interface ToolsStrings {
   hashGenerator: HashGeneratorToolStrings;
   randomNumberGenerator: RandomNumberGeneratorToolStrings;
   wordCounter: WordCounterToolStrings;
+  characterCounter: CharacterCounterToolStrings;
   caseConverter: CaseConverterToolStrings;
   dateCalculator: DateCalculatorToolStrings;
   timeZoneConverter: TimeZoneConverterToolStrings;

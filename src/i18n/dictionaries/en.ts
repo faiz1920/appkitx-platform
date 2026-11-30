@@ -2479,6 +2479,94 @@ export const en: Dictionary = {
         },
       ],
     },
+    characterCounter: {
+      title: "Character Counter — AppKitX",
+      metaDescription:
+        "Free character counter: count characters with and without spaces, words, sentences, paragraphs, lines, and reading time as you type. Unicode-aware and entirely in your browser.",
+      name: "Character Counter",
+      description:
+        "Count Unicode code points, words, sentences, paragraphs, lines, and reading time live — with no text ever leaving the page.",
+      cardDescription:
+        "Count characters, words, sentences, paragraphs, and reading time live.",
+      keywords: [
+        "character counter",
+        "character count",
+        "count characters",
+        "letter counter",
+        "character count without spaces",
+        "word and character counter",
+        "text counter",
+        "unicode character counter",
+        "character counter with spaces",
+        "count letters",
+      ],
+      inputLabel: "Your text",
+      inputPlaceholder: "Type or paste your text here…",
+      inputHint: "No length limit. Counts update as you type.",
+      copyText: "Copy text",
+      clearText: "Clear text",
+      copySuccess: "Text copied to your clipboard.",
+      copyFailure: "Copy failed — select the text and copy it manually.",
+      statsHeading: "Live counts",
+      statsHint: "Every count updates as you type.",
+      readingNote:
+        "Reading time assumes 200 words per minute and rounds up; any non-whitespace text shows at least one minute.",
+      countOne: "{count} character",
+      countMany: "{count} characters",
+      emptyTitle: "Nothing to count yet",
+      emptyBody:
+        "Start typing or paste text above. The counts appear here as you go.",
+      liveSummary: "Characters: {characters}. Words: {words}.",
+      stats: {
+        characters: "Characters",
+        charactersNoSpaces: "Characters without spaces",
+        words: "Words",
+        sentences: "Sentences",
+        paragraphs: "Paragraphs",
+        lines: "Lines",
+        readingTime: "Reading time",
+      },
+      readingValue: "{minutes} min",
+      privacyTitle: "Counted locally",
+      privacyBody:
+        "Your text never leaves this browser. Nothing is uploaded, saved, or sent to analytics.",
+      sections: [
+        {
+          heading: "What is counted",
+          paragraphs: [
+            "The panel updates seven counts as you type: total characters, characters without spaces, words, sentences, paragraphs, lines, and estimated reading time.",
+          ],
+        },
+        {
+          heading: "Characters and Unicode",
+          paragraphs: [
+            "Characters are Unicode code points, not UTF-16 code units and not user-perceived grapheme clusters. A flag is two code points, and a family emoji joined with zero-width joiners is five. A precomposed `é` is one code point; `e` followed by a combining accent is two. This is why the count can differ from what a word processor calls “characters”.",
+            "The count without spaces removes every Unicode whitespace code point: spaces, tabs, line breaks, and non-breaking spaces. The original text is never normalized or rewritten.",
+          ],
+        },
+        {
+          heading: "Words and sentences",
+          paragraphs: [
+            "Word and sentence boundaries come from the browser's `Intl.Segmenter`, which is Unicode-aware and handles accented Spanish, mixed-language text, and scripts without spaces. Numbers count as words; punctuation and emoji do not. Abbreviations such as `Dr.` may be treated as sentence ends because ICU segmentation cannot reliably detect every abbreviation.",
+            "If the browser has no `Intl.Segmenter`, a built-in Unicode regular-expression fallback is used; rare scripts may segment slightly differently.",
+          ],
+        },
+        {
+          heading: "Paragraphs, lines, and reading time",
+          paragraphs: [
+            "Paragraphs are non-empty blocks separated by one or more blank lines; a single line break stays inside a paragraph. Lines are delimited by LF, CRLF, or CR, and every explicit break counts — `a` followed by a newline is two lines, while an empty editor is zero.",
+            "Reading time assumes 200 words per minute, rounds up to a whole minute, and shows at least one minute for any text that is not only whitespace. It is an estimate for planning, not a measurement.",
+            "To change capitalization without changing the text, use the [case converter](/case-converter); for word counts and speaking time with grapheme characters, use the [word counter](/word-counter).",
+          ],
+        },
+        {
+          heading: "Privacy",
+          paragraphs: [
+            "Counting happens entirely in this page. Nothing you paste is uploaded, saved in browser storage, or included in an analytics event.",
+          ],
+        },
+      ],
+    },
     caseConverter: {
       title: "Case Converter — AppKitX",
       metaDescription:

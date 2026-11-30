@@ -1,0 +1,356 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import checkIcon from "lucide-static/icons/check.svg?raw";
+import copyIcon from "lucide-static/icons/copy.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import textCursorIcon from "lucide-static/icons/text-cursor-input.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.characterCounter;
+const localeMeta = getLocale(locale);
+
+/*
+ * Strings for the client script — count templates, reading time, copy
+ * feedback, and the locale used for number formatting.
+ */
+const scriptStrings = {
+  countOne: tool.countOne,
+  countMany: tool.countMany,
+  readingValue: tool.readingValue,
+  liveSummary: tool.liveSummary,
+  copySuccess: tool.copySuccess,
+  copyFailure: tool.copyFailure,
+  intlLocale: localeMeta.intlLocale,
+};
+
+const smallStats = [
+  { key: "charactersNoSpaces", label: tool.stats.charactersNoSpaces },
+  { key: "words", label: tool.stats.words },
+  { key: "sentences", label: tool.stats.sentences },
+  { key: "paragraphs", label: tool.stats.paragraphs },
+  { key: "lines", label: tool.stats.lines },
+  { key: "readingTime", label: tool.stats.readingTime },
+] as const;
+---
+
+<div data-character-counter data-i18n={JSON.stringify(scriptStrings)}>
+  <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <label for="character-counter-text" class="text-label text-text-primary">
+        {tool.inputLabel}
+      </label>
+      <span
+        class="font-mono text-caption text-text-muted tabular-nums"
+        data-inline-count
+      >
+        {tool.countMany.replace("{count}", "0")}
+      </span>
+    </div>
+    <textarea
+      id="character-counter-text"
+      class="textarea mt-2 min-h-72"
+      placeholder={tool.inputPlaceholder}
+      autocomplete="off"
+      spellcheck="false"
+      aria-describedby="character-counter-hint"
+      data-input
+    ></textarea>
+    <p id="character-counter-hint" class="mt-1 text-caption text-text-muted">
+      {tool.inputHint}
+    </p>
+
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      <button type="button" class="btn btn-secondary" disabled data-copy>
+        <span
+          class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+          aria-hidden="true"
+          set:html={copyIcon}
+        />
+        {tool.copyText}
+      </button>
+      <button type="button" class="btn btn-ghost" data-clear>
+        {tool.clearText}
+      </button>
+    </div>
+
+    <div class="mt-3" role="status" aria-live="polite">
+      <p
+        class="flex items-center gap-1.5 text-caption text-success"
+        hidden
+        data-copy-success
+      >
+        <span
+          class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+          aria-hidden="true"
+          set:html={checkIcon}
+        />
+        {tool.copySuccess}
+      </p>
+      <p
+        class="flex items-center gap-1.5 text-caption text-error"
+        hidden
+        data-copy-error
+      >
+        <span
+          class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+          aria-hidden="true"
+          set:html={alertIcon}
+        />
+        {tool.copyFailure}
+      </p>
+    </div>
+  </div>
+
+  <section
+    class="mt-6"
+    aria-labelledby="character-counter-stats-heading"
+    data-stats-section
+  >
+    <h2
+      id="character-counter-stats-heading"
+      class="text-title text-text-primary"
+    >
+      {tool.statsHeading}
+    </h2>
+    <p class="mt-1 text-caption text-text-muted">{tool.statsHint}</p>
+
+    <div
+      class="mt-4 flex items-start gap-3 rounded-lg border border-dashed border-border-control bg-surface-subtle p-4"
+      data-empty-state
+    >
+      <span
+        class="mt-0.5 h-5 w-5 shrink-0 text-text-muted [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        set:html={textCursorIcon}
+      />
+      <div>
+        <p class="text-label text-text-primary">{tool.emptyTitle}</p>
+        <p class="mt-1 text-caption text-text-muted">{tool.emptyBody}</p>
+      </div>
+    </div>
+
+    <dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="col-span-2 rounded-lg border border-accent-subtle-border bg-accent-subtle p-4">
+        <dt class="text-caption text-text-secondary">
+          {tool.stats.characters}
+        </dt>
+        <dd
+          class="mt-1 font-mono text-mono-result tabular-nums text-text-primary"
+          data-stat="characters"
+        >
+          0
+        </dd>
+      </div>
+      {smallStats.map((stat) => (
+        <div class="rounded-lg border border-border-subtle bg-surface-subtle p-3">
+          <dt class="text-caption text-text-secondary">{stat.label}</dt>
+          <dd
+            class="mt-1 font-mono text-title tabular-nums text-text-primary"
+            data-stat={stat.key}
+          >
+            0
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="mt-4 text-caption text-text-muted">{tool.readingNote}</p>
+
+    <p class="sr-only" role="status" aria-live="polite" data-announcement></p>
+  </section>
+
+  <div class="mt-6 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { interpolate } from "../i18n/interpolate";
+  import {
+    countCharacterText,
+    type CharacterStatistics,
+  } from "../lib/character-count";
+
+  interface ScriptStrings {
+    countOne: string;
+    countMany: string;
+    readingValue: string;
+    liveSummary: string;
+    copySuccess: string;
+    copyFailure: string;
+    intlLocale: string;
+  }
+
+  const root = document.querySelector<HTMLElement>("[data-character-counter]");
+
+  if (root) {
+    const i18n: ScriptStrings = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Character counter: missing ${selector}`);
+      return el;
+    };
+
+    const input = requireEl<HTMLTextAreaElement>("[data-input]");
+    const copyButton = requireEl<HTMLButtonElement>("[data-copy]");
+    const clearButton = requireEl<HTMLButtonElement>("[data-clear]");
+    const copySuccess = requireEl<HTMLElement>("[data-copy-success]");
+    const copyError = requireEl<HTMLElement>("[data-copy-error]");
+    const emptyState = requireEl<HTMLElement>("[data-empty-state]");
+    const inlineCount = requireEl<HTMLElement>("[data-inline-count]");
+    const announcement = requireEl<HTMLElement>("[data-announcement]");
+    const numberFormat = new Intl.NumberFormat(i18n.intlLocale);
+
+    const statElements: Record<string, HTMLElement> = {};
+    for (const element of root.querySelectorAll<HTMLElement>("[data-stat]")) {
+      const key = element.dataset.stat;
+      if (key) statElements[key] = element;
+    }
+
+    let feedbackTimer: number | undefined;
+    let statsFrame: number | undefined;
+    let announceTimer: number | undefined;
+    let copyBusy = false;
+    let latestStats: CharacterStatistics | null = null;
+
+    const clearFeedback = (): void => {
+      window.clearTimeout(feedbackTimer);
+      copySuccess.hidden = true;
+      copyError.hidden = true;
+    };
+
+    const showFeedback = (message: HTMLElement): void => {
+      window.clearTimeout(feedbackTimer);
+      copySuccess.hidden = true;
+      copyError.hidden = true;
+      message.hidden = false;
+      feedbackTimer = window.setTimeout(() => {
+        message.hidden = true;
+      }, 3000);
+    };
+
+    const setStats = (stats: CharacterStatistics): void => {
+      const values: Record<string, number> = {
+        characters: stats.characters,
+        charactersNoSpaces: stats.charactersNoSpaces,
+        words: stats.words,
+        sentences: stats.sentences,
+        paragraphs: stats.paragraphs,
+        lines: stats.lines,
+      };
+
+      for (const [key, element] of Object.entries(statElements)) {
+        const value = values[key] ?? 0;
+        const next =
+          key === "readingTime"
+            ? interpolate(i18n.readingValue, {
+                minutes: numberFormat.format(stats.readingMinutes),
+              })
+            : numberFormat.format(value);
+        if (element.textContent !== next) element.textContent = next;
+      }
+
+      inlineCount.textContent = interpolate(
+        stats.characters === 1 ? i18n.countOne : i18n.countMany,
+        { count: numberFormat.format(stats.characters) },
+      );
+    };
+
+    const updateAvailability = (): void => {
+      const empty = input.value === "";
+      emptyState.hidden = !empty;
+      copyButton.disabled = empty;
+    };
+
+    const render = (): void => {
+      updateAvailability();
+      latestStats = countCharacterText(input.value);
+      setStats(latestStats);
+    };
+
+    const cancelScheduledStats = (): void => {
+      if (statsFrame === undefined) return;
+      window.cancelAnimationFrame(statsFrame);
+      statsFrame = undefined;
+    };
+
+    const scheduleStats = (): void => {
+      if (statsFrame !== undefined) return;
+      statsFrame = window.requestAnimationFrame(() => {
+        statsFrame = undefined;
+        render();
+      });
+    };
+
+    /* Debounced summary so screen readers are not interrupted on every key. */
+    const scheduleAnnouncement = (): void => {
+      window.clearTimeout(announceTimer);
+      announceTimer = window.setTimeout(() => {
+        if (!latestStats || input.value.trim() === "") {
+          announcement.textContent = "";
+          return;
+        }
+        announcement.textContent = interpolate(i18n.liveSummary, {
+          characters: numberFormat.format(latestStats.characters),
+          words: numberFormat.format(latestStats.words),
+        });
+      }, 600);
+    };
+
+    input.addEventListener("input", () => {
+      clearFeedback();
+      updateAvailability();
+      scheduleStats();
+      scheduleAnnouncement();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      if (input.value === "" || copyBusy) return;
+      copyBusy = true;
+      clearFeedback();
+
+      try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        /* The original value, including whitespace and line breaks. */
+        await navigator.clipboard.writeText(input.value);
+        showFeedback(copySuccess);
+      } catch {
+        showFeedback(copyError);
+      } finally {
+        copyBusy = false;
+      }
+    });
+
+    clearButton.addEventListener("click", () => {
+      cancelScheduledStats();
+      window.clearTimeout(announceTimer);
+      input.value = "";
+      announcement.textContent = "";
+      clearFeedback();
+      render();
+      input.focus();
+    });
+
+    render();
+  }
+</script>

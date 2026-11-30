@@ -2513,6 +2513,95 @@ export const es: Dictionary = {
         },
       ],
     },
+    characterCounter: {
+      title: "Contador de caracteres — AppKitX",
+      metaDescription:
+        "Contador de caracteres gratis: cuenta caracteres con y sin espacios, palabras, frases, párrafos, líneas y tiempo de lectura mientras escribes. Compatible con Unicode y todo en tu navegador.",
+      name: "Contador de caracteres",
+      description:
+        "Cuenta puntos de código Unicode, palabras, frases, párrafos, líneas y tiempo de lectura al instante, sin que el texto salga de la página.",
+      cardDescription:
+        "Cuenta caracteres, palabras, frases, párrafos y tiempo de lectura al instante.",
+      keywords: [
+        "contador de caracteres",
+        "contar caracteres",
+        "número de caracteres",
+        "contador de letras",
+        "caracteres con espacios",
+        "caracteres sin espacios",
+        "contador de palabras y caracteres",
+        "contador de texto",
+        "caracteres unicode",
+      ],
+      inputLabel: "Tu texto",
+      inputPlaceholder: "Escribe o pega tu texto aquí…",
+      inputHint:
+        "Sin límite de longitud. Los recuentos se actualizan mientras escribes.",
+      copyText: "Copiar texto",
+      clearText: "Borrar texto",
+      copySuccess: "Texto copiado al portapapeles.",
+      copyFailure:
+        "No se pudo copiar. Selecciona el texto y cópialo manualmente.",
+      statsHeading: "Recuento en vivo",
+      statsHint: "Todos los recuentos se actualizan mientras escribes.",
+      readingNote:
+        "El tiempo de lectura supone 200 palabras por minuto y se redondea hacia arriba; cualquier texto con contenido muestra al menos un minuto.",
+      countOne: "{count} carácter",
+      countMany: "{count} caracteres",
+      emptyTitle: "Aún no hay nada que contar",
+      emptyBody:
+        "Empieza a escribir o pega texto arriba. Los recuentos aparecen aquí mientras avanzas.",
+      liveSummary: "Caracteres: {characters}. Palabras: {words}.",
+      stats: {
+        characters: "Caracteres",
+        charactersNoSpaces: "Caracteres sin espacios",
+        words: "Palabras",
+        sentences: "Frases",
+        paragraphs: "Párrafos",
+        lines: "Líneas",
+        readingTime: "Tiempo de lectura",
+      },
+      readingValue: "{minutes} min",
+      privacyTitle: "Contado localmente",
+      privacyBody:
+        "Tu texto nunca sale de este navegador. No se sube, no se guarda y no se envía a analíticas.",
+      sections: [
+        {
+          heading: "Qué se cuenta",
+          paragraphs: [
+            "El panel actualiza siete recuentos mientras escribes: caracteres totales, caracteres sin espacios, palabras, frases, párrafos, líneas y tiempo de lectura estimado.",
+          ],
+        },
+        {
+          heading: "Caracteres y Unicode",
+          paragraphs: [
+            "Los caracteres son puntos de código Unicode, no unidades UTF-16 ni grupos de grafemas percibidos por el usuario. Una bandera son dos puntos de código y un emoji de familia unido con cero anchos es cinco. Una `é` precompuesta es un punto de código; una `e` seguida de un acento combinado son dos. Por eso el recuento puede diferir de lo que un procesador de textos llama «caracteres».",
+            "El recuento sin espacios elimina todos los puntos de código de espacio en blanco Unicode: espacios, tabuladores, saltos de línea y espacios no separables. El texto original nunca se normaliza ni se reescribe.",
+          ],
+        },
+        {
+          heading: "Palabras y frases",
+          paragraphs: [
+            "Los límites de palabra y frase proceden de `Intl.Segmenter` del navegador, que entiende Unicode y maneja español con acentos, texto mezclado y escrituras sin espacios. Los números cuentan como palabras; la puntuación y los emoji no. Abreviaturas como `Dr.` pueden tratarse como final de frase porque la segmentación ICU no detecta todas las abreviaturas.",
+            "Si el navegador no dispone de `Intl.Segmenter`, se usa una alternativa integrada basada en expresiones regulares Unicode; algunas escrituras poco habituales pueden segmentarse de forma algo distinta.",
+          ],
+        },
+        {
+          heading: "Párrafos, líneas y tiempo de lectura",
+          paragraphs: [
+            "Los párrafos son bloques con contenido separados por una o más líneas en blanco; un solo salto de línea permanece dentro del párrafo. Las líneas se delimitan con LF, CRLF o CR, y cada salto explícito cuenta: `a` seguido de un salto son dos líneas, mientras que un editor vacío tiene cero.",
+            "El tiempo de lectura supone 200 palabras por minuto, se redondea al minuto completo y muestra al menos un minuto para cualquier texto que no sea solo espacios en blanco. Es una estimación para planificar, no una medición.",
+            "Para cambiar mayúsculas y minúsculas sin cambiar el significado, usa el [conversor de mayúsculas](/case-converter); para recuentos de palabras y tiempo de habla con caracteres percibidos, usa el [contador de palabras](/word-counter).",
+          ],
+        },
+        {
+          heading: "Privacidad",
+          paragraphs: [
+            "El recuento ocurre por completo en esta página. Nada de lo que pegues se sube, se guarda en el almacenamiento del navegador ni se incluye en un evento de analíticas.",
+          ],
+        },
+      ],
+    },
     caseConverter: {
       title: "Conversor de mayúsculas y minúsculas — AppKitX",
       metaDescription:

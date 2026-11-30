@@ -100,7 +100,7 @@ test("arrow keys wrap through results and Enter activates the selection", async 
   await page.goto("/");
   await openWithShortcut(page);
 
-  await expect(page.getByRole("option")).toHaveCount(24);
+  await expect(page.getByRole("option")).toHaveCount(25);
 
   await page.keyboard.press("ArrowDown");
   await expect(searchInput(page)).toHaveAttribute(
@@ -115,7 +115,7 @@ test("arrow keys wrap through results and Enter activates the selection", async 
   await page.keyboard.press("ArrowUp");
   await expect(searchInput(page)).toHaveAttribute(
     "aria-activedescendant",
-    "search-option-23",
+    "search-option-24",
   );
 
   await page.keyboard.press("ArrowDown");
@@ -146,7 +146,7 @@ test("typing filters results and shows the empty state", async ({ page }) => {
   await expect(searchInput(page)).toHaveAttribute("aria-expanded", "false");
 
   await searchInput(page).fill("");
-  await expect(page.getByRole("option")).toHaveCount(24);
+  await expect(page.getByRole("option")).toHaveCount(25);
   await expect(empty).toBeHidden();
   await expect(searchInput(page)).toHaveAttribute("aria-expanded", "true");
 });
@@ -231,6 +231,7 @@ test("only lists registered tools with unique routes", async ({ page }) => {
     "/base64-encoder/",
     "/bmi-calculator/",
     "/case-converter/",
+    "/character-counter/",
     "/compound-interest-calculator/",
     "/date-calculator/",
     "/discount-calculator/",
@@ -290,14 +291,25 @@ test("finds and opens the text tools by keyword", async ({ page }) => {
   await openWithShortcut(page);
 
   await searchInput(page).fill("character count");
+  /* The Character Counter title contains "character count". */
+  await expect(page.getByRole("option")).toHaveCount(2);
+  await expect(page.getByRole("option").first()).toContainText(
+    "Character Counter",
+  );
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/character-counter\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Character Counter",
+  );
+
+  await openWithShortcut(page);
+  await searchInput(page).fill("word count");
   await expect(page.getByRole("option")).toHaveCount(1);
   await expect(page.getByRole("option")).toContainText("Word Counter");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/word-counter\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Word Counter",
-  );
 
   await openWithShortcut(page);
   await searchInput(page).fill("uppercase");
@@ -305,9 +317,12 @@ test("finds and opens the text tools by keyword", async ({ page }) => {
   await expect(page.getByRole("option")).toContainText("Case Converter");
 
   await searchInput(page).fill("text tools");
-  await expect(page.getByRole("option")).toHaveCount(2);
+  await expect(page.getByRole("option")).toHaveCount(3);
   await expect(page.getByRole("option").nth(0)).toContainText("Word Counter");
   await expect(page.getByRole("option").nth(1)).toContainText("Case Converter");
+  await expect(page.getByRole("option").nth(2)).toContainText(
+    "Character Counter",
+  );
 });
 
 test("finds and opens the date tools by keyword", async ({ page }) => {
@@ -474,7 +489,7 @@ test("uses the full-screen sheet at 320px without horizontal overflow", async ({
   if (!box) throw new Error("palette is not visible");
   expect(box.width).toBeGreaterThanOrEqual(319);
   await expect(searchInput(page)).toBeVisible();
-  await expect(page.getByRole("option")).toHaveCount(24);
+  await expect(page.getByRole("option")).toHaveCount(25);
 });
 
 test("the Spanish palette searches localized tools and stays localized", async ({
@@ -536,7 +551,6 @@ test("the Spanish palette finds the loan calculator and unit converter", async (
     ["velocidad", "Conversor de velocidad", "/es/speed-converter/"],
     ["nudos", "Conversor de velocidad", "/es/speed-converter/"],
     ["código qr", "Generador de códigos QR", "/es/qr-code-generator/"],
-    ["contador de palabras", "Contador de palabras", "/es/word-counter/"],
     [
       "mayúsculas",
       "Conversor de mayúsculas y minúsculas",
@@ -551,6 +565,17 @@ test("the Spanish palette finds the loan calculator and unit converter", async (
     await expect(page.getByRole("option")).toHaveAttribute("href", href);
   }
 
+  /* Both counters match "contador de palabras"; Word Counter ranks first. */
+  await searchInput(page).fill("contador de palabras");
+  await expect(page.getByRole("option")).toHaveCount(2);
+  await expect(page.getByRole("option").first()).toContainText(
+    "Contador de palabras",
+  );
+  await expect(page.getByRole("option").first()).toHaveAttribute(
+    "href",
+    "/es/word-counter/",
+  );
+
   /* Shipped tools stay searchable in Spanish. */
   await searchInput(page).fill("codificador");
   await expect(page.getByRole("option")).toHaveCount(1);
@@ -561,5 +586,5 @@ test("the Spanish palette finds the loan calculator and unit converter", async (
   await expect(page.getByRole("option")).toContainText("Calculadora de fechas");
 
   await searchInput(page).fill("");
-  await expect(page.getByRole("option")).toHaveCount(24);
+  await expect(page.getByRole("option")).toHaveCount(25);
 });
