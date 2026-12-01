@@ -256,7 +256,7 @@ test("the English developer tools page lists the registered tools", async ({
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Open tool" });
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
   await expect(cards.nth(0)).toContainText("Base64 Encoder");
   await expect(cards.nth(0)).toHaveAttribute("href", "/base64-encoder/");
   await expect(cards.nth(1)).toContainText("JSON Formatter");
@@ -272,6 +272,8 @@ test("the English developer tools page lists the registered tools", async ({
     "href",
     "/random-number-generator/",
   );
+  await expect(cards.nth(6)).toContainText("XML Formatter");
+  await expect(cards.nth(6)).toHaveAttribute("href", "/xml-formatter/");
 
   await page.screenshot({
     path: "test-results/category-developer-tools-en.png",
@@ -307,7 +309,7 @@ test("the Spanish developer tools page is fully localized", async ({
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Abrir herramienta" });
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
   await expect(cards.nth(0)).toContainText("Codificador Base64");
   await expect(cards.nth(0)).toHaveAttribute("href", "/es/base64-encoder/");
   await expect(cards.nth(1)).toContainText("Formateador JSON");
@@ -323,6 +325,8 @@ test("the Spanish developer tools page is fully localized", async ({
     "href",
     "/es/random-number-generator/",
   );
+  await expect(cards.nth(6)).toContainText("Formateador XML");
+  await expect(cards.nth(6)).toHaveAttribute("href", "/es/xml-formatter/");
 
   await page.screenshot({
     path: "test-results/category-developer-tools-es.png",

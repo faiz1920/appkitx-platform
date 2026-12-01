@@ -1,0 +1,406 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import checkIcon from "lucide-static/icons/check.svg?raw";
+import copyIcon from "lucide-static/icons/copy.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.xmlFormatter;
+const localeMeta = getLocale(locale);
+
+const scriptStrings = {
+  tool,
+  intlLocale: localeMeta.intlLocale,
+};
+---
+
+<div data-xml-tool data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-tool-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <div class="flex flex-wrap items-end gap-4">
+        <fieldset class="min-w-[220px]">
+          <legend class="text-label text-text-primary">
+            {tool.indentLabel}
+          </legend>
+          <div class="segmented mt-2 [&_label]:h-11">
+            <label>
+              <input
+                type="radio"
+                name="indent"
+                value="2"
+                class="sr-only"
+                checked
+              />
+              {tool.indentTwo}
+            </label>
+            <label>
+              <input type="radio" name="indent" value="4" class="sr-only" />
+              {tool.indentFour}
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="submit" class="btn btn-primary" disabled data-format>
+            {tool.format}
+          </button>
+          <button type="button" class="btn btn-secondary" disabled data-minify>
+            {tool.minify}
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            disabled
+            data-validate
+          >
+            {tool.validate}
+          </button>
+          <button type="button" class="btn btn-ghost" data-example>
+            {tool.loadExample}
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div>
+      <label for="xml-input" class="text-label text-text-primary">
+        {tool.inputLabel}
+      </label>
+      <textarea
+        id="xml-input"
+        class="textarea mt-2 min-h-[320px] font-mono text-[15px]"
+        placeholder={tool.inputPlaceholder}
+        spellcheck="false"
+        autocomplete="off"
+        aria-describedby="xml-hint xml-error xml-error-detail"
+        data-input
+      ></textarea>
+      <p id="xml-hint" class="mt-1 text-caption text-text-muted">
+        {tool.inputHint}
+      </p>
+      <p id="xml-error" class="field-error mt-1" hidden data-error>
+        <span aria-hidden="true" set:html={alertIcon} />
+        <span data-error-text></span>
+      </p>
+      <p
+        id="xml-error-detail"
+        class="mt-1 text-caption text-text-muted"
+        hidden
+        data-error-detail
+      >
+        <span>{tool.errorDetailLabel}</span>{" "}
+        <code class="inline-code" data-error-detail-text></code>
+      </p>
+    </div>
+
+    <div>
+      <label for="xml-output" class="text-label text-text-primary">
+        {tool.outputLabel}
+      </label>
+      <textarea
+        id="xml-output"
+        class="textarea mt-2 min-h-[320px] bg-surface-subtle font-mono text-[15px]"
+        placeholder={tool.outputPlaceholder}
+        readonly
+        data-output
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center gap-3">
+    <button type="button" class="btn btn-secondary" disabled data-copy>
+      <span
+        class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        set:html={copyIcon}
+      />
+      {tool.copyOutput}
+    </button>
+    <button type="button" class="btn btn-ghost" data-clear>
+      {tool.clear}
+    </button>
+  </div>
+
+  <p
+    class="mt-3 text-caption text-text-muted"
+    role="status"
+    aria-live="polite"
+    data-status
+  ></p>
+
+  <div class="mt-1" role="status" aria-live="polite">
+    <p
+      class="flex items-center gap-1.5 text-caption text-success"
+      hidden
+      data-copy-success
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={checkIcon}
+      />
+      {tool.copySuccess}
+    </p>
+    <p
+      class="flex items-center gap-1.5 text-caption text-error"
+      hidden
+      data-copy-error
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={alertIcon}
+      />
+      {tool.copyFailure}
+    </p>
+  </div>
+
+  <div class="mt-6 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    formatXml,
+    minifyXml,
+    validateXml,
+    type XmlOperationResult,
+    type XmlValidationResult,
+  } from "../lib/xml-format";
+  import { interpolate } from "../i18n/interpolate";
+  import type { XmlFormatterToolStrings } from "../i18n/dictionary";
+
+  const root = document.querySelector<HTMLElement>("[data-xml-tool]");
+
+  if (root) {
+    const i18n: {
+      tool: XmlFormatterToolStrings;
+      intlLocale: string;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`XML formatter: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-tool-form]");
+    const input = requireEl<HTMLTextAreaElement>("[data-input]");
+    const output = requireEl<HTMLTextAreaElement>("[data-output]");
+    const indentRadios = Array.from(
+      root.querySelectorAll<HTMLInputElement>('input[name="indent"]'),
+    );
+    const indentSize = (): number =>
+      Number(
+        root.querySelector<HTMLInputElement>('input[name="indent"]:checked')
+          ?.value ?? "2",
+      );
+    const formatButton = requireEl<HTMLButtonElement>("[data-format]");
+    const minifyButton = requireEl<HTMLButtonElement>("[data-minify]");
+    const validateButton = requireEl<HTMLButtonElement>("[data-validate]");
+    const exampleButton = requireEl<HTMLButtonElement>("[data-example]");
+    const copyButton = requireEl<HTMLButtonElement>("[data-copy]");
+    const clearButton = requireEl<HTMLButtonElement>("[data-clear]");
+    const errorWrap = requireEl<HTMLElement>("[data-error]");
+    const errorText = requireEl<HTMLElement>("[data-error-text]");
+    const errorDetail = requireEl<HTMLElement>("[data-error-detail]");
+    const errorDetailText = requireEl<HTMLElement>("[data-error-detail-text]");
+    const status = requireEl<HTMLElement>("[data-status]");
+    const copySuccess = requireEl<HTMLElement>("[data-copy-success]");
+    const copyError = requireEl<HTMLElement>("[data-copy-error]");
+
+    const tool = i18n.tool;
+    const numberFormat = new Intl.NumberFormat(i18n.intlLocale);
+
+    let copyTimer: number | undefined;
+    let copyBusy = false;
+
+    const clearCopyFeedback = (): void => {
+      window.clearTimeout(copyTimer);
+      copySuccess.hidden = true;
+      copyError.hidden = true;
+    };
+
+    const updateAvailability = (): void => {
+      const empty = input.value.trim() === "";
+      formatButton.disabled = empty;
+      minifyButton.disabled = empty;
+      validateButton.disabled = empty;
+      copyButton.disabled = output.value === "";
+    };
+
+    const clearError = (): void => {
+      errorWrap.hidden = true;
+      errorText.textContent = "";
+      errorDetail.hidden = true;
+      errorDetailText.textContent = "";
+      input.removeAttribute("aria-invalid");
+    };
+
+    const errorMessage = (
+      result:
+        | Extract<XmlOperationResult, { ok: false }>
+        | Extract<XmlValidationResult, { ok: false }>,
+    ): string => {
+      if (result.issue === "empty") return tool.errors.empty;
+      if (result.issue === "tooLarge") return tool.errors.tooLarge;
+      if (result.issue === "entity") return tool.errors.entity;
+      if (result.issue === "unsafe") return tool.errors.unsafe;
+      if (result.line !== undefined && result.column !== undefined) {
+        return interpolate(tool.errors.invalidAt, {
+          line: result.line,
+          column: result.column,
+        });
+      }
+      if (result.line !== undefined) {
+        return interpolate(tool.errors.invalidAtLine, {
+          line: result.line,
+        });
+      }
+      return tool.errors.invalid;
+    };
+
+    const showError = (
+      result:
+        | Extract<XmlOperationResult, { ok: false }>
+        | Extract<XmlValidationResult, { ok: false }>,
+    ): void => {
+      errorWrap.hidden = false;
+      errorText.textContent = errorMessage(result);
+      input.setAttribute("aria-invalid", "true");
+      if (result.detail) {
+        errorDetailText.textContent = result.detail;
+        errorDetail.hidden = false;
+      } else {
+        errorDetailText.textContent = "";
+        errorDetail.hidden = true;
+      }
+      input.focus();
+    };
+
+    const resetOutput = (): void => {
+      output.value = "";
+      status.textContent = "";
+      clearCopyFeedback();
+      updateAvailability();
+    };
+
+    const setStatus = (template: string, count: number): void => {
+      status.textContent = interpolate(template, {
+        count: numberFormat.format(count),
+      });
+    };
+
+    const run = (action: "format" | "minify" | "validate"): void => {
+      clearError();
+      clearCopyFeedback();
+
+      if (action === "validate") {
+        const result = validateXml(input.value);
+        if (!result.ok) {
+          showError(result);
+          return;
+        }
+        setStatus(tool.statusValid, input.value.length);
+        return;
+      }
+
+      const result =
+        action === "format"
+          ? formatXml(input.value, indentSize())
+          : minifyXml(input.value);
+
+      if (!result.ok) {
+        resetOutput();
+        showError(result);
+        return;
+      }
+
+      output.value = result.output;
+      setStatus(
+        action === "format" ? tool.statusFormatted : tool.statusMinified,
+        output.value.length,
+      );
+      updateAvailability();
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      run("format");
+    });
+
+    minifyButton.addEventListener("click", () => run("minify"));
+    validateButton.addEventListener("click", () => run("validate"));
+
+    exampleButton.addEventListener("click", () => {
+      input.value = tool.exampleXml;
+      clearError();
+      resetOutput();
+      status.textContent = tool.statusExample;
+      updateAvailability();
+      input.focus();
+    });
+
+    input.addEventListener("input", () => {
+      clearError();
+      resetOutput();
+      updateAvailability();
+    });
+
+    for (const radio of indentRadios) {
+      radio.addEventListener("change", () => {
+        resetOutput();
+      });
+    }
+
+    clearButton.addEventListener("click", () => {
+      input.value = "";
+      clearError();
+      resetOutput();
+      clearCopyFeedback();
+      updateAvailability();
+      input.focus();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      if (output.value === "" || copyBusy) return;
+      copyBusy = true;
+      clearCopyFeedback();
+      try {
+        await navigator.clipboard.writeText(output.value);
+        copySuccess.hidden = false;
+        copyTimer = window.setTimeout(() => {
+          copySuccess.hidden = true;
+        }, 2000);
+      } catch {
+        copyError.hidden = false;
+      } finally {
+        copyBusy = false;
+      }
+    });
+
+    updateAvailability();
+  }
+</script>

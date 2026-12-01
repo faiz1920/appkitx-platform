@@ -103,6 +103,9 @@ describe("dictionary token parity", () => {
       const leaves = new Map<string, string>();
       collectStrings(dictionary, "", leaves);
       for (const [path, text] of leaves) {
+        /* The XML formatter's sample is a code document, not prose; CDATA
+           contains square brackets that are not inline-link markers. */
+        if (path.endsWith(".exampleXml")) continue;
         const opens = (text.match(/\[/g) ?? []).length;
         const closings = (text.match(/\]\(/g) ?? []).length;
         expect(opens, `${code}:${path}`).toBe(closings);

@@ -1922,6 +1922,116 @@ export const en: Dictionary = {
         },
       ],
     },
+    xmlFormatter: {
+      title: "XML Formatter — AppKitX",
+      metaDescription:
+        "Free XML formatter and validator: beautify or minify XML in your browser with 2- or 4-space indentation. Namespaces, comments, CDATA, processing instructions, and mixed content are preserved.",
+      name: "XML Formatter",
+      description:
+        "Format, minify, and validate XML with namespace, comment, CDATA, and mixed-content preservation — entirely in your browser.",
+      cardDescription: "Format, minify, and validate XML in your browser.",
+      keywords: [
+        "xml formatter",
+        "format xml",
+        "beautify xml",
+        "xml validator",
+        "minify xml",
+        "xml pretty print",
+        "xml editor",
+        "validate xml",
+      ],
+      inputLabel: "XML input",
+      inputPlaceholder: "<root>\n  <item>value</item>\n</root>",
+      inputHint:
+        "Paste XML or load the example. Parsing and formatting stay in this browser.",
+      outputLabel: "Formatted output",
+      outputPlaceholder: "Formatted XML appears here.",
+      indentLabel: "Indentation",
+      indentTwo: "2 spaces",
+      indentFour: "4 spaces",
+      format: "Format XML",
+      minify: "Minify",
+      validate: "Validate",
+      loadExample: "Load example",
+      copyOutput: "Copy output",
+      clear: "Clear",
+      statusFormatted: "Formatted · {count} characters",
+      statusMinified: "Minified · {count} characters",
+      statusValid: "Valid XML · {count} characters",
+      statusExample: "Example loaded.",
+      copySuccess: "Output copied to your clipboard.",
+      copyFailure: "Copy failed — select the output and copy it manually.",
+      errorDetailLabel: "Parser detail:",
+      errors: {
+        empty: "Paste or type XML first.",
+        invalid: "Invalid XML.",
+        invalidAt: "Invalid XML at line {line}, column {column}.",
+        invalidAtLine: "Invalid XML at line {line}.",
+        unsafe:
+          "This XML could not be safely formatted without changing its content.",
+        tooLarge: "This document is nested too deeply to process safely.",
+        entity:
+          "Documents with custom entity declarations are not supported for safety.",
+      },
+      exampleXml: `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Example order. Edit anything and format it again. -->
+<order xmlns="urn:example:shop" xmlns:customer="urn:example:customer" id="A-1042" status="pending">
+  <customer:name>Ada Lovelace</customer:name>
+  <items>
+    <item sku="KB-01" quantity="2">
+      <name>Mechanical keyboard</name>
+      <price currency="USD">129.00</price>
+    </item>
+    <item sku="CB-02" quantity="1">
+      <name>USB-C cable</name>
+      <price currency="USD">19.50</price>
+    </item>
+  </items>
+  <note><![CDATA[Deliver before 5 PM & call on arrival.]]></note>
+  <message>Thanks for your <em>order</em>!</message>
+  <?source warehouse?>
+</order>`,
+      privacyTitle: "Processed locally",
+      privacyBody:
+        "Your XML never leaves this browser. Nothing is uploaded, stored, or sent to analytics.",
+      sections: [
+        {
+          heading: "How it works",
+          paragraphs: [
+            "Paste XML into the editor, choose 2- or 4-space indentation, then select Format XML. Minify removes formatting whitespace, and Validate reports whether the document is well-formed without producing output.",
+            "The output area is read-only and is cleared when the input changes, so it always reflects the current document. Copy output copies exactly what is shown.",
+          ],
+        },
+        {
+          heading: "What is preserved",
+          paragraphs: [
+            "Namespaces and namespace declarations, attributes and their values, comments, CDATA sections, processing instructions, the XML declaration, and the DOCTYPE are preserved. Empty elements are written as `<a/>`; entity references and attribute quotes may be re-escaped, but the parsed values do not change.",
+            "Documents that use custom entities fail to parse because browsers do not expand DTD-declared entities. The parser detail explains the failure instead of guessing.",
+          ],
+        },
+        {
+          heading: "Mixed content and whitespace",
+          paragraphs: [
+            "The formatter only adds line breaks and indentation where an element contains element children and no meaningful text or CDATA. Elements with mixed content are kept inline, and text-only elements keep every space exactly as entered. This prevents indentation from changing the text a program or person reads.",
+            "Minification removes whitespace-only text between block children. It never removes text from mixed-content or text-only elements. If the result cannot be proved equivalent by reparsing and comparing the document structure, no output is returned.",
+          ],
+        },
+        {
+          heading: "Parser safety and limits",
+          paragraphs: [
+            "Parsing uses the browser's native XML parser, not HTML and not regular expressions. XML is never executed and external DTDs or entities are not fetched. A document nested more than 2,048 levels deep is rejected rather than risking a stack overflow.",
+            "Line and column numbers come from the browser's parser message when available; the technical parser detail is shown separately.",
+          ],
+        },
+        {
+          heading: "Privacy and related tools",
+          paragraphs: [
+            "Everything happens in this page. Your XML is not uploaded, saved in browser storage, or included in an analytics event.",
+            "To format JSON instead, use the [JSON formatter](/json-formatter); to move XML through a text-only channel, use the [Base64 encoder](/base64-encoder).",
+          ],
+        },
+      ],
+    },
     qrCodeGenerator: {
       title: "QR Code Generator — AppKitX",
       metaDescription:

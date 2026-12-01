@@ -744,6 +744,61 @@ export interface JsonFormatterToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** XML Formatter page labels and interface strings. */
+export interface XmlFormatterToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  inputLabel: string;
+  inputPlaceholder: string;
+  inputHint: string;
+  outputLabel: string;
+  outputPlaceholder: string;
+  indentLabel: string;
+  indentTwo: string;
+  indentFour: string;
+  format: string;
+  minify: string;
+  validate: string;
+  loadExample: string;
+  copyOutput: string;
+  clear: string;
+  /** Result status; token: {count}. */
+  statusFormatted: string;
+  /** Result status; token: {count}. */
+  statusMinified: string;
+  /** Validation status; token: {count}. */
+  statusValid: string;
+  statusExample: string;
+  copySuccess: string;
+  copyFailure: string;
+  errorDetailLabel: string;
+  errors: {
+    empty: string;
+    invalid: string;
+    /** Positioned parse error; tokens: {line}, {column}. */
+    invalidAt: string;
+    /** Parse error with a line but no column; token: {line}. */
+    invalidAtLine: string;
+    unsafe: string;
+    tooLarge: string;
+    entity: string;
+  };
+  /** Example document loaded by the example action. */
+  exampleXml: string;
+  privacyTitle: string;
+  privacyBody: string;
+  /** Explanation sections rendered by ProseText below the tool. */
+  sections: readonly ProseSectionStrings[];
+}
+
 /** Shared labels for one QR input field. */
 export interface QrFieldStrings {
   label: string;
@@ -1679,6 +1734,7 @@ export interface ToolsStrings {
   gpaCalculator: GpaCalculatorToolStrings;
   base64: Base64ToolStrings;
   json: JsonFormatterToolStrings;
+  xmlFormatter: XmlFormatterToolStrings;
   qrCodeGenerator: QrCodeGeneratorToolStrings;
   uuidGenerator: UuidGeneratorToolStrings;
   hashGenerator: HashGeneratorToolStrings;
