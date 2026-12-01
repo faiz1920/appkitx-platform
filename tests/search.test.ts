@@ -322,6 +322,7 @@ describe("searchTools", () => {
     ]);
     expect(searchTools("minify", tools).map((tool) => tool.href)).toEqual([
       "/json-formatter",
+      "/xml-formatter",
     ]);
     expect(searchTools("qr code", tools).map((tool) => tool.href)).toEqual([
       "/qr-code-generator",
@@ -335,6 +336,9 @@ describe("searchTools", () => {
     expect(
       searchTools("random number", tools).map((tool) => tool.href),
     ).toEqual(["/random-number-generator"]);
+    expect(searchTools("xml", tools).map((tool) => tool.href)).toEqual([
+      "/xml-formatter",
+    ]);
     expect(searchTools("bmi", tools).map((tool) => tool.href)).toEqual([
       "/bmi-calculator",
     ]);
@@ -350,6 +354,7 @@ describe("searchTools", () => {
       "/uuid-generator",
       "/hash-generator",
       "/random-number-generator",
+      "/xml-formatter",
     ]);
   });
 
@@ -594,6 +599,7 @@ describe("localized search catalogs", () => {
       "/uuid-generator",
       "/hash-generator",
       "/random-number-generator",
+      "/xml-formatter",
     ]);
   });
 

@@ -1948,6 +1948,117 @@ export const es: Dictionary = {
         },
       ],
     },
+    xmlFormatter: {
+      title: "Formateador XML — AppKitX",
+      metaDescription:
+        "Formateador y validador XML gratis: embellece o minifica XML en tu navegador con sangría de 2 o 4 espacios. Se conservan espacios de nombres, comentarios, CDATA, instrucciones de procesamiento y contenido mixto.",
+      name: "Formateador XML",
+      description:
+        "Formatea, minifica y valida XML conservando espacios de nombres, comentarios, CDATA y contenido mixto, todo en tu navegador.",
+      cardDescription: "Formatea, minifica y valida XML en tu navegador.",
+      keywords: [
+        "formateador xml",
+        "formatear xml",
+        "embellecer xml",
+        "validador xml",
+        "minificar xml",
+        "xml con sangría",
+        "editor xml",
+        "validar xml",
+      ],
+      inputLabel: "XML de entrada",
+      inputPlaceholder: "<raiz>\n  <elemento>valor</elemento>\n</raiz>",
+      inputHint:
+        "Pega XML o carga el ejemplo. El análisis y el formato se quedan en este navegador.",
+      outputLabel: "Salida formateada",
+      outputPlaceholder: "El XML formateado aparece aquí.",
+      indentLabel: "Sangría",
+      indentTwo: "2 espacios",
+      indentFour: "4 espacios",
+      format: "Formatear XML",
+      minify: "Minificar",
+      validate: "Validar",
+      loadExample: "Cargar ejemplo",
+      copyOutput: "Copiar salida",
+      clear: "Limpiar",
+      statusFormatted: "Formateado · {count} caracteres",
+      statusMinified: "Minificado · {count} caracteres",
+      statusValid: "XML válido · {count} caracteres",
+      statusExample: "Ejemplo cargado.",
+      copySuccess: "Salida copiada al portapapeles.",
+      copyFailure:
+        "No se pudo copiar. Selecciona la salida y cópiala manualmente.",
+      errorDetailLabel: "Detalle del analizador:",
+      errors: {
+        empty: "Pega o escribe XML primero.",
+        invalid: "XML no válido.",
+        invalidAt: "XML no válido en la línea {line}, columna {column}.",
+        invalidAtLine: "XML no válido en la línea {line}.",
+        unsafe: "No se pudo formatear este XML sin cambiar su contenido.",
+        tooLarge:
+          "Este documento está anidado demasiado profundamente para procesarlo de forma segura.",
+        entity:
+          "Los documentos con declaraciones de entidades personalizadas no se admiten por seguridad.",
+      },
+      exampleXml: `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pedido de ejemplo. Edita lo que quieras y vuelve a formatear. -->
+<pedido xmlns="urn:example:shop" xmlns:cliente="urn:example:customer" id="A-1042" estado="pendiente">
+  <cliente:nombre>Ada Lovelace</cliente:nombre>
+  <articulos>
+    <articulo sku="KB-01" cantidad="2">
+      <nombre>Teclado mecánico</nombre>
+      <precio moneda="USD">129.00</precio>
+    </articulo>
+    <articulo sku="CB-02" cantidad="1">
+      <nombre>Cable USB-C</nombre>
+      <precio moneda="USD">19.50</precio>
+    </articulo>
+  </articulos>
+  <nota><![CDATA[Entregar antes de las 17:00 y llamar al llegar.]]></nota>
+  <mensaje>Gracias por tu <em>pedido</em>!</mensaje>
+  <?origen almacén?>
+</pedido>`,
+      privacyTitle: "Procesado localmente",
+      privacyBody:
+        "Tu XML nunca sale de este navegador. No se sube, no se guarda y no se envía a analíticas.",
+      sections: [
+        {
+          heading: "Cómo funciona",
+          paragraphs: [
+            "Pega XML en el editor, elige una sangría de 2 o 4 espacios y pulsa Formatear XML. Minificar elimina el espacio de formato y Validar indica si el documento está bien formado sin generar salida.",
+            "El área de salida es de solo lectura y se vacía cuando cambia la entrada, así que siempre refleja el documento actual. Copiar salida copia exactamente lo que se muestra.",
+          ],
+        },
+        {
+          heading: "Qué se conserva",
+          paragraphs: [
+            "Se conservan los espacios de nombres y sus declaraciones, los atributos y sus valores, los comentarios, las secciones CDATA, las instrucciones de procesamiento, la declaración XML y el DOCTYPE. Los elementos vacíos se escriben como `<a/>`; las referencias a entidades y las comillas de los atributos pueden volver a escaparse, pero los valores analizados no cambian.",
+            "Los documentos que usan entidades personalizadas no se pueden analizar porque los navegadores no expanden entidades declaradas en el DTD. El detalle del analizador explica el fallo en lugar de adivinar.",
+          ],
+        },
+        {
+          heading: "Contenido mixto y espacios",
+          paragraphs: [
+            "El formateador solo añade saltos de línea y sangría cuando un elemento contiene elementos hijos y ningún texto o CDATA significativo. Los elementos con contenido mixto se mantienen en línea y los elementos de solo texto conservan cada espacio tal como se escribió. Así la sangría no cambia el texto que lee una persona o un programa.",
+            "Minificar elimina solo el texto de espacio en blanco entre hijos de bloque. Nunca elimina texto de elementos mixtos o de solo texto. Si el resultado no se puede demostrar equivalente volviendo a analizarlo y comparando la estructura, no se devuelve salida.",
+          ],
+        },
+        {
+          heading: "Seguridad y límites del analizador",
+          paragraphs: [
+            "El análisis usa el analizador XML nativo del navegador, no HTML ni expresiones regulares. El XML nunca se ejecuta y no se descargan DTD ni entidades externas. Un documento con más de 2048 niveles de anidamiento se rechaza para no arriesgar un desbordamiento de pila.",
+            "Los números de línea y columna proceden del mensaje del analizador del navegador cuando están disponibles; el detalle técnico se muestra por separado.",
+          ],
+        },
+        {
+          heading: "Privacidad y herramientas relacionadas",
+          paragraphs: [
+            "Todo ocurre en esta página. Tu XML no se sube, no se guarda en el almacenamiento del navegador ni se incluye en un evento de analíticas.",
+            "Para formatear JSON, usa el [formateador JSON](/json-formatter); para mover XML por un canal de solo texto, usa el [codificador Base64](/base64-encoder).",
+          ],
+        },
+      ],
+    },
     qrCodeGenerator: {
       title: "Generador de códigos QR — AppKitX",
       metaDescription:

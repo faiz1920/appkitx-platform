@@ -410,6 +410,23 @@ export const tools: readonly Tool[] = [
     dictionaryKey: "randomNumberGenerator",
   },
   {
+    title: "XML Formatter",
+    href: "/xml-formatter",
+    description: "Format, minify, and validate XML in your browser.",
+    category: "Developer tools",
+    keywords: [
+      "xml formatter",
+      "format xml",
+      "beautify xml",
+      "xml validator",
+      "minify xml",
+      "xml pretty print",
+      "validate xml",
+    ],
+    icon: "file-code",
+    dictionaryKey: "xmlFormatter",
+  },
+  {
     title: "Date Calculator",
     href: "/date-calculator",
     description: "Days between dates, and add or subtract time.",
