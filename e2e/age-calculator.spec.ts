@@ -395,6 +395,73 @@ test("the Spanish page is localized and computes", async ({ page }) => {
   });
 });
 
+test("shows the worked example and FAQ with the documented answers", async ({
+  page,
+}) => {
+  await page.goto("/age-calculator");
+
+  await expect(
+    page.getByRole("heading", { name: "Worked example" }),
+  ).toBeVisible();
+  await expect(page.getByText(/36 years, 6 months, and 17 days/)).toBeVisible();
+  await expect(page.getByText(/13,350 total days/)).toBeVisible();
+
+  await expect(
+    page.getByRole("heading", { name: "Frequently asked questions" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "How is age calculated?" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "How does the calculator handle February 29 birthdays?",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Can I calculate my age on a specific date instead of today?",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/26 years, 0 months, and 0 days on 28 February 2026/),
+  ).toBeVisible();
+
+  await expect(
+    page.locator(".prose").getByRole("link", { name: "Date Calculator" }),
+  ).toHaveAttribute("href", "/date-calculator/");
+});
+
+test("localizes the worked example and FAQ in Spanish", async ({ page }) => {
+  await page.goto("/es/age-calculator");
+
+  await expect(
+    page.getByRole("heading", { name: "Ejemplo resuelto" }),
+  ).toBeVisible();
+  await expect(page.getByText(/36 años, 6 meses y 17 días/)).toBeVisible();
+  await expect(page.getByText(/13\.350 días vividos/)).toBeVisible();
+
+  await expect(
+    page.getByRole("heading", { name: "Preguntas frecuentes" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "¿Cómo se calcula la edad?" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "¿Cómo se tienen en cuenta los nacimientos del 29 de febrero?",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "¿Puedo calcular mi edad en una fecha concreta en lugar de hoy?",
+    }),
+  ).toBeVisible();
+
+  await expect(
+    page.locator(".prose").getByRole("link", { name: "Calculadora de fechas" }),
+  ).toHaveAttribute("href", "/es/date-calculator/");
+});
+
 test("keeps layout at 320px in both locales", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
 

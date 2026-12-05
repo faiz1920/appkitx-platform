@@ -3093,6 +3093,14 @@ export const es: Dictionary = {
           ],
         },
         {
+          heading: "Ejemplo resuelto",
+          paragraphs: [
+            "Para una fecha de nacimiento del 15 de mayo de 1990 y una fecha de referencia del 2 de diciembre de 2026, el resultado es 36 años, 6 meses y 17 días, es decir, 13.350 días vividos.",
+            "El cálculo es: del 15 de mayo de 1990 al 15 de mayo de 2026 hay 36 años completos; del 15 de mayo de 2026 al 15 de noviembre de 2026 hay 6 meses completos; y del 15 de noviembre al 2 de diciembre de 2026 hay 17 días.",
+            "La calculadora usa siempre la fecha del calendario local de hoy. La fecha de referencia se fija en este ejemplo para poder comprobar el resultado; si repites el cálculo otro día, el resultado cambiará.",
+          ],
+        },
+        {
           heading: "Cumpleaños el 29 de febrero",
           paragraphs: [
             "Para quien nace un 29 de febrero, el cumpleaños se cuenta el 28 de febrero en los años no bisiestos. Esta es la convención que usa esta herramienta: no es una regla legal universal para la edad oficial.",
@@ -3108,6 +3116,30 @@ export const es: Dictionary = {
           ],
         },
       ],
+      faq: {
+        heading: "Preguntas frecuentes",
+        intro:
+          "Estas respuestas describen el funcionamiento exacto de esta calculadora.",
+        items: [
+          {
+            question: "¿Cómo se calcula la edad?",
+            answer:
+              "La calculadora cuenta primero los años completos de calendario, después los meses completos y, por último, los días restantes. No divide el total de días entre 365. La edad aumenta el día del cumpleaños, así que el día de nacimiento cuenta como cero. La cifra de días vividos es un recuento exacto entre las dos fechas.",
+          },
+          {
+            question:
+              "¿Cómo se tienen en cuenta los nacimientos del 29 de febrero?",
+            answer:
+              "En los años no bisiestos, el cumpleaños se cuenta el 28 de febrero; en los años bisiestos, el 29 de febrero. Por ejemplo, una persona nacida el 29 de febrero de 2000 tiene 26 años, 0 meses y 0 días el 28 de febrero de 2026. Es la convención de esta calculadora, no una regla legal universal para la edad oficial.",
+          },
+          {
+            question:
+              "¿Puedo calcular mi edad en una fecha concreta en lugar de hoy?",
+            answer:
+              "Esta calculadora no permite indicar otra fecha: usa siempre la fecha del calendario local del dispositivo, que aparece en la nota bajo el resultado. Para comparar una fecha de nacimiento con una fecha de referencia concreta, usa la [Calculadora de fechas](/date-calculator) en el modo Diferencia; obtendrás el mismo desglose en años, meses y días.",
+          },
+        ],
+      },
     },
   },
 };

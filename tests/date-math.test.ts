@@ -363,6 +363,15 @@ describe("calculateAge", () => {
     });
   });
 
+  it("matches the worked example published on the Age Calculator page", () => {
+    expect(calculateAge(date(1990, 5, 15), date(2026, 12, 2))).toEqual({
+      years: 36,
+      months: 6,
+      days: 17,
+      totalDays: 13350,
+    });
+  });
+
   it("counts Feb 29 birthdays on Feb 28 in non-leap years", () => {
     expect(calculateAge(date(2000, 2, 29), date(2025, 2, 28))).toEqual({
       years: 25,
@@ -384,6 +393,15 @@ describe("calculateAge", () => {
       days: 1,
       totalDays:
         daysFromCivil(date(2025, 3, 1)) - daysFromCivil(date(2000, 2, 29)),
+    });
+  });
+
+  it("matches the Feb 29 FAQ example for 2026", () => {
+    expect(calculateAge(date(2000, 2, 29), date(2026, 2, 28))).toEqual({
+      years: 26,
+      months: 0,
+      days: 0,
+      totalDays: 9496,
     });
   });
 

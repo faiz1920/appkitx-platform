@@ -3051,6 +3051,14 @@ export const en: Dictionary = {
           ],
         },
         {
+          heading: "Worked example",
+          paragraphs: [
+            "For a date of birth of 15 May 1990 and a reference date of 2 December 2026, the result is 36 years, 6 months, and 17 days — 13,350 total days.",
+            "The arithmetic is: 15 May 1990 to 15 May 2026 is 36 whole years; 15 May 2026 to 15 November 2026 is 6 whole months; 15 November 2026 to 2 December 2026 is 17 days.",
+            "The calculator always uses today's local calendar date. The reference date is fixed in this example so the result can be checked; running the same birth date on another day will produce a different result.",
+          ],
+        },
+        {
           heading: "Leap day birthdays",
           paragraphs: [
             "For someone born on February 29, the birthday is counted on February 28 in non-leap years. This is the convention this tool uses — it is not a universal legal rule for official age.",
@@ -3066,6 +3074,28 @@ export const en: Dictionary = {
           ],
         },
       ],
+      faq: {
+        heading: "Frequently asked questions",
+        intro: "These answers describe how this calculator works.",
+        items: [
+          {
+            question: "How is age calculated?",
+            answer:
+              "The calculator counts whole calendar years first, then whole months, then the remaining days. It does not divide the total number of days by 365. The result increases on the birthday itself, so the day of birth counts as zero. The separate total-days figure is an exact day count between the two dates.",
+          },
+          {
+            question: "How does the calculator handle February 29 birthdays?",
+            answer:
+              "In a non-leap year, the birthday is counted on February 28; in a leap year, it is counted on February 29. For example, someone born on 29 February 2000 is 26 years, 0 months, and 0 days on 28 February 2026. This is the calculator's convention, not a universal legal rule for official age.",
+          },
+          {
+            question:
+              "Can I calculate my age on a specific date instead of today?",
+            answer:
+              "Not with this calculator. It always uses the local calendar date of the device you are using, and the caption under the result shows the exact date used. To compare a birth date with a specific reference date, use the [Date Calculator](/date-calculator) in Difference mode; it returns the same years, months, and days breakdown.",
+          },
+        ],
+      },
     },
   },
 };
