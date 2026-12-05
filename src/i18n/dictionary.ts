@@ -1239,6 +1239,15 @@ export interface AgeCalculatorToolStrings {
   };
   /** Explanation sections rendered by ProseText below the tool. */
   sections: readonly ProseSectionStrings[];
+  /** Visible FAQ block rendered after the explanation sections. */
+  faq: {
+    heading: string;
+    intro: string;
+    items: readonly {
+      question: string;
+      answer: string;
+    }[];
+  };
 }
 
 /** Visible and accessible labels for one scientific calculator key. */

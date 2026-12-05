@@ -39,6 +39,14 @@ const relatedTools = resolveLocalizedTools(locale, [
   href: localizedHref(related.href, locale),
   icon: toolIcons[related.icon] ?? "",
 }));
+
+const faqSections = [
+  { heading: tool.faq.heading, paragraphs: [tool.faq.intro] },
+  ...tool.faq.items.map((item) => ({
+    heading: item.question,
+    paragraphs: [item.answer],
+  })),
+];
 ---
 
 <ToolLayout
@@ -57,4 +65,5 @@ const relatedTools = resolveLocalizedTools(locale, [
   <AgeCalculator slot="tool" locale={locale} />
 
   <ProseText sections={tool.sections} locale={locale} />
+  <ProseText sections={faqSections} locale={locale} />
 </ToolLayout>
