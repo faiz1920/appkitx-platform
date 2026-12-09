@@ -10,8 +10,10 @@ import {
   isValidPhone,
   normalizePhone,
   normalizeUrl,
+  validateHttpUrl,
   type QrFormValues,
 } from "../src/lib/qr-payload";
+import { PUBLIC_TLDS } from "../src/lib/public-tlds";
 
 const base: QrFormValues = {
   type: "url",
@@ -106,6 +108,37 @@ describe("URL payloads", () => {
     expect(isValidHttpUrl("javascript:alert(1)")).toBe(false);
     expect(isValidHttpUrl("not a url")).toBe(false);
     expect(isValidHttpUrl("https://not a url")).toBe(false);
+    expect(isValidHttpUrl("https://user:pass@example.com")).toBe(false);
+    expect(isValidHttpUrl("https://exa_mple.com")).toBe(false);
+  });
+
+  it("rejects hostnames without a public IANA TLD", () => {
+    expect(buildQrPayload(values({ url: "https://flux.nexverra" }))).toEqual({
+      ok: false,
+      issues: [{ field: "url", code: "invalidUrlDomain" }],
+    });
+    expect(buildQrPayload(values({ url: "https://example" }))).toEqual({
+      ok: false,
+      issues: [{ field: "url", code: "invalidUrlDomain" }],
+    });
+    expect(validateHttpUrl("https://flux.nexverra")).toBe("invalidUrlDomain");
+    expect(isValidHttpUrl("https://flux.nexverra")).toBe(false);
+    expect(isValidHttpUrl("https://example")).toBe(false);
+    expect(isValidHttpUrl("https://example.local")).toBe(false);
+  });
+
+  it("accepts public domains, IP addresses, and trailing-dot hosts", () => {
+    expect(PUBLIC_TLDS.size).toBeGreaterThan(1000);
+    expect(PUBLIC_TLDS.has("COM")).toBe(true);
+    expect(PUBLIC_TLDS.has("DEV")).toBe(true);
+    expect(PUBLIC_TLDS.has("NEXVERRA")).toBe(false);
+
+    expect(isValidHttpUrl("https://example.com")).toBe(true);
+    expect(isValidHttpUrl("https://example.dev")).toBe(true);
+    expect(isValidHttpUrl("https://example.com.")).toBe(true);
+    expect(isValidHttpUrl("https://192.168.1.1")).toBe(true);
+    expect(isValidHttpUrl("https://[::1]")).toBe(true);
+    expect(validateHttpUrl("https://example.com")).toBeNull();
   });
 
   it("only validates the active type", () => {

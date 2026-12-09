@@ -185,6 +185,14 @@ const defaultMode = CASE_MODES[0];
       const converted = convertCase(input.value, readMode());
       output.value = converted;
       copyButton.disabled = converted === "";
+      if (converted !== "") {
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", {
+            bubbles: true,
+            detail: { kind: "live" },
+          }),
+        );
+      }
     };
 
     input.addEventListener("input", () => {
@@ -205,6 +213,9 @@ const defaultMode = CASE_MODES[0];
       try {
         if (!navigator.clipboard) throw new Error("Clipboard unavailable");
         await navigator.clipboard.writeText(output.value);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         showFeedback(copySuccess);
       } catch {
         showFeedback(copyError);

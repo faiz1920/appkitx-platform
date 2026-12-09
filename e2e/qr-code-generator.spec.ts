@@ -168,8 +168,8 @@ test("downloads a PNG for every content type", async ({ page }) => {
     ).toBe(true);
   };
 
-  await fillUrl(page, "appkitx.com");
-  await downloadPng("url", "appkitx-qr-url.png");
+  await fillUrl(page, "https://www.nexverratechnologies.com/");
+  await downloadPng("url", "nexverratechnologies.com.png");
 
   await selectType(page, "text");
   await page.getByLabel("Text", { exact: true }).fill("Hello QR");
@@ -288,6 +288,12 @@ test("customizes size, error correction, quiet zone, and colors", async ({
     "#ffffff",
   );
 
+  await setColor(page, "Foreground color", "#0f172a");
+  await setColor(page, "Background color", "#ffffff");
+  await expect(contrastWarning(page)).toBeHidden();
+  await expect(contrastText(page)).toHaveText("");
+  await expect(preview(page).locator("svg")).toBeVisible();
+
   await chooseSize(page, "Large");
   await expect(preview(page)).toHaveAttribute("data-qr-size", "large");
   await expect(preview(page).locator("svg")).toHaveAttribute("width", "240");
@@ -380,16 +386,16 @@ test("downloads exact PNG dimensions and SVG with descriptive filenames", async 
   };
 
   const small = await downloadPng("Small", 256);
-  expect(small.suggestedFilename()).toBe("appkitx-qr-url.png");
+  expect(small.suggestedFilename()).toBe("appkitx.com.png");
   await downloadPng("Medium", 512);
   const large = await downloadPng("Large", 1024);
-  expect(large.suggestedFilename()).toBe("appkitx-qr-url.png");
+  expect(large.suggestedFilename()).toBe("appkitx.com.png");
 
   const [svgDownload] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download SVG" }).click(),
   ]);
-  expect(svgDownload.suggestedFilename()).toBe("appkitx-qr-url.svg");
+  expect(svgDownload.suggestedFilename()).toBe("appkitx.com.svg");
 
   const svgPath = await svgDownload.path();
   expect(svgPath).not.toBeNull();
@@ -468,10 +474,25 @@ test("validates required and malformed fields", async ({ page }) => {
   );
 
   await page.getByLabel("Website URL").fill("not a url");
+  await page.getByLabel("Website URL").press("Tab");
+  await expect(page.locator('[data-error-for="url"]')).toContainText(
+    "Enter a valid URL, such as https://example.com.",
+  );
+
   await page.getByRole("button", { name: "Download PNG" }).click();
   await expect(page.locator('[data-error-for="url"]')).toContainText(
-    "Enter a valid website URL.",
+    "Enter a valid URL, such as https://example.com.",
   );
+
+  await page.getByLabel("Website URL").fill("https://flux.nexverra");
+  await page.getByLabel("Website URL").press("Tab");
+  await expect(page.locator('[data-error-for="url"]')).toContainText(
+    "Enter a public website domain, such as example.com.",
+  );
+
+  await page.getByLabel("Website URL").fill("appkitx.com");
+  await page.getByLabel("Website URL").press("Tab");
+  await expect(page.locator('[data-error-for="url"]')).toBeHidden();
 
   await selectType(page, "email");
   await page.getByLabel("Email address", { exact: true }).fill("nope");

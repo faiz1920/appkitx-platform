@@ -1076,6 +1076,9 @@ const initialScaleMap = DEFAULT_GPA_GRADES.map(
       });
       emptyState.hidden = true;
       resultRegion.hidden = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     });
 
     resetButton.addEventListener("click", () => {

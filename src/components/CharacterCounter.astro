@@ -286,6 +286,14 @@ const smallStats = [
       updateAvailability();
       latestStats = countCharacterText(input.value);
       setStats(latestStats);
+      if (input.value !== "") {
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", {
+            bubbles: true,
+            detail: { kind: "live" },
+          }),
+        );
+      }
     };
 
     const cancelScheduledStats = (): void => {
@@ -333,6 +341,9 @@ const smallStats = [
         if (!navigator.clipboard) throw new Error("Clipboard unavailable");
         /* The original value, including whitespace and line breaks. */
         await navigator.clipboard.writeText(input.value);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         showFeedback(copySuccess);
       } catch {
         showFeedback(copyError);

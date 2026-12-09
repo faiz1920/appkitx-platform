@@ -509,6 +509,12 @@ const scriptStrings = {
 
       formError.hidden = true;
       formErrorText.textContent = "";
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", {
+          bubbles: true,
+          detail: { kind: "live" },
+        }),
+      );
       return true;
     };
 

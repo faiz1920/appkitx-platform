@@ -247,6 +247,9 @@ const scriptStrings = {
           : minifyJson(result.value);
       setStatus(true, value.length);
       copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     });
 
     radios.forEach((radio) => radio.addEventListener("change", applyMode));
@@ -264,6 +267,9 @@ const scriptStrings = {
       resetCopyFeedback();
       try {
         await navigator.clipboard.writeText(output.value);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         copyStatusSuccess.hidden = false;
         copyTimer = window.setTimeout(() => {
           copyStatusSuccess.hidden = true;

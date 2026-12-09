@@ -14,6 +14,8 @@
  * Nothing here touches the network or browser storage.
  */
 
+import { PUBLIC_TLDS } from "./public-tlds";
+
 export const QR_CONTENT_TYPES = [
   "url",
   "text",
@@ -47,6 +49,7 @@ export type QrIssueCode =
   | "required"
   | "invalidEmail"
   | "invalidUrl"
+  | "invalidUrlDomain"
   | "invalidPhone"
   | "wifiPasswordRequired";
 
@@ -95,22 +98,67 @@ export function normalizeUrl(value: string): string {
     : `https://${trimmed}`;
 }
 
-export function isValidHttpUrl(value: string): boolean {
+const DNS_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+
+function isIpv4Address(host: string): boolean {
+  const parts = host.split(".");
+  return (
+    parts.length === 4 &&
+    parts.every((part) => {
+      if (!/^\d{1,3}$/.test(part)) return false;
+      const value = Number(part);
+      return value >= 0 && value <= 255;
+    })
+  );
+}
+
+function isIpv6Address(host: string): boolean {
+  return host.startsWith("[") && host.endsWith("]");
+}
+
+/**
+ * Return the URL issue, or null when the value is a usable public website
+ * address. Only URL syntax and the IANA root-zone TLD list are checked;
+ * nothing is resolved over the network.
+ */
+export function validateHttpUrl(
+  value: string,
+): "invalidUrl" | "invalidUrlDomain" | null {
   const trimmed = value.trim();
-  if (trimmed === "" || /\s/.test(trimmed)) return false;
+  if (trimmed === "" || /\s/.test(trimmed)) return "invalidUrl";
 
   const normalized = normalizeUrl(trimmed);
-  if (normalized === "") return false;
+  if (normalized === "") return "invalidUrl";
 
+  let url: URL;
   try {
-    const url = new URL(normalized);
-    return (
-      (url.protocol === "http:" || url.protocol === "https:") &&
-      url.hostname !== ""
-    );
+    url = new URL(normalized);
   } catch {
-    return false;
+    return "invalidUrl";
   }
+
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    return "invalidUrl";
+  }
+  if (url.username !== "" || url.password !== "") return "invalidUrl";
+
+  const host = url.hostname.toLowerCase().replace(/\.+$/, "");
+  if (host === "") return "invalidUrlDomain";
+  if (isIpv4Address(host) || isIpv6Address(host)) return null;
+
+  const labels = host.split(".");
+  if (labels.length < 2 || labels.some((label) => !DNS_LABEL.test(label))) {
+    return "invalidUrlDomain";
+  }
+
+  const tld = labels[labels.length - 1]?.toUpperCase() ?? "";
+  if (!PUBLIC_TLDS.has(tld)) return "invalidUrlDomain";
+
+  return null;
+}
+
+export function isValidHttpUrl(value: string): boolean {
+  return validateHttpUrl(value) === null;
 }
 
 /** Strip visual separators while preserving a single leading plus. */
@@ -256,8 +304,10 @@ export function buildQrPayload(values: QrFormValues): QrPayloadResult {
     }
   };
   const url = (field: QrField, value: string): void => {
-    if (value.trim() !== "" && !isValidHttpUrl(value)) {
-      issues.push({ field, code: "invalidUrl" });
+    if (value.trim() === "") return;
+    const issue = validateHttpUrl(value);
+    if (issue !== null) {
+      issues.push({ field, code: issue });
     }
   };
   const done = (payload: string): QrPayloadResult =>

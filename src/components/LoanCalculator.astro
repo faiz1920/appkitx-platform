@@ -465,6 +465,9 @@ const scriptStrings = {
         total,
       });
       copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     });
 
     resetButton.addEventListener("click", () => {
@@ -480,6 +483,9 @@ const scriptStrings = {
       resetCopyFeedback();
       try {
         await navigator.clipboard.writeText(lastCopyText);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         copyIdle.hidden = true;
         copyDone.hidden = false;
         copyStatusSuccess.hidden = false;

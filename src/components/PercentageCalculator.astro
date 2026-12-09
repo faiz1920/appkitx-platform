@@ -422,6 +422,9 @@ const scriptStrings = {
         intlLocale,
       );
       copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     });
 
     radios.forEach((radio) => radio.addEventListener("change", applyMode));
@@ -438,6 +441,9 @@ const scriptStrings = {
       resetCopyFeedback();
       try {
         await navigator.clipboard.writeText(lastResult);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         copyIdle.hidden = true;
         copyDone.hidden = false;
         copyStatusSuccess.hidden = false;
