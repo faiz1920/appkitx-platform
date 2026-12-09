@@ -545,6 +545,9 @@ const scriptStrings = {
         breakdown: breakdownText,
       });
       copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     };
 
     const runShift = () => {
@@ -639,6 +642,9 @@ const scriptStrings = {
         weekday: weekdayText,
       });
       copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     };
 
     const applyMode = () => {
@@ -693,6 +699,9 @@ const scriptStrings = {
       resetCopyFeedback();
       try {
         await navigator.clipboard.writeText(lastCopyText);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         copyIdle.hidden = true;
         copyDone.hidden = false;
         copyStatusSuccess.hidden = false;

@@ -250,6 +250,9 @@ const scriptStrings = {
         output.value = encodeBase64(value);
         setStatus(value.length, output.value.length);
         copyButton.disabled = false;
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+        );
         return;
       }
 
@@ -262,6 +265,9 @@ const scriptStrings = {
       output.value = result.value;
       setStatus(value.length, output.value.length);
       copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     });
 
     radios.forEach((radio) => radio.addEventListener("change", applyMode));
@@ -279,6 +285,9 @@ const scriptStrings = {
       resetCopyFeedback();
       try {
         await navigator.clipboard.writeText(output.value);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         copyStatusSuccess.hidden = false;
         copyTimer = window.setTimeout(() => {
           copyStatusSuccess.hidden = true;

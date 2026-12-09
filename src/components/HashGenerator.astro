@@ -355,6 +355,9 @@ const scriptStrings = {
       clearFeedback();
       try {
         await navigator.clipboard.writeText(currentHash);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         showFeedback(i18n.copied, false);
         markCopied();
       } catch {
@@ -404,6 +407,9 @@ const scriptStrings = {
         valueLabel.classList.remove("text-text-disabled");
         hint.hidden = true;
         copyButton.disabled = false;
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+        );
         status.textContent = interpolate(i18n.digestSummary, {
           algorithm: i18n.algorithms[algorithm] ?? algorithm,
           count: HASH_HEX_LENGTHS[algorithm],

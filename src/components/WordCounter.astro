@@ -249,6 +249,14 @@ const stats = [
     const render = (): void => {
       updateAvailability();
       setStats(countText(input.value));
+      if (input.value !== "") {
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", {
+            bubbles: true,
+            detail: { kind: "live" },
+          }),
+        );
+      }
     };
 
     const cancelScheduledStats = (): void => {
@@ -285,6 +293,9 @@ const stats = [
       try {
         if (!navigator.clipboard) throw new Error("Clipboard unavailable");
         await navigator.clipboard.writeText(input.value);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         showFeedback(copySuccess);
       } catch {
         showFeedback(copyError);

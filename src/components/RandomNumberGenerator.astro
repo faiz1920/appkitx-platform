@@ -493,6 +493,9 @@ const scriptStrings = {
       clearFeedback();
       try {
         await navigator.clipboard.writeText(text);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         showFeedback(i18n.copied, false);
         if (button) markCopied(button);
       } catch {
@@ -596,6 +599,9 @@ const scriptStrings = {
 
       values = result.values;
       render(true);
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     });
 
     for (const [name, refs] of Object.entries(fields) as Array<

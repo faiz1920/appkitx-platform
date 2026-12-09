@@ -662,7 +662,7 @@ const scriptStrings = {
     type QrSizePreset,
   } from "../lib/qr-options";
   import { buildQrSvg, qrFilename } from "../lib/qr-render";
-  import { qrContrastWarning } from "../lib/qr-color";
+  import { qrContrastWarning, type QrContrastWarning } from "../lib/qr-color";
 
   interface ScriptStrings {
     validation: Record<QrIssueCode, string>;
@@ -704,6 +704,13 @@ const scriptStrings = {
     };
 
     const form = requireEl<HTMLFormElement>("[data-qr-form]");
+    const urlInput = requireEl<HTMLInputElement>("#qr-url");
+    const foregroundInput = requireEl<HTMLInputElement>(
+      'input[name="foreground"]',
+    );
+    const backgroundInput = requireEl<HTMLInputElement>(
+      'input[name="background"]',
+    );
     const preview = requireEl<HTMLElement>("[data-qr-preview]");
     const placeholder = requireEl<HTMLElement>("[data-qr-placeholder]");
     const contrastWarning = requireEl<HTMLElement>("[data-qr-contrast]");
@@ -738,6 +745,7 @@ const scriptStrings = {
       typeof navigator.clipboard.write === "function";
 
     let current: CurrentQr | null = null;
+    let lastCompletedSignature: string | null = null;
     let actionTimer: number | undefined;
 
     const colorLabel = (name: "foreground" | "background"): HTMLElement =>
@@ -830,15 +838,19 @@ const scriptStrings = {
     const updateContrastWarning = (
       foreground: string,
       background: string,
-    ): void => {
+    ): QrContrastWarning | null => {
       const warning = qrContrastWarning(foreground, background);
       contrastWarning.hidden = warning === null;
-      if (warning === null) return;
+      if (warning === null) {
+        contrastText.textContent = "";
+        return null;
+      }
 
       contrastText.textContent =
         warning === "inverted"
           ? i18n.preview.warnings.inverted
           : i18n.preview.warnings.lowContrast;
+      return warning;
     };
 
     const clearIssues = (): void => {
@@ -912,6 +924,7 @@ const scriptStrings = {
 
     const showPlaceholder = (): void => {
       current = null;
+      lastCompletedSignature = null;
       preview.hidden = true;
       preview.replaceChildren();
       delete preview.dataset.qrType;
@@ -929,7 +942,7 @@ const scriptStrings = {
 
       const foreground = valueOf("foreground") || "#0f172a";
       const background = valueOf("background") || "#ffffff";
-      updateContrastWarning(foreground, background);
+      const contrastIssue = updateContrastWarning(foreground, background);
 
       const result = buildQrPayload(values);
       if (!result.ok) {
@@ -970,6 +983,39 @@ const scriptStrings = {
         capacity.hidden = true;
         clearActionStatus();
         setActionsEnabled(true);
+
+        /*
+         * A warning-state colour pair is not a successful completion. Reset
+         * the signature so a later valid recovery counts exactly once, even
+         * when the visitor returns to the previously used colours.
+         */
+        if (contrastIssue !== null) {
+          lastCompletedSignature = null;
+        } else {
+          /*
+           * A blur can re-run render() through the form's change handler even
+           * when the value did not change. Only a genuinely different QR input
+           * counts as a new successful generation.
+           */
+          const signature = JSON.stringify([
+            values.type,
+            result.payload,
+            sizePreset,
+            ecc,
+            border,
+            foreground,
+            background,
+          ]);
+          if (signature !== lastCompletedSignature) {
+            lastCompletedSignature = signature;
+            root.dispatchEvent(
+              new CustomEvent("appkitx:tool-complete", {
+                bubbles: true,
+                detail: { kind: "live" },
+              }),
+            );
+          }
+        }
       } catch {
         showPlaceholder();
         capacity.hidden = false;
@@ -1048,7 +1094,13 @@ const scriptStrings = {
         showActionStatus(i18n.preview.copyFailed, true);
         return;
       }
-      triggerDownload(blob, qrFilename(current.type, "png"));
+      triggerDownload(blob, qrFilename(current.type, "png", current.payload));
+      root.dispatchEvent(
+        new CustomEvent("appkitx:result-download", {
+          bubbles: true,
+          detail: { method: "png" },
+        }),
+      );
     };
 
     const downloadSvgFile = (): void => {
@@ -1064,7 +1116,13 @@ const scriptStrings = {
       });
       triggerDownload(
         new Blob([svg], { type: "image/svg+xml" }),
-        qrFilename(current.type, "svg"),
+        qrFilename(current.type, "svg", current.payload),
+      );
+      root.dispatchEvent(
+        new CustomEvent("appkitx:result-download", {
+          bubbles: true,
+          detail: { method: "svg" },
+        }),
       );
     };
 
@@ -1081,11 +1139,43 @@ const scriptStrings = {
         await navigator.clipboard.write([
           new ClipboardItem({ "image/png": blob }),
         ]);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         showActionStatus(i18n.preview.copied, false);
       } catch {
         showActionStatus(i18n.preview.copyFailed, true);
       }
     };
+
+    /*
+     * Show a malformed URL when the visitor leaves the field, not only when
+     * they press Download. Empty stays silent on blur; the required message
+     * still appears on an explicit download/copy action.
+     */
+    urlInput.addEventListener("change", () => {
+      if (urlInput.value.trim() === "") {
+        clearIssueFor("url");
+        return;
+      }
+
+      const result = buildQrPayload(readValues());
+      if (result.ok) {
+        clearIssueFor("url");
+        return;
+      }
+      if (result.issues.some((issue) => issue.field === "url")) {
+        showIssues(result.issues);
+      }
+    });
+
+    for (const colorInput of [foregroundInput, backgroundInput]) {
+      const refreshWarning = (): void => {
+        updateContrastWarning(valueOf("foreground"), valueOf("background"));
+      };
+      colorInput.addEventListener("input", refreshWarning);
+      colorInput.addEventListener("change", refreshWarning);
+    }
 
     form.addEventListener("input", (event) => {
       const target = event.target;

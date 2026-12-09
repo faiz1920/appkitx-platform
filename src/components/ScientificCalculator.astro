@@ -701,6 +701,9 @@ const scientificKeyClass =
       });
       lastCopyText = display;
       copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
       addHistory(expression, evaluation.value, display);
     };
 
@@ -752,6 +755,9 @@ const scientificKeyClass =
       resetCopyFeedback();
       try {
         await navigator.clipboard.writeText(lastCopyText);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         if (generation !== resultGeneration) return;
         copyIdle.hidden = true;
         copyDone.hidden = false;

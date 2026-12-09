@@ -458,6 +458,10 @@ const scriptStrings = {
         segment.classList.toggle("bg-accent", active);
         segment.classList.toggle("bg-surface-muted", !active);
       }
+
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     };
 
     const applyPanels = (system: BmiUnitSystem): void => {

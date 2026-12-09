@@ -433,6 +433,9 @@ const optionLabel = (category: UnitCategory, unit: string): string =>
         to: toSymbol,
       });
       copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     });
 
     for (const input of categoryInputs) {
@@ -456,6 +459,9 @@ const optionLabel = (category: UnitCategory, unit: string): string =>
       resetCopyFeedback();
       try {
         await navigator.clipboard.writeText(lastCopyText);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         if (generation !== resultGeneration) return;
         copyIdle.hidden = true;
         copyDone.hidden = false;

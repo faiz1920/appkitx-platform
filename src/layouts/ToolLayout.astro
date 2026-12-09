@@ -15,6 +15,9 @@ import {
   buildWebApplicationJsonLd,
   siteUrl,
 } from "../lib/seo";
+import { CATEGORY_SLUGS } from "../lib/categories";
+import { tools } from "../lib/tools";
+import { stripLocalePrefix } from "../i18n/routing";
 
 interface BreadcrumbItem {
   label: string;
@@ -55,6 +58,18 @@ const t = getDictionary(locale);
 const localeMeta = getLocale(locale);
 
 /*
+ * Tool analytics context is derived from the registered route, never from
+ * page copy or user input. A tool that is not in the registry renders no
+ * analytics attributes, so a future page cannot send an unapproved slug.
+ */
+const localePath = stripLocalePrefix(Astro.url.pathname).path;
+const registeredTool = tools.find((tool) => tool.href === localePath);
+const analyticsSlug = registeredTool?.href.replace(/^\//, "");
+const analyticsCategory = registeredTool
+  ? CATEGORY_SLUGS[registeredTool.category]
+  : undefined;
+
+/*
  * Structured data mirrors the visible page: BreadcrumbList when breadcrumbs
  * are rendered, plus the tool itself as a free browser-based application.
  * Every current and future tool page inherits both automatically.
@@ -79,7 +94,13 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <GlobalNav locale={locale} />
-  <main id="main">
+  <main
+    id="main"
+    data-tool-root
+    data-tool-slug={analyticsSlug}
+    data-tool-category={analyticsCategory}
+    data-tool-locale={locale}
+  >
     <div class="mx-auto max-w-(--layout-prose) px-6 py-10 md:py-12">
       {breadcrumb.length > 0 && (
         <Breadcrumbs label={t.toolLayout.breadcrumbLabel} items={breadcrumb} />
@@ -115,7 +136,10 @@ const jsonLd = [
               </a>
             )}
           </div>
-          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-(--layout-grid-gap) lg:grid-cols-3">
+          <div
+            class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-(--layout-grid-gap) lg:grid-cols-3"
+            data-related-tools
+          >
             {relatedTools.map((tool) => (
               <ToolCard
                 title={tool.title}
@@ -132,3 +156,179 @@ const jsonLd = [
   </main>
   <Footer locale={locale} />
 </BaseLayout>
+
+<script>
+  import {
+    sendToolEvent,
+    toolSlugFromPath,
+    type ToolEventContext,
+  } from "../lib/analytics-events";
+
+  const root = document.querySelector<HTMLElement>("[data-tool-root]");
+  const slug = root?.dataset.toolSlug;
+  const category = root?.dataset.toolCategory;
+  const locale = root?.dataset.toolLocale === "es" ? "es" : "en";
+
+  if (root && slug && category) {
+    const context: ToolEventContext = {
+      toolSlug: slug,
+      toolCategory: category,
+      locale,
+    };
+
+    let toolViewSent = false;
+
+    const sendToolView = (): void => {
+      if (toolViewSent) return;
+      if (sendToolEvent("tool_view", context)) toolViewSent = true;
+    };
+
+    /*
+     * One view event per document. If consent was denied at load, the same
+     * document emits it once after the visitor accepts through the existing
+     * banner; this listener only observes that existing control and never
+     * grants or stores consent itself.
+     */
+    sendToolView();
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (!target.closest("[data-consent-accept]")) return;
+      window.setTimeout(sendToolView, 0);
+    });
+
+    let started = false;
+
+    const ownsEvent = (target: EventTarget | null): boolean =>
+      target instanceof Element && target.closest("[data-tool-root]") === root;
+
+    type StartMethod = "input" | "change" | "submit" | "action";
+
+    const start = (interactionMethod: StartMethod): void => {
+      if (started) return;
+      if (sendToolEvent("tool_start", context, { interactionMethod })) {
+        started = true;
+      }
+    };
+
+    /*
+     * Capture phase runs before the tool's own handler. That guarantees
+     * tool_start precedes a tool_complete dispatched by a live recalculation.
+     * Focus alone is deliberately not observed.
+     */
+    document.addEventListener(
+      "input",
+      (event) => {
+        if (ownsEvent(event.target)) start("input");
+      },
+      true,
+    );
+    document.addEventListener(
+      "change",
+      (event) => {
+        if (ownsEvent(event.target)) start("change");
+      },
+      true,
+    );
+    document.addEventListener(
+      "submit",
+      (event) => {
+        if (ownsEvent(event.target)) start("submit");
+      },
+      true,
+    );
+    document.addEventListener(
+      "click",
+      (event) => {
+        const target = event.target;
+        if (!(target instanceof Element) || !ownsEvent(target)) return;
+
+        const button = target.closest<HTMLButtonElement>(
+          'button[type="button"]',
+        );
+        if (!button) return;
+        if (button.matches("[data-reset], [data-clear], [data-example]")) {
+          return;
+        }
+        start("action");
+      },
+      true,
+    );
+
+    let operationPending = false;
+    let liveTimer: number | undefined;
+
+    const emitComplete = (): void => {
+      sendToolEvent("tool_complete", context);
+    };
+
+    document.addEventListener("appkitx:tool-complete", (event) => {
+      if (!ownsEvent(event.target) || !started) return;
+
+      const detail = (event as CustomEvent<{ kind?: string }>).detail;
+      const live = detail?.kind === "live";
+
+      if (!live) {
+        /*
+         * A discrete successful operation counts once. The task-level guard
+         * collapses duplicate callbacks from one operation, while a later
+         * submit or generation is a new task and therefore counts again.
+         */
+        if (operationPending) return;
+        operationPending = true;
+        window.setTimeout(() => {
+          operationPending = false;
+        }, 0);
+        window.clearTimeout(liveTimer);
+        liveTimer = undefined;
+        emitComplete();
+        return;
+      }
+
+      /*
+       * Live tools recalculate on each input. Coalesce that reactive burst
+       * into one completion after the user pauses, so typing does not emit
+       * one event per keystroke.
+       */
+      window.clearTimeout(liveTimer);
+      liveTimer = window.setTimeout(() => {
+        liveTimer = undefined;
+        emitComplete();
+      }, 500);
+    });
+
+    document.addEventListener("appkitx:result-copy", (event) => {
+      if (!ownsEvent(event.target)) return;
+      sendToolEvent("result_copy", context, {
+        interactionMethod: "clipboard",
+      });
+    });
+
+    document.addEventListener("appkitx:result-download", (event) => {
+      if (!ownsEvent(event.target)) return;
+      const method = (event as CustomEvent<{ method?: string }>).detail?.method;
+      if (method !== "png" && method !== "svg") return;
+      sendToolEvent("result_download", context, {
+        interactionMethod: method,
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const link = target.closest<HTMLAnchorElement>(
+        "[data-related-tools] a[href]",
+      );
+      if (!link) return;
+
+      const url = new URL(link.href, window.location.origin);
+      if (url.origin !== window.location.origin) return;
+
+      const destinationTool = toolSlugFromPath(url.pathname);
+      if (!destinationTool || destinationTool === slug) return;
+
+      sendToolEvent("related_tool_click", context, { destinationTool });
+    });
+  }
+</script>

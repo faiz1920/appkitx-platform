@@ -324,6 +324,9 @@ const scriptStrings = {
           return;
         }
         setStatus(tool.statusValid, input.value.length);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+        );
         return;
       }
 
@@ -344,6 +347,9 @@ const scriptStrings = {
         output.value.length,
       );
       updateAvailability();
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
     };
 
     form.addEventListener("submit", (event) => {
@@ -390,6 +396,9 @@ const scriptStrings = {
       clearCopyFeedback();
       try {
         await navigator.clipboard.writeText(output.value);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         copySuccess.hidden = false;
         copyTimer = window.setTimeout(() => {
           copySuccess.hidden = true;

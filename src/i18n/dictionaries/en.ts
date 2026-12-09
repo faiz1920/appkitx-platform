@@ -2195,7 +2195,8 @@ export const en: Dictionary = {
       validation: {
         required: "This field is required.",
         invalidEmail: "Enter a valid email address.",
-        invalidUrl: "Enter a valid website URL.",
+        invalidUrl: "Enter a valid URL, such as https://example.com.",
+        invalidUrlDomain: "Enter a public website domain, such as example.com.",
         invalidPhone:
           "Enter a valid phone number (3–15 digits, optional leading +).",
         wifiPasswordRequired:

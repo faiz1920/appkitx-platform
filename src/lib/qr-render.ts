@@ -44,10 +44,46 @@ const FILENAME_SLUGS: Record<QrContentType, string> = {
   vcard: "contact",
 };
 
-/** Descriptive, content-free filename; user data never reaches the name. */
+/**
+ * Website host for a URL QR export, without a leading www. or trailing dot.
+ * Returns null when the payload is not a usable HTTP(S) hostname.
+ */
+function websiteName(payload: string): string | null {
+  const trimmed = payload.trim();
+  if (trimmed === "") return null;
+
+  let url: URL;
+  try {
+    url = new URL(trimmed);
+  } catch {
+    try {
+      url = new URL(`https://${trimmed}`);
+    } catch {
+      return null;
+    }
+  }
+  if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+
+  const host = url.hostname
+    .toLowerCase()
+    .replace(/^www\./, "")
+    .replace(/\.+$/, "");
+  if (host === "" || !/^[a-z0-9.-]+$/.test(host)) return null;
+  return host;
+}
+
+/**
+ * URL exports use the website name; other types keep descriptive,
+ * content-free names so their payload never reaches the filename.
+ */
 export function qrFilename(
   type: QrContentType,
   extension: "png" | "svg",
+  payload = "",
 ): string {
+  if (type === "url") {
+    const host = websiteName(payload);
+    if (host !== null) return `${host}.${extension}`;
+  }
   return `appkitx-qr-${FILENAME_SLUGS[type]}.${extension}`;
 }

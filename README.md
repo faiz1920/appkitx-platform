@@ -59,7 +59,7 @@ Returns use the shared monthly-equivalent convention `g = (1 + r/m)^(m/12)`, `i 
 
 ## Analytics and consent
 
-Production pages load Google Analytics 4 (measurement ID `G-YF9V8GSC89`) with Google Consent Mode v2. Analytics, advertising, and personalization storage all start denied. The consent banner grants analytics storage only when a visitor accepts, and "Cookie settings" in the footer reopens it. Rejecting keeps storage denied and clears any GA cookies. The tag is host-gated to `appkitx.com` and `www.appkitx.com`, so local previews and the Playwright suite never contact Google. The privacy policy documents the cookies, retention, and processing terms.
+Production pages load Google Analytics 4 (measurement ID `G-YF9V8GSC89`) with Google Consent Mode v2. Analytics, advertising, and personalization storage all start denied. The consent banner grants analytics storage only when a visitor accepts, and "Cookie settings" in the footer reopens it. Rejecting keeps storage denied and clears any GA cookies. The tag is host-gated to `appkitx.com` and `www.appkitx.com`, so local previews and the Playwright suite never contact Google. The privacy policy documents the cookies, retention, and processing terms. Tool usage events, their privacy schema, and the manual GA4 internal-traffic verification procedure are documented in [GA4-TOOL-EVENTS.md](./doc/GA4-TOOL-EVENTS.md).
 
 ## Languages
 

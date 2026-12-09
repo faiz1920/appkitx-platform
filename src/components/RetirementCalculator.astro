@@ -1179,6 +1179,9 @@ const scriptStrings = {
       }
       lastCopyText = copyText;
       copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
       renderAnnualRows(result.annualRows);
     };
 
@@ -1281,6 +1284,9 @@ const scriptStrings = {
       }
       lastCopyText = copyText;
       copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
       renderAnnualRows(result.annualRows);
     };
 
@@ -1629,6 +1635,9 @@ const scriptStrings = {
       resetCopyFeedback();
       try {
         await navigator.clipboard.writeText(lastCopyText);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
         if (generation !== resultGeneration) return;
         copyIdle.hidden = true;
         copyDone.hidden = false;
