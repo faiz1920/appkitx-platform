@@ -55,7 +55,7 @@ test("unknown routes render the 404 page", async ({ page }) => {
 
   const main = page.getByRole("main");
   await expect(
-    main.getByRole("link", { name: "Percentage Calculator" }),
+    main.getByRole("link", { name: "Percentage Calculator", exact: true }),
   ).toHaveAttribute("href", "/percentage-calculator/");
   await expect(
     main.getByRole("link", { name: "Discount Calculator" }),

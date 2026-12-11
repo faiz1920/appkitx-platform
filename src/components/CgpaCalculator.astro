@@ -1,0 +1,465 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import checkIcon from "lucide-static/icons/check.svg?raw";
+import copyIcon from "lucide-static/icons/copy.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.cgpaCalculator;
+const localeMeta = getLocale(locale);
+
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+  intlLocale: localeMeta.intlLocale,
+};
+---
+
+<div data-cgpa-calculator data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-cgpa-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <fieldset class="min-w-0">
+        <legend class="text-label text-text-primary">{tool.modeLegend}</legend>
+        <div class="segmented mt-2">
+          <label>
+            <input
+              type="radio"
+              name="mode"
+              value="cgpa-to-percentage"
+              class="sr-only"
+              checked
+            />
+            {tool.modes["cgpa-to-percentage"].optionLabel}
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="mode"
+              value="percentage-to-cgpa"
+              class="sr-only"
+            />
+            {tool.modes["percentage-to-cgpa"].optionLabel}
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="mt-6 space-y-5">
+        <div>
+          <label
+            for="cgpa-value"
+            class="text-label text-text-primary"
+            data-value-label
+          >
+            {tool.modes["cgpa-to-percentage"].valueLabel}
+          </label>
+          <input
+            id="cgpa-value"
+            name="value"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="cgpa-value-hint cgpa-value-error"
+            data-value
+          />
+          <p
+            id="cgpa-value-hint"
+            class="mt-1 text-caption text-text-muted"
+            data-value-hint
+          >
+            {tool.modes["cgpa-to-percentage"].valueHint}
+          </p>
+          <p
+            id="cgpa-value-error"
+            class="field-error mt-1"
+            hidden
+            data-value-error
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-value-error-text></span>
+          </p>
+        </div>
+
+        <div>
+          <label for="cgpa-multiplier" class="text-label text-text-primary">
+            {tool.multiplierLabel}
+          </label>
+          <input
+            id="cgpa-multiplier"
+            name="multiplier"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            placeholder={tool.multiplierPlaceholder}
+            aria-describedby="cgpa-multiplier-hint cgpa-multiplier-error"
+            data-multiplier
+          />
+          <p
+            id="cgpa-multiplier-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.multiplierHint}
+          </p>
+          <p
+            id="cgpa-multiplier-error"
+            class="field-error mt-1"
+            hidden
+            data-multiplier-error
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-multiplier-error-text></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button type="submit" class="btn btn-primary w-full">
+          {t.calculator.calculate}
+        </button>
+        <button type="button" class="btn btn-secondary mt-3 w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div
+    class="relative mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase">
+      {t.calculator.resultLabel}
+    </p>
+    <div class="mt-2 flex items-baseline gap-2">
+      <p class="pr-14 text-mono-result text-text-disabled" data-result-value>
+        —
+      </p>
+      <span class="text-label text-text-secondary" data-result-unit></span>
+    </div>
+    <p class="mt-1 pr-14 text-caption text-text-muted" data-result-caption>
+      {t.calculator.resultsPlaceholder}
+    </p>
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-success"
+      hidden
+      data-copy-status-success
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={checkIcon}
+      />
+      {t.calculator.copied}
+    </p>
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-error"
+      hidden
+      data-copy-status-error
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={alertIcon}
+      />
+      {t.calculator.copyFailed}
+    </p>
+    <button
+      type="button"
+      class="btn btn-ghost absolute top-3 right-3 w-11 px-0"
+      aria-label={t.calculator.copyResult}
+      disabled
+      data-copy
+    >
+      <span
+        class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        data-copy-idle
+        set:html={copyIcon}
+      />
+      <span
+        class="h-5 w-5 text-success [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        hidden
+        data-copy-done
+        set:html={checkIcon}
+      />
+    </button>
+  </div>
+
+  <p class="mt-4 text-small text-text-secondary">
+    {t.calculator.formulaLabel}{" "}
+    <code class="inline-code" data-formula>
+      {tool.formulas["cgpa-to-percentage"]}
+    </code>
+  </p>
+</div>
+
+<script>
+  import { convertCgpa, formatCgpaValue, type CgpaMode } from "../lib/cgpa";
+  import { parseLocaleNumber } from "../lib/number-input";
+  import type {
+    CalculatorStrings,
+    CgpaCalculatorToolStrings,
+  } from "../i18n/dictionary";
+  import { interpolate } from "../i18n/interpolate";
+
+  const root = document.querySelector<HTMLElement>("[data-cgpa-calculator]");
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: CgpaCalculatorToolStrings;
+      intlLocale: string;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`CGPA calculator: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-cgpa-form]");
+    const valueInput = requireEl<HTMLInputElement>("[data-value]");
+    const valueLabel = requireEl<HTMLElement>("[data-value-label]");
+    const valueHint = requireEl<HTMLElement>("[data-value-hint]");
+    const valueError = requireEl<HTMLElement>("[data-value-error]");
+    const valueErrorText = requireEl<HTMLElement>("[data-value-error-text]");
+    const multiplierInput = requireEl<HTMLInputElement>("[data-multiplier]");
+    const multiplierError = requireEl<HTMLElement>("[data-multiplier-error]");
+    const multiplierErrorText = requireEl<HTMLElement>(
+      "[data-multiplier-error-text]",
+    );
+    const resultValue = requireEl<HTMLElement>("[data-result-value]");
+    const resultUnit = requireEl<HTMLElement>("[data-result-unit]");
+    const resultCaption = requireEl<HTMLElement>("[data-result-caption]");
+    const formulaEl = requireEl<HTMLElement>("[data-formula]");
+    const copyButton = requireEl<HTMLButtonElement>("[data-copy]");
+    const copyIdle = requireEl<HTMLElement>("[data-copy-idle]");
+    const copyDone = requireEl<HTMLElement>("[data-copy-done]");
+    const copyStatusSuccess = requireEl<HTMLElement>(
+      "[data-copy-status-success]",
+    );
+    const copyStatusError = requireEl<HTMLElement>("[data-copy-status-error]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+    const radios =
+      root.querySelectorAll<HTMLInputElement>('input[name="mode"]');
+
+    const MODES = i18n.tool.modes;
+    const FORMULAS = i18n.tool.formulas;
+    const intlLocale = i18n.intlLocale;
+
+    let copyTimer: number | undefined;
+    let copyBusy = false;
+    let lastResult = "";
+
+    const mode = (): CgpaMode =>
+      (root.querySelector<HTMLInputElement>('input[name="mode"]:checked')
+        ?.value as CgpaMode | undefined) ?? "cgpa-to-percentage";
+
+    const format = (value: number): string =>
+      formatCgpaValue(value, intlLocale);
+
+    const resetCopyFeedback = () => {
+      window.clearTimeout(copyTimer);
+      copyIdle.hidden = false;
+      copyDone.hidden = true;
+      copyStatusSuccess.hidden = true;
+      copyStatusError.hidden = true;
+    };
+
+    const clearErrors = () => {
+      valueError.hidden = true;
+      valueErrorText.textContent = "";
+      valueInput.removeAttribute("aria-invalid");
+      multiplierError.hidden = true;
+      multiplierErrorText.textContent = "";
+      multiplierInput.removeAttribute("aria-invalid");
+    };
+
+    const showError = (
+      input: HTMLInputElement,
+      wrap: HTMLElement,
+      text: HTMLElement,
+      message: string,
+    ) => {
+      wrap.hidden = false;
+      text.textContent = message;
+      input.setAttribute("aria-invalid", "true");
+    };
+
+    const resetResult = () => {
+      lastResult = "";
+      resetCopyFeedback();
+      resultValue.textContent = "—";
+      resultValue.classList.replace("text-text-primary", "text-text-disabled");
+      resultUnit.textContent = "";
+      resultCaption.textContent = i18n.calculator.resultsPlaceholder;
+      formulaEl.textContent = FORMULAS[mode()];
+      copyButton.disabled = true;
+    };
+
+    const applyMode = () => {
+      const copy = MODES[mode()];
+      valueLabel.textContent = copy.valueLabel;
+      valueHint.textContent = copy.valueHint;
+      clearErrors();
+      resetResult();
+    };
+
+    const parseField = (
+      input: HTMLInputElement,
+      wrap: HTMLElement,
+      text: HTMLElement,
+      requiredMessage: string,
+      invalidMessage: string,
+    ): number | null => {
+      const raw = input.value.trim();
+      if (raw === "") {
+        showError(input, wrap, text, requiredMessage);
+        return null;
+      }
+      const parsed = parseLocaleNumber(raw, intlLocale);
+      if (!parsed.ok) {
+        showError(
+          input,
+          wrap,
+          text,
+          parsed.issue === "ambiguous"
+            ? i18n.calculator.ambiguousNumber
+            : invalidMessage,
+        );
+        return null;
+      }
+      return parsed.value;
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const value = parseField(
+        valueInput,
+        valueError,
+        valueErrorText,
+        i18n.tool.errors.valueRequired,
+        i18n.tool.errors.valueInvalid,
+      );
+      const multiplier = parseField(
+        multiplierInput,
+        multiplierError,
+        multiplierErrorText,
+        i18n.tool.errors.multiplierRequired,
+        i18n.tool.errors.multiplierInvalid,
+      );
+
+      if (value === null || multiplier === null) {
+        resetResult();
+        (value === null ? valueInput : multiplierInput).focus();
+        return;
+      }
+
+      const activeMode = mode();
+      const conversion = convertCgpa(activeMode, value, multiplier);
+
+      if (!conversion.ok) {
+        let firstInvalid: HTMLInputElement | null = null;
+        for (const issue of conversion.issues) {
+          if (issue.field === "value") {
+            showError(
+              valueInput,
+              valueError,
+              valueErrorText,
+              i18n.tool.errors.valueRange,
+            );
+            firstInvalid ??= valueInput;
+          } else {
+            showError(
+              multiplierInput,
+              multiplierError,
+              multiplierErrorText,
+              i18n.tool.errors.multiplierRange,
+            );
+            firstInvalid ??= multiplierInput;
+          }
+        }
+        resetResult();
+        firstInvalid?.focus();
+        return;
+      }
+
+      const formatted = format(conversion.result);
+      const toPercentage = activeMode === "cgpa-to-percentage";
+      const unit = toPercentage ? i18n.tool.unitPercentage : i18n.tool.unitCgpa;
+
+      resetCopyFeedback();
+      resultValue.textContent = formatted;
+      resultValue.classList.replace("text-text-disabled", "text-text-primary");
+      resultUnit.textContent = unit;
+      resultCaption.textContent = interpolate(
+        toPercentage
+          ? i18n.tool.captionCgpaToPercentage
+          : i18n.tool.captionPercentageToCgpa,
+        {
+          value: format(value),
+          multiplier: format(multiplier),
+        },
+      );
+      formulaEl.textContent = `${format(value)} ${
+        toPercentage ? "×" : "÷"
+      } ${format(multiplier)} = ${formatted}`;
+      lastResult = toPercentage
+        ? `${formatted}${unit}`
+        : `${formatted} ${unit}`;
+      copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
+    });
+
+    radios.forEach((radio) => radio.addEventListener("change", applyMode));
+
+    resetButton.addEventListener("click", () => {
+      form.reset();
+      applyMode();
+      valueInput.focus();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      if (!lastResult || copyBusy) return;
+      copyBusy = true;
+      resetCopyFeedback();
+      try {
+        await navigator.clipboard.writeText(lastResult);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
+        copyIdle.hidden = true;
+        copyDone.hidden = false;
+        copyStatusSuccess.hidden = false;
+        copyTimer = window.setTimeout(() => {
+          copyIdle.hidden = false;
+          copyDone.hidden = true;
+          copyStatusSuccess.hidden = true;
+        }, 2000);
+      } catch {
+        copyStatusError.hidden = false;
+      } finally {
+        copyBusy = false;
+      }
+    });
+  }
+</script>

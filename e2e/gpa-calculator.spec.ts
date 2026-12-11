@@ -496,7 +496,7 @@ test("exposes canonical, alternates, structured data, and sitemap entries", asyn
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  expect(urls).toHaveLength(96);
+  expect(urls).toHaveLength(98);
   expect(urls).toContain("https://appkitx.com/gpa-calculator/");
   expect(urls).toContain("https://appkitx.com/es/gpa-calculator/");
   expect(sitemap).not.toContain("pc-builder");
@@ -526,7 +526,7 @@ test("is discoverable from the Calculators category, homepage, search, and relat
   await page.waitForLoadState("load");
   await page.keyboard.press("Control+k");
   await expect(page.locator("[data-search-palette]")).toBeVisible();
-  await page.locator("[data-search-input]").fill("gpa");
+  await page.locator("[data-search-input]").fill("weighted gpa");
   await expect(page.getByRole("option")).toHaveCount(1);
   await expect(page.getByRole("option")).toContainText("GPA Calculator");
   await expect(page.getByRole("option")).toHaveAttribute(
@@ -536,7 +536,9 @@ test("is discoverable from the Calculators category, homepage, search, and relat
 
   await page.goto("/gpa-calculator/");
   await expect(
-    page.getByRole("main").getByRole("link", { name: /Percentage Calculator/ }),
+    page
+      .getByRole("main")
+      .getByRole("link", { name: /^Percentage Calculator/ }),
   ).toHaveAttribute("href", "/percentage-calculator/");
   await expect(
     page.getByRole("main").locator('.prose a[href="/percentage-calculator/"]'),
