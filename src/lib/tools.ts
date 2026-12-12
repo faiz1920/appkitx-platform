@@ -232,6 +232,25 @@ export const tools: readonly Tool[] = [
     dictionaryKey: "gpaCalculator",
   },
   {
+    title: "CGPA to Percentage Calculator",
+    href: "/cgpa-calculator",
+    description:
+      "Convert CGPA to percentage and back with a custom multiplier.",
+    category: "Calculators",
+    keywords: [
+      "cgpa",
+      "cgpa to percentage",
+      "cgpa calculator",
+      "percentage to cgpa",
+      "cbse cgpa",
+      "grade point average",
+      "marks percentage",
+      "university cgpa",
+    ],
+    icon: "percent",
+    dictionaryKey: "cgpaCalculator",
+  },
+  {
     title: "Tip Calculator",
     href: "/tip-calculator",
     description: "Add a tip and split the total between any number of people.",

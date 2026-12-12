@@ -1452,6 +1452,103 @@ export const es: Dictionary = {
         },
       ],
     },
+    cgpaCalculator: {
+      title: "Calculadora de CGPA a porcentaje — AppKitX",
+      metaDescription:
+        "Calculadora gratuita de CGPA a porcentaje: convierte un CGPA de 10 puntos a porcentaje con el multiplicador 9,5 de CBSE o uno propio, y convierte un porcentaje de vuelta a CGPA.",
+      name: "Calculadora de CGPA a porcentaje",
+      description:
+        "Convierte un CGPA a porcentaje y viceversa con el multiplicador 9,5 de CBSE o el que indique tu universidad.",
+      cardDescription:
+        "Convierte CGPA a porcentaje y viceversa con un multiplicador propio.",
+      keywords: [
+        "cgpa",
+        "cgpa a porcentaje",
+        "calculadora de cgpa",
+        "porcentaje a cgpa",
+        "cbse cgpa",
+        "promedio de notas",
+        "porcentaje de notas",
+        "universidad",
+      ],
+      modeLegend: "Modo",
+      modes: {
+        "cgpa-to-percentage": {
+          optionLabel: "CGPA → porcentaje",
+          valueLabel: "CGPA",
+          valueHint: "Tu promedio acumulado de notas, por ejemplo 8,2.",
+        },
+        "percentage-to-cgpa": {
+          optionLabel: "Porcentaje → CGPA",
+          valueLabel: "Porcentaje (%)",
+          valueHint: "Tu porcentaje, por ejemplo 77,9.",
+        },
+      },
+      multiplierLabel: "Multiplicador",
+      multiplierHint:
+        "CBSE usa 9,5. Muchas universidades usan 10. Introduce el multiplicador que indique tu institución.",
+      multiplierPlaceholder: "9,5",
+      unitPercentage: "%",
+      unitCgpa: "CGPA",
+      captionCgpaToPercentage:
+        "{value} de CGPA con un multiplicador de {multiplier}.",
+      captionPercentageToCgpa: "{value}% dividido entre {multiplier}.",
+      formulas: {
+        "cgpa-to-percentage": "CGPA × multiplicador",
+        "percentage-to-cgpa": "Porcentaje ÷ multiplicador",
+      },
+      errors: {
+        valueRequired: "Introduce un valor.",
+        valueInvalid: "Introduce un número válido.",
+        valueRange: "Introduce un valor entre 0 y 100.",
+        multiplierRequired: "Introduce un multiplicador.",
+        multiplierInvalid: "Introduce un multiplicador válido.",
+        multiplierRange: "Introduce un multiplicador entre 1 y 100.",
+      },
+      sections: [
+        {
+          heading: "Cómo funciona la conversión",
+          paragraphs: [
+            "Porcentaje = CGPA × multiplicador. El multiplicador es lo único que cambia entre instituciones: CBSE y muchos consejos indios publican 9,5, mientras que varias universidades usan 10.",
+            "La calculadora conserva toda la precisión y solo redondea el resultado mostrado a dos decimales. `8,2 × 9,5 = 77,9` y `9,0 × 9,5 = 85,5`.",
+            "No existe una fórmula nacional única. Un CGPA de una universidad no es directamente comparable con el de otra salvo que ambas usen la misma escala y el mismo multiplicador.",
+          ],
+        },
+        {
+          heading: "Qué multiplicador usar",
+          paragraphs: [
+            "Usa el multiplicador que figure en tu expediente, certificado o política de conversión de tu universidad. Si la política no indica ninguno, pregunta en la oficina de exámenes antes de usar el resultado en una solicitud.",
+            "Convenciones habituales: CBSE 9,5, muchas universidades 10 y algunas escuelas de ingeniería una fórmula con una resta fija como `(CGPA − 0,75) × 10`. Esa última no es un multiplicador simple, así que esta calculadora no puede aplicarla; usa la fórmula oficial en ese caso.",
+          ],
+        },
+        {
+          heading: "Convertir el porcentaje de vuelta a CGPA",
+          paragraphs: [
+            "Divide el porcentaje entre el mismo multiplicador: `CGPA = porcentaje ÷ multiplicador`. Usar el mismo multiplicador en ambos sentidos devuelve el CGPA original.",
+            "Una conversión con otro multiplicador no devolverá el valor original. Es lo esperado: el multiplicador es una decisión de la institución, no una constante matemática.",
+          ],
+        },
+        {
+          heading: "Ejemplos",
+          items: [
+            "`8,2 × 9,5 = 77,9 %` — multiplicador de CBSE.",
+            "`9,0 × 9,5 = 85,5 %`.",
+            "`7,5 × 10 = 75 %` — una universidad que usa 10.",
+            "`82 ÷ 9,5 = 8,63 CGPA` — sentido inverso.",
+            "`75 ÷ 10 = 7,5 CGPA`.",
+          ],
+        },
+        {
+          heading: "Lo que esta calculadora no hace",
+          paragraphs: [
+            "No conoce las reglas de tu universidad. Aplica el multiplicador que introduzcas y nada más.",
+            "No pondera las asignaturas por créditos. Para un GPA ponderado por créditos, usa la [calculadora de GPA](/gpa-calculator).",
+            "No convierte notas en porcentaje. Si tienes notas, usa la [calculadora de porcentajes](/percentage-calculator).",
+            "Todo se ejecuta en tu navegador; el CGPA, el porcentaje y el multiplicador no se suben ni se almacenan.",
+          ],
+        },
+      ],
+    },
     gpaCalculator: {
       title: "Calculadora de GPA — AppKitX",
       metaDescription:

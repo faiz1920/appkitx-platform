@@ -16,10 +16,7 @@ test("homepage renders the chrome, hero, and token styles", async ({
   const openLabel = page.getByText("Open tool").first();
   await expect(openLabel).toHaveCSS("color", "rgb(15, 118, 110)");
 
-  const card = page
-    .locator("#tools")
-    .getByRole("link")
-    .filter({ hasText: "Percentage Calculator" });
+  const card = page.locator('#tools a[href="/percentage-calculator/"]');
   await expect(card).toHaveCSS("border-radius", "12px");
   await expect(card).toHaveAttribute("href", "/percentage-calculator/");
 
@@ -83,7 +80,7 @@ test("every shipped tool is an interactive card and footer link", async ({
   await page.goto("/");
 
   const grid = page.locator("#tools");
-  await expect(grid.getByText("Open tool")).toHaveCount(26);
+  await expect(grid.getByText("Open tool")).toHaveCount(27);
   await expect(grid.getByText("Coming soon")).toHaveCount(0);
 
   const footer = page.getByRole("contentinfo");
@@ -117,7 +114,7 @@ test("every shipped tool is an interactive card and footer link", async ({
 
   await page.goto("/es/");
   const gridEs = page.locator("#tools");
-  await expect(gridEs.getByText("Abrir herramienta")).toHaveCount(26);
+  await expect(gridEs.getByText("Abrir herramienta")).toHaveCount(27);
   await expect(gridEs.getByText("Próximamente")).toHaveCount(0);
   await expect(
     gridEs.getByRole("link", { name: "Conversor de unidades" }),
@@ -252,7 +249,7 @@ test("navigation and footer links show pressed states", async ({ page }) => {
   await page.goto("/");
   const footerLink = page
     .getByRole("contentinfo")
-    .getByRole("link", { name: "Percentage Calculator" });
+    .getByRole("link", { name: "Percentage Calculator", exact: true });
   await footerLink.hover();
   await expect(footerLink).toHaveCSS("color", "rgb(15, 118, 110)");
   await page.mouse.down();

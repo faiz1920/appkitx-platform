@@ -1424,6 +1424,102 @@ export const en: Dictionary = {
         },
       ],
     },
+    cgpaCalculator: {
+      title: "CGPA to Percentage Calculator — AppKitX",
+      metaDescription:
+        "Free CGPA to percentage calculator: convert a 10-point CGPA to a percentage with the CBSE 9.5 multiplier or a custom multiplier, and convert a percentage back to CGPA.",
+      name: "CGPA to Percentage Calculator",
+      description:
+        "Convert a CGPA to a percentage and back, using the CBSE 9.5 multiplier or the multiplier your university specifies.",
+      cardDescription:
+        "Convert CGPA to percentage and back with a custom multiplier.",
+      keywords: [
+        "cgpa",
+        "cgpa to percentage",
+        "cgpa calculator",
+        "percentage to cgpa",
+        "cbse cgpa",
+        "grade point average",
+        "marks percentage",
+        "university cgpa",
+      ],
+      modeLegend: "Mode",
+      modes: {
+        "cgpa-to-percentage": {
+          optionLabel: "CGPA → percentage",
+          valueLabel: "CGPA",
+          valueHint: "Your cumulative grade point average, for example 8.2.",
+        },
+        "percentage-to-cgpa": {
+          optionLabel: "Percentage → CGPA",
+          valueLabel: "Percentage (%)",
+          valueHint: "Your percentage, for example 77.9.",
+        },
+      },
+      multiplierLabel: "Multiplier",
+      multiplierHint:
+        "CBSE uses 9.5. Many universities use 10. Enter the multiplier your institution specifies.",
+      multiplierPlaceholder: "9.5",
+      unitPercentage: "%",
+      unitCgpa: "CGPA",
+      captionCgpaToPercentage: "{value} CGPA with a {multiplier} multiplier.",
+      captionPercentageToCgpa: "{value}% divided by {multiplier}.",
+      formulas: {
+        "cgpa-to-percentage": "CGPA × multiplier",
+        "percentage-to-cgpa": "Percentage ÷ multiplier",
+      },
+      errors: {
+        valueRequired: "Enter a value.",
+        valueInvalid: "Enter a valid number.",
+        valueRange: "Enter a value between 0 and 100.",
+        multiplierRequired: "Enter a multiplier.",
+        multiplierInvalid: "Enter a valid multiplier.",
+        multiplierRange: "Enter a multiplier between 1 and 100.",
+      },
+      sections: [
+        {
+          heading: "How the conversion works",
+          paragraphs: [
+            "Percentage = CGPA × multiplier. The multiplier is the only thing that changes between institutions: CBSE and many Indian boards publish 9.5, while a number of universities use 10.",
+            "The calculator keeps full precision and rounds only the displayed result to two decimal places. `8.2 × 9.5 = 77.9` and `9.0 × 9.5 = 85.5`.",
+            "There is no single national formula. A CGPA from one university is not directly comparable with a CGPA from another unless both use the same scale and the same multiplier.",
+          ],
+        },
+        {
+          heading: "Which multiplier should you use",
+          paragraphs: [
+            "Use the multiplier printed on your marksheet, transcript, or university conversion policy. If the policy does not state one, ask the examination cell before using the result in an application.",
+            "Common conventions: CBSE 9.5, many universities 10, and some engineering colleges a formula with a fixed deduction such as `(CGPA − 0.75) × 10`. That last one is not a plain multiplier, so this calculator cannot apply it; use the official formula in that case.",
+          ],
+        },
+        {
+          heading: "Converting percentage back to CGPA",
+          paragraphs: [
+            "Divide the percentage by the same multiplier: `CGPA = percentage ÷ multiplier`. Using the same multiplier in both directions returns the original CGPA.",
+            "A conversion with a different multiplier will not return the original value. That is expected: the multiplier is an institutional policy choice, not a mathematical constant.",
+          ],
+        },
+        {
+          heading: "Worked examples",
+          items: [
+            "`8.2 × 9.5 = 77.9%` — CBSE multiplier.",
+            "`9.0 × 9.5 = 85.5%`.",
+            "`7.5 × 10 = 75%` — a university that uses 10.",
+            "`82 ÷ 9.5 = 8.63 CGPA` — the reverse direction.",
+            "`75 ÷ 10 = 7.5 CGPA`.",
+          ],
+        },
+        {
+          heading: "What this calculator does not do",
+          paragraphs: [
+            "It does not know your university's rules. It applies the multiplier you enter and nothing else.",
+            "It does not weight courses by credits. For a credit-weighted GPA, use the [GPA calculator](/gpa-calculator).",
+            "It does not convert marks to a percentage. If you have scored marks, use the [percentage calculator](/percentage-calculator).",
+            "Everything runs in your browser; the CGPA, percentage, and multiplier are not uploaded or stored.",
+          ],
+        },
+      ],
+    },
     gpaCalculator: {
       title: "GPA Calculator — AppKitX",
       metaDescription:

@@ -26,6 +26,7 @@ import type {
 import type { QrEccLevel, QrSizePreset } from "../lib/qr-options";
 import type { HashAlgorithm } from "../lib/hash";
 import type { BmiCategory, BmiUnitSystem } from "../lib/bmi";
+import type { CgpaMode } from "../lib/cgpa";
 import type { CaseMode } from "../lib/case-convert";
 import type {
   AngleMode,
@@ -342,6 +343,50 @@ export interface BmiCalculatorToolStrings {
     inchesRange: string;
     heightRangeImperial: string;
     invalidNumber: string;
+  };
+  /** Explanation sections rendered by ProseText below the calculator. */
+  sections: readonly ProseSectionStrings[];
+}
+
+/** One CGPA-calculator mode: option label plus the value input copy. */
+export interface CgpaModeStrings {
+  optionLabel: string;
+  valueLabel: string;
+  valueHint: string;
+}
+
+/** CGPA to Percentage Calculator page labels and interface strings. */
+export interface CgpaCalculatorToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  modeLegend: string;
+  modes: Record<CgpaMode, CgpaModeStrings>;
+  multiplierLabel: string;
+  multiplierHint: string;
+  multiplierPlaceholder: string;
+  unitPercentage: string;
+  unitCgpa: string;
+  /** Tokens: {value}, {multiplier}. */
+  captionCgpaToPercentage: string;
+  /** Tokens: {value}, {multiplier}. */
+  captionPercentageToCgpa: string;
+  /** Unsubstituted formula line per mode. */
+  formulas: Record<CgpaMode, string>;
+  errors: {
+    valueRequired: string;
+    valueInvalid: string;
+    valueRange: string;
+    multiplierRequired: string;
+    multiplierInvalid: string;
+    multiplierRange: string;
   };
   /** Explanation sections rendered by ProseText below the calculator. */
   sections: readonly ProseSectionStrings[];
@@ -1740,6 +1785,7 @@ export interface ToolsStrings {
   speedConverter: SpeedConverterToolStrings;
   scientificCalculator: ScientificCalculatorToolStrings;
   bmiCalculator: BmiCalculatorToolStrings;
+  cgpaCalculator: CgpaCalculatorToolStrings;
   gpaCalculator: GpaCalculatorToolStrings;
   base64: Base64ToolStrings;
   json: JsonFormatterToolStrings;

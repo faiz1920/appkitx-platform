@@ -100,7 +100,7 @@ test("arrow keys wrap through results and Enter activates the selection", async 
   await page.goto("/");
   await openWithShortcut(page);
 
-  await expect(page.getByRole("option")).toHaveCount(26);
+  await expect(page.getByRole("option")).toHaveCount(27);
 
   await page.keyboard.press("ArrowDown");
   await expect(searchInput(page)).toHaveAttribute(
@@ -115,7 +115,7 @@ test("arrow keys wrap through results and Enter activates the selection", async 
   await page.keyboard.press("ArrowUp");
   await expect(searchInput(page)).toHaveAttribute(
     "aria-activedescendant",
-    "search-option-25",
+    "search-option-26",
   );
 
   await page.keyboard.press("ArrowDown");
@@ -146,7 +146,7 @@ test("typing filters results and shows the empty state", async ({ page }) => {
   await expect(searchInput(page)).toHaveAttribute("aria-expanded", "false");
 
   await searchInput(page).fill("");
-  await expect(page.getByRole("option")).toHaveCount(26);
+  await expect(page.getByRole("option")).toHaveCount(27);
   await expect(empty).toBeHidden();
   await expect(searchInput(page)).toHaveAttribute("aria-expanded", "true");
 });
@@ -155,7 +155,7 @@ test("clicking a result navigates to its route", async ({ page }) => {
   await page.goto("/");
   await openWithShortcut(page);
 
-  await page.getByRole("option", { name: /Percentage Calculator/ }).click();
+  await page.getByRole("option", { name: /^Percentage Calculator/ }).click();
 
   await expect(page).toHaveURL(/\/percentage-calculator\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -205,8 +205,8 @@ test("searches and navigates from a tool page", async ({ page }) => {
   await expect(palette(page)).toBeVisible();
 
   await searchInput(page).fill("percent");
-  /* The tip calculator's keywords include "percentage tip". */
-  await expect(page.getByRole("option")).toHaveCount(2);
+  /* The tip calculator and CGPA calculator also match "percent". */
+  await expect(page.getByRole("option")).toHaveCount(3);
   await expect(page.getByRole("option").first()).toContainText(
     "Percentage Calculator",
   );
@@ -231,6 +231,7 @@ test("only lists registered tools with unique routes", async ({ page }) => {
     "/base64-encoder/",
     "/bmi-calculator/",
     "/case-converter/",
+    "/cgpa-calculator/",
     "/character-counter/",
     "/compound-interest-calculator/",
     "/date-calculator/",
@@ -493,7 +494,7 @@ test("uses the full-screen sheet at 320px without horizontal overflow", async ({
   if (!box) throw new Error("palette is not visible");
   expect(box.width).toBeGreaterThanOrEqual(319);
   await expect(searchInput(page)).toBeVisible();
-  await expect(page.getByRole("option")).toHaveCount(26);
+  await expect(page.getByRole("option")).toHaveCount(27);
 });
 
 test("the Spanish palette searches localized tools and stays localized", async ({
@@ -590,5 +591,5 @@ test("the Spanish palette finds the loan calculator and unit converter", async (
   await expect(page.getByRole("option")).toContainText("Calculadora de fechas");
 
   await searchInput(page).fill("");
-  await expect(page.getByRole("option")).toHaveCount(26);
+  await expect(page.getByRole("option")).toHaveCount(27);
 });

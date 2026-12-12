@@ -77,6 +77,7 @@ describe("category membership", () => {
       "/scientific-calculator",
       "/bmi-calculator",
       "/gpa-calculator",
+      "/cgpa-calculator",
       "/tip-calculator",
     ]);
     expect(toolsInCategory("Converters").map((tool) => tool.href)).toEqual([

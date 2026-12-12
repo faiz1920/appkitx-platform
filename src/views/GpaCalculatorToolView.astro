@@ -11,6 +11,7 @@ import {
   toolCategory,
 } from "../lib/categories";
 import calculatorIcon from "lucide-static/icons/calculator.svg?raw";
+import percentIcon from "lucide-static/icons/percent.svg?raw";
 
 interface Props {
   locale: LocaleCode;
@@ -25,8 +26,12 @@ const relatedHref = isCategoryPublished(category)
   ? localizedHref(categoryPath(category), locale)
   : undefined;
 
-const toolIcons: Record<string, string> = { calculator: calculatorIcon };
+const toolIcons: Record<string, string> = {
+  calculator: calculatorIcon,
+  percent: percentIcon,
+};
 const relatedTools = resolveLocalizedTools(locale, [
+  "/cgpa-calculator",
   "/percentage-calculator",
 ]).map((related) => ({
   title: related.title,
