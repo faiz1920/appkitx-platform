@@ -34,7 +34,7 @@ test("the English category page lists the registered calculators", async ({
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Open tool" });
-  await expect(cards).toHaveCount(12);
+  await expect(cards).toHaveCount(13);
   await expect(cards.nth(0)).toContainText("Percentage Calculator");
   await expect(cards.nth(0)).toHaveAttribute("href", "/percentage-calculator/");
   await expect(cards.nth(1)).toContainText("Discount Calculator");
@@ -63,8 +63,13 @@ test("the English category page lists the registered calculators", async ({
   await expect(cards.nth(9)).toHaveAttribute("href", "/gpa-calculator/");
   await expect(cards.nth(10)).toContainText("CGPA to Percentage Calculator");
   await expect(cards.nth(10)).toHaveAttribute("href", "/cgpa-calculator/");
-  await expect(cards.nth(11)).toContainText("Tip Calculator");
-  await expect(cards.nth(11)).toHaveAttribute("href", "/tip-calculator/");
+  await expect(cards.nth(11)).toContainText("Attendance Percentage Calculator");
+  await expect(cards.nth(11)).toHaveAttribute(
+    "href",
+    "/attendance-calculator/",
+  );
+  await expect(cards.nth(12)).toContainText("Tip Calculator");
+  await expect(cards.nth(12)).toHaveAttribute("href", "/tip-calculator/");
 
   /* The converters belong to another category. */
   await expect(page.getByRole("main").getByText("Unit Converter")).toHaveCount(
@@ -106,7 +111,7 @@ test("the Spanish category page is fully localized", async ({ page }) => {
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Abrir herramienta" });
-  await expect(cards).toHaveCount(12);
+  await expect(cards).toHaveCount(13);
   await expect(cards.nth(0)).toContainText("Calculadora de porcentajes");
   await expect(cards.nth(0)).toHaveAttribute(
     "href",
@@ -147,8 +152,15 @@ test("the Spanish category page is fully localized", async ({ page }) => {
   await expect(cards.nth(9)).toHaveAttribute("href", "/es/gpa-calculator/");
   await expect(cards.nth(10)).toContainText("Calculadora de CGPA a porcentaje");
   await expect(cards.nth(10)).toHaveAttribute("href", "/es/cgpa-calculator/");
-  await expect(cards.nth(11)).toContainText("Calculadora de propinas");
-  await expect(cards.nth(11)).toHaveAttribute("href", "/es/tip-calculator/");
+  await expect(cards.nth(11)).toContainText(
+    "Calculadora de porcentaje de asistencia",
+  );
+  await expect(cards.nth(11)).toHaveAttribute(
+    "href",
+    "/es/attendance-calculator/",
+  );
+  await expect(cards.nth(12)).toContainText("Calculadora de propinas");
+  await expect(cards.nth(12)).toHaveAttribute("href", "/es/tip-calculator/");
 
   await page.screenshot({
     path: "test-results/category-calculators-es.png",

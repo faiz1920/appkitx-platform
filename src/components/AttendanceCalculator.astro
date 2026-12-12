@@ -1,0 +1,559 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import checkIcon from "lucide-static/icons/check.svg?raw";
+import copyIcon from "lucide-static/icons/copy.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+import { ATTENDANCE_DEFAULT_TARGET } from "../lib/attendance";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.attendanceCalculator;
+const localeMeta = getLocale(locale);
+
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+  intlLocale: localeMeta.intlLocale,
+};
+---
+
+<div data-attendance-calculator data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-attendance-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <div class="space-y-5">
+        <div>
+          <label for="attendance-attended" class="text-label text-text-primary">
+            {tool.attendedLabel}
+          </label>
+          <input
+            id="attendance-attended"
+            name="attended"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="attendance-attended-hint attendance-attended-error"
+            data-attended
+          />
+          <p
+            id="attendance-attended-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.attendedHint}
+          </p>
+          <p
+            id="attendance-attended-error"
+            class="field-error mt-1"
+            hidden
+            data-attended-error
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-attended-error-text></span>
+          </p>
+        </div>
+
+        <div>
+          <label for="attendance-total" class="text-label text-text-primary">
+            {tool.totalLabel}
+          </label>
+          <input
+            id="attendance-total"
+            name="total"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="attendance-total-hint attendance-total-error"
+            data-total
+          />
+          <p
+            id="attendance-total-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.totalHint}
+          </p>
+          <p
+            id="attendance-total-error"
+            class="field-error mt-1"
+            hidden
+            data-total-error
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-total-error-text></span>
+          </p>
+        </div>
+
+        <div>
+          <label for="attendance-target" class="text-label text-text-primary">
+            {tool.targetLabel}
+          </label>
+          <input
+            id="attendance-target"
+            name="target"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            placeholder={tool.targetPlaceholder}
+            value={ATTENDANCE_DEFAULT_TARGET}
+            aria-describedby="attendance-target-hint attendance-target-error"
+            data-target
+          />
+          <p
+            id="attendance-target-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.targetHint}
+          </p>
+          <p
+            id="attendance-target-error"
+            class="field-error mt-1"
+            hidden
+            data-target-error
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-target-error-text></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button type="submit" class="btn btn-primary w-full">
+          {t.calculator.calculate}
+        </button>
+        <button type="button" class="btn btn-secondary mt-3 w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div
+    class="relative mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase">
+      {tool.currentLabel}
+    </p>
+    <div class="mt-2 flex items-baseline gap-2">
+      <p class="pr-14 text-mono-result text-text-disabled" data-result-value>
+        —
+      </p>
+      <span class="text-label text-text-secondary" data-result-unit></span>
+    </div>
+    <p class="mt-1 pr-14 text-caption text-text-muted" data-result-summary>
+      {t.calculator.resultsPlaceholder}
+    </p>
+
+    <dl class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <dt class="text-caption text-text-secondary">{tool.canMissLabel}</dt>
+        <dd
+          class="mt-1 font-mono text-body font-medium tabular-nums text-text-primary"
+          data-can-miss
+        >
+          —
+        </dd>
+      </div>
+      <div>
+        <dt class="text-caption text-text-secondary">{tool.mustAttendLabel}</dt>
+        <dd
+          class="mt-1 font-mono text-body font-medium tabular-nums text-text-primary"
+          data-must-attend
+        >
+          —
+        </dd>
+      </div>
+    </dl>
+
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-success"
+      hidden
+      data-copy-status-success
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={checkIcon}
+      />
+      {t.calculator.copied}
+    </p>
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-error"
+      hidden
+      data-copy-status-error
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={alertIcon}
+      />
+      {t.calculator.copyFailed}
+    </p>
+    <button
+      type="button"
+      class="btn btn-ghost absolute top-3 right-3 w-11 px-0"
+      aria-label={t.calculator.copyResult}
+      disabled
+      data-copy
+    >
+      <span
+        class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        data-copy-idle
+        set:html={copyIcon}
+      />
+      <span
+        class="h-5 w-5 text-success [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        hidden
+        data-copy-done
+        set:html={checkIcon}
+      />
+    </button>
+  </div>
+
+  <div class="mt-6 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    calculateAttendance,
+    formatAttendance,
+    type AttendanceIssue,
+  } from "../lib/attendance";
+  import { parseLocaleNumber } from "../lib/number-input";
+  import type {
+    AttendanceCalculatorToolStrings,
+    CalculatorStrings,
+  } from "../i18n/dictionary";
+  import { interpolate } from "../i18n/interpolate";
+
+  const root = document.querySelector<HTMLElement>(
+    "[data-attendance-calculator]",
+  );
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: AttendanceCalculatorToolStrings;
+      intlLocale: string;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Attendance calculator: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-attendance-form]");
+    const attendedInput = requireEl<HTMLInputElement>("[data-attended]");
+    const totalInput = requireEl<HTMLInputElement>("[data-total]");
+    const targetInput = requireEl<HTMLInputElement>("[data-target]");
+    const attendedError = requireEl<HTMLElement>("[data-attended-error]");
+    const attendedErrorText = requireEl<HTMLElement>(
+      "[data-attended-error-text]",
+    );
+    const totalError = requireEl<HTMLElement>("[data-total-error]");
+    const totalErrorText = requireEl<HTMLElement>("[data-total-error-text]");
+    const targetError = requireEl<HTMLElement>("[data-target-error]");
+    const targetErrorText = requireEl<HTMLElement>("[data-target-error-text]");
+    const resultValue = requireEl<HTMLElement>("[data-result-value]");
+    const resultUnit = requireEl<HTMLElement>("[data-result-unit]");
+    const resultSummary = requireEl<HTMLElement>("[data-result-summary]");
+    const canMissValue = requireEl<HTMLElement>("[data-can-miss]");
+    const mustAttendValue = requireEl<HTMLElement>("[data-must-attend]");
+    const copyButton = requireEl<HTMLButtonElement>("[data-copy]");
+    const copyIdle = requireEl<HTMLElement>("[data-copy-idle]");
+    const copyDone = requireEl<HTMLElement>("[data-copy-done]");
+    const copyStatusSuccess = requireEl<HTMLElement>(
+      "[data-copy-status-success]",
+    );
+    const copyStatusError = requireEl<HTMLElement>("[data-copy-status-error]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+
+    const intlLocale = i18n.intlLocale;
+    const countFormat = new Intl.NumberFormat(intlLocale);
+    const targetFormat = new Intl.NumberFormat(intlLocale, {
+      maximumFractionDigits: 1,
+    });
+
+    let copyTimer: number | undefined;
+    let copyBusy = false;
+    let lastSummary = "";
+
+    const clearErrors = () => {
+      for (const [wrap, text, input] of [
+        [attendedError, attendedErrorText, attendedInput],
+        [totalError, totalErrorText, totalInput],
+        [targetError, targetErrorText, targetInput],
+      ] as const) {
+        wrap.hidden = true;
+        text.textContent = "";
+        input.removeAttribute("aria-invalid");
+      }
+    };
+
+    const showError = (
+      input: HTMLInputElement,
+      wrap: HTMLElement,
+      text: HTMLElement,
+      message: string,
+    ) => {
+      wrap.hidden = false;
+      text.textContent = message;
+      input.setAttribute("aria-invalid", "true");
+    };
+
+    const resetCopyFeedback = () => {
+      window.clearTimeout(copyTimer);
+      copyIdle.hidden = false;
+      copyDone.hidden = true;
+      copyStatusSuccess.hidden = true;
+      copyStatusError.hidden = true;
+    };
+
+    const resetResult = () => {
+      lastSummary = "";
+      resetCopyFeedback();
+      resultValue.textContent = "—";
+      resultValue.classList.replace("text-text-primary", "text-text-disabled");
+      resultUnit.textContent = "";
+      resultSummary.textContent = i18n.calculator.resultsPlaceholder;
+      canMissValue.textContent = "—";
+      mustAttendValue.textContent = "—";
+      copyButton.disabled = true;
+    };
+
+    const parseNumber = (
+      input: HTMLInputElement,
+      wrap: HTMLElement,
+      text: HTMLElement,
+      requiredMessage: string,
+      invalidMessage: string,
+    ): number | null => {
+      const raw = input.value.trim();
+      if (raw === "") {
+        showError(input, wrap, text, requiredMessage);
+        return null;
+      }
+      const parsed = parseLocaleNumber(raw, intlLocale);
+      if (!parsed.ok) {
+        showError(
+          input,
+          wrap,
+          text,
+          parsed.issue === "ambiguous"
+            ? i18n.calculator.ambiguousNumber
+            : invalidMessage,
+        );
+        return null;
+      }
+      return parsed.value;
+    };
+
+    const parseCount = (
+      input: HTMLInputElement,
+      wrap: HTMLElement,
+      text: HTMLElement,
+      requiredMessage: string,
+      invalidMessage: string,
+      integerMessage: string,
+    ): number | null => {
+      const value = parseNumber(
+        input,
+        wrap,
+        text,
+        requiredMessage,
+        invalidMessage,
+      );
+      if (value === null) return null;
+      if (!Number.isInteger(value)) {
+        showError(input, wrap, text, integerMessage);
+        return null;
+      }
+      return value;
+    };
+
+    const issueMessage = (issue: AttendanceIssue): string => {
+      switch (issue.code) {
+        case "attendedInvalid":
+          return i18n.tool.errors.attendedInvalid;
+        case "attendedRange":
+          return i18n.tool.errors.attendedRange;
+        case "totalInvalid":
+          return i18n.tool.errors.totalInvalid;
+        case "totalRange":
+          return i18n.tool.errors.totalRange;
+        case "targetInvalid":
+          return i18n.tool.errors.targetInvalid;
+        case "targetRange":
+          return i18n.tool.errors.targetRange;
+        case "attendedExceedsTotal":
+          return i18n.tool.errors.attendedExceedsTotal;
+      }
+    };
+
+    const issueField = (issue: AttendanceIssue) => {
+      if (issue.field === "attended") {
+        return [attendedInput, attendedError, attendedErrorText] as const;
+      }
+      if (issue.field === "total") {
+        return [totalInput, totalError, totalErrorText] as const;
+      }
+      return [targetInput, targetError, targetErrorText] as const;
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const attended = parseCount(
+        attendedInput,
+        attendedError,
+        attendedErrorText,
+        i18n.tool.errors.attendedRequired,
+        i18n.calculator.invalidNumber,
+        i18n.tool.errors.attendedInvalid,
+      );
+      const total = parseCount(
+        totalInput,
+        totalError,
+        totalErrorText,
+        i18n.tool.errors.totalRequired,
+        i18n.calculator.invalidNumber,
+        i18n.tool.errors.totalInvalid,
+      );
+      const target = parseNumber(
+        targetInput,
+        targetError,
+        targetErrorText,
+        i18n.tool.errors.targetRequired,
+        i18n.tool.errors.targetInvalid,
+      );
+
+      if (attended === null || total === null || target === null) {
+        resetResult();
+        (attended === null
+          ? attendedInput
+          : total === null
+            ? totalInput
+            : targetInput
+        ).focus();
+        return;
+      }
+
+      const result = calculateAttendance({ attended, total, target });
+      if (!result.ok) {
+        let firstInvalid: HTMLInputElement | null = null;
+        for (const issue of result.issues) {
+          const [input, wrap, text] = issueField(issue);
+          showError(input, wrap, text, issueMessage(issue));
+          firstInvalid ??= input;
+        }
+        resetResult();
+        firstInvalid?.focus();
+        return;
+      }
+
+      const formattedTarget = targetFormat.format(target);
+      const classWord = (count: number) =>
+        count === 1 ? i18n.tool.classOne : i18n.tool.classMany;
+
+      let summary: string;
+      if (result.met) {
+        summary =
+          result.canMiss > 0
+            ? interpolate(i18n.tool.summaryCanMiss, {
+                target: formattedTarget,
+                count: countFormat.format(result.canMiss),
+                classWord: classWord(result.canMiss),
+              })
+            : interpolate(i18n.tool.summaryNoMiss, {
+                target: formattedTarget,
+              });
+      } else if (result.mustAttend === null) {
+        summary = i18n.tool.summaryUnreachable;
+      } else {
+        summary = interpolate(i18n.tool.summaryRecover, {
+          target: formattedTarget,
+          count: countFormat.format(result.mustAttend),
+          classWord: classWord(result.mustAttend),
+        });
+      }
+
+      resetCopyFeedback();
+      resultValue.textContent = formatAttendance(result.current, intlLocale);
+      resultValue.classList.replace("text-text-disabled", "text-text-primary");
+      resultUnit.textContent = "%";
+      resultSummary.textContent = summary;
+      canMissValue.textContent = countFormat.format(result.canMiss);
+      mustAttendValue.textContent =
+        result.mustAttend === null
+          ? i18n.tool.unreachableValue
+          : countFormat.format(result.mustAttend);
+      lastSummary = summary;
+      copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
+    });
+
+    resetButton.addEventListener("click", () => {
+      form.reset();
+      clearErrors();
+      resetResult();
+      attendedInput.focus();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      if (!lastSummary || copyBusy) return;
+      copyBusy = true;
+      resetCopyFeedback();
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
+        copyIdle.hidden = true;
+        copyDone.hidden = false;
+        copyStatusSuccess.hidden = false;
+        copyTimer = window.setTimeout(() => {
+          copyIdle.hidden = false;
+          copyDone.hidden = true;
+          copyStatusSuccess.hidden = true;
+        }, 2000);
+      } catch {
+        copyStatusError.hidden = false;
+      } finally {
+        copyBusy = false;
+      }
+    });
+
+    resetResult();
+  }
+</script>
