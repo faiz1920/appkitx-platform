@@ -127,7 +127,7 @@ describe("searchTools", () => {
     expect(
       searchTools("developer tools", fixture).map((tool) => tool.title),
     ).toEqual(["Beta Utility"]);
-    expect(searchTools("calculators", tools)).toHaveLength(12);
+    expect(searchTools("calculators", tools)).toHaveLength(13);
   });
 
   it("matches by description", () => {
@@ -179,6 +179,7 @@ describe("searchTools", () => {
       "/bmi-calculator",
       "/gpa-calculator",
       "/cgpa-calculator",
+      "/attendance-calculator",
       "/tip-calculator",
       "/date-calculator",
       "/age-calculator",
@@ -407,7 +408,12 @@ describe("localized search catalogs", () => {
     ]);
     expect(searchTools("porcentaje", catalog).map((tool) => tool.href)).toEqual(
       /* The tip calculator's keywords include "porcentaje de propina". */
-      ["/percentage-calculator", "/cgpa-calculator", "/tip-calculator"],
+      [
+        "/percentage-calculator",
+        "/cgpa-calculator",
+        "/attendance-calculator",
+        "/tip-calculator",
+      ],
     );
     /* "descuento" also appears in the percentage card copy, like English. */
     expect(searchTools("descuento", catalog).map((tool) => tool.href)).toEqual([
@@ -433,6 +439,7 @@ describe("localized search catalogs", () => {
       "/bmi-calculator",
       "/gpa-calculator",
       "/cgpa-calculator",
+      "/attendance-calculator",
       "/tip-calculator",
     ]);
   });

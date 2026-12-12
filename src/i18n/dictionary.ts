@@ -348,6 +348,57 @@ export interface BmiCalculatorToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** Attendance Percentage Calculator page labels and interface strings. */
+export interface AttendanceCalculatorToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  attendedLabel: string;
+  attendedHint: string;
+  totalLabel: string;
+  totalHint: string;
+  targetLabel: string;
+  targetHint: string;
+  targetPlaceholder: string;
+  currentLabel: string;
+  canMissLabel: string;
+  mustAttendLabel: string;
+  /** Shown when a 100% target can no longer be reached. */
+  unreachableValue: string;
+  /** Tokens: {target}, {count}, {classWord}. */
+  summaryCanMiss: string;
+  /** Token: {target}. */
+  summaryNoMiss: string;
+  /** Tokens: {target}, {count}, {classWord}. */
+  summaryRecover: string;
+  summaryUnreachable: string;
+  classOne: string;
+  classMany: string;
+  privacyTitle: string;
+  privacyBody: string;
+  errors: {
+    attendedRequired: string;
+    attendedInvalid: string;
+    attendedRange: string;
+    totalRequired: string;
+    totalInvalid: string;
+    totalRange: string;
+    targetRequired: string;
+    targetInvalid: string;
+    targetRange: string;
+    attendedExceedsTotal: string;
+  };
+  /** Explanation sections rendered by ProseText below the calculator. */
+  sections: readonly ProseSectionStrings[];
+}
+
 /** One CGPA-calculator mode: option label plus the value input copy. */
 export interface CgpaModeStrings {
   optionLabel: string;
@@ -1785,6 +1836,7 @@ export interface ToolsStrings {
   speedConverter: SpeedConverterToolStrings;
   scientificCalculator: ScientificCalculatorToolStrings;
   bmiCalculator: BmiCalculatorToolStrings;
+  attendanceCalculator: AttendanceCalculatorToolStrings;
   cgpaCalculator: CgpaCalculatorToolStrings;
   gpaCalculator: GpaCalculatorToolStrings;
   base64: Base64ToolStrings;

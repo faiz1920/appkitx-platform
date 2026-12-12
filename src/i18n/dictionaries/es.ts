@@ -1452,6 +1452,103 @@ export const es: Dictionary = {
         },
       ],
     },
+    attendanceCalculator: {
+      title: "Calculadora de porcentaje de asistencia — AppKitX",
+      metaDescription:
+        "Calculadora gratuita de asistencia: introduce las clases asistidas e impartidas para ver tu porcentaje, cuántas clases puedes faltar con un 75 % y cuántas necesitas para llegar al objetivo.",
+      name: "Calculadora de porcentaje de asistencia",
+      description:
+        "Comprueba tu porcentaje de asistencia, cuántas clases puedes faltar y cuántas necesitas para llegar al objetivo.",
+      cardDescription:
+        "Porcentaje de asistencia, clases que puedes faltar y clases para recuperar.",
+      keywords: [
+        "asistencia",
+        "calculadora de asistencia",
+        "porcentaje de asistencia",
+        "faltar a clases",
+        "75 de asistencia",
+        "clases asistidas",
+        "asistencia universidad",
+        "cuántas clases puedo faltar",
+      ],
+      attendedLabel: "Clases asistidas",
+      attendedHint: "Clases a las que has asistido hasta ahora.",
+      totalLabel: "Clases impartidas",
+      totalHint:
+        "Total de clases impartidas hasta ahora, incluidas las que faltaste.",
+      targetLabel: "Asistencia requerida (%)",
+      targetHint:
+        "La mayoría de las universidades exigen un 75 %. Comprueba la norma de tu institución.",
+      targetPlaceholder: "75",
+      currentLabel: "Asistencia actual",
+      canMissLabel: "Clases que puedes faltar",
+      mustAttendLabel: "Clases para llegar al objetivo",
+      unreachableValue: "No es posible",
+      summaryCanMiss:
+        "Estás por encima del objetivo del {target} %. Puedes faltar a {count} {classWord} más.",
+      summaryNoMiss:
+        "Estás en el objetivo del {target} % o por encima, pero no puedes faltar a ninguna clase más.",
+      summaryRecover:
+        "Estás por debajo del objetivo del {target} %. Asiste a {count} {classWord} seguidas para alcanzarlo.",
+      summaryUnreachable:
+        "Ya has faltado a una clase, así que el 100 % de asistencia ya no es alcanzable.",
+      classOne: "clase",
+      classMany: "clases",
+      privacyTitle: "Calculado localmente",
+      privacyBody:
+        "Los recuentos y el objetivo se quedan en este navegador. Nada se sube ni se almacena.",
+      errors: {
+        attendedRequired: "Introduce las clases asistidas.",
+        attendedInvalid: "Introduce un número entero de clases.",
+        attendedRange: "Introduce un número de clases entre 0 y 10.000.",
+        totalRequired: "Introduce las clases impartidas.",
+        totalInvalid: "Introduce un número entero de clases.",
+        totalRange: "Introduce un número de clases entre 1 y 10.000.",
+        targetRequired: "Introduce la asistencia requerida.",
+        targetInvalid: "Introduce un porcentaje válido.",
+        targetRange: "Introduce un porcentaje entre 1 y 100.",
+        attendedExceedsTotal:
+          "Las clases asistidas no pueden superar las clases impartidas.",
+      },
+      sections: [
+        {
+          heading: "Cómo se calcula el porcentaje de asistencia",
+          paragraphs: [
+            "Asistencia = clases asistidas ÷ clases impartidas × 100. Si asististe a 38 de 50 clases, tu asistencia es `38 ÷ 50 = 76 %`.",
+            "Solo cuentan las clases realmente impartidas. Las clases canceladas, los festivos y las clases futuras no entran en el denominador.",
+          ],
+        },
+        {
+          heading: "Cuántas clases puedes faltar",
+          paragraphs: [
+            "Asistir a una clase aumenta ambos números; faltar a una solo suma al total. Por eso un porcentaje alto puede no dejar margen para faltar.",
+            "Con 9 de 10 y un objetivo del 75 %, puedes faltar a 2 clases: `9 ÷ 12 = 75 %`. Con el mismo 9 de 10 y un objetivo del 80 %, solo puedes faltar a 1.",
+          ],
+        },
+        {
+          heading: "Volver al objetivo",
+          paragraphs: [
+            "Si estás por debajo del objetivo, cada clase futura a la que asistas suma uno a ambos números, así que el porcentaje sube poco a poco.",
+            "Con 7 de 10 y un objetivo del 75 %, asistir a 2 clases seguidas da `9 ÷ 12 = 75 %`. Desde 0 de 10 necesitas 30 clases.",
+          ],
+        },
+        {
+          heading: "Por qué el objetivo suele ser el 75 %",
+          paragraphs: [
+            "Muchas universidades indias y CBSE exigen un 75 % de asistencia para presentarse a los exámenes. Algunas universidades piden un 80 % o un 85 %.",
+            "Las bajas médicas, los permisos y la condonación dependen de normas que esta calculadora no conoce. Usa la cifra oficial antes de fiarte del resultado.",
+          ],
+        },
+        {
+          heading: "Lo que esta calculadora no hace",
+          paragraphs: [
+            "No controla la asistencia por asignatura, no pondera unas clases más que otras ni aplica reglas de redondeo o condonación.",
+            "Si necesitas un porcentaje de notas, usa la [calculadora de porcentajes](/percentage-calculator). Para convertir un CGPA, usa la [calculadora de CGPA](/cgpa-calculator).",
+            "Todo se ejecuta en tu navegador; los recuentos y el objetivo no se suben ni se almacenan.",
+          ],
+        },
+      ],
+    },
     cgpaCalculator: {
       title: "Calculadora de CGPA a porcentaje — AppKitX",
       metaDescription:

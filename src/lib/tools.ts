@@ -251,6 +251,27 @@ export const tools: readonly Tool[] = [
     dictionaryKey: "cgpaCalculator",
   },
   {
+    title: "Attendance Percentage Calculator",
+    href: "/attendance-calculator",
+    description:
+      "Attendance percentage, skippable classes, and recovery count.",
+    category: "Calculators",
+    keywords: [
+      "attendance",
+      "attendance calculator",
+      "attendance percentage",
+      "attendance percentage calculator",
+      "bunk calculator",
+      "bunk",
+      "75 attendance",
+      "classes attended",
+      "college attendance",
+      "how many classes can i miss",
+    ],
+    icon: "calendar-check",
+    dictionaryKey: "attendanceCalculator",
+  },
+  {
     title: "Tip Calculator",
     href: "/tip-calculator",
     description: "Add a tip and split the total between any number of people.",

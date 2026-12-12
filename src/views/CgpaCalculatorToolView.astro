@@ -12,6 +12,7 @@ import {
 } from "../lib/categories";
 import calculatorIcon from "lucide-static/icons/calculator.svg?raw";
 import graduationCapIcon from "lucide-static/icons/graduation-cap.svg?raw";
+import calendarCheckIcon from "lucide-static/icons/calendar-check.svg?raw";
 
 interface Props {
   locale: LocaleCode;
@@ -29,8 +30,10 @@ const relatedHref = isCategoryPublished(category)
 const toolIcons: Record<string, string> = {
   calculator: calculatorIcon,
   "graduation-cap": graduationCapIcon,
+  "calendar-check": calendarCheckIcon,
 };
 const relatedTools = resolveLocalizedTools(locale, [
+  "/attendance-calculator",
   "/gpa-calculator",
   "/percentage-calculator",
 ]).map((related) => ({

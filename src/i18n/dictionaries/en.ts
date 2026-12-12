@@ -1424,6 +1424,102 @@ export const en: Dictionary = {
         },
       ],
     },
+    attendanceCalculator: {
+      title: "Attendance Percentage Calculator — AppKitX",
+      metaDescription:
+        "Free attendance calculator: enter classes attended and held to see your attendance percentage, how many classes you can miss at 75%, and how many to attend to reach your target.",
+      name: "Attendance Percentage Calculator",
+      description:
+        "Check your attendance percentage, how many classes you can miss, and how many classes to attend to reach your target.",
+      cardDescription:
+        "Attendance percentage, skippable classes, and recovery count.",
+      keywords: [
+        "attendance",
+        "attendance calculator",
+        "attendance percentage",
+        "attendance percentage calculator",
+        "bunk calculator",
+        "bunk",
+        "75 attendance",
+        "classes attended",
+        "college attendance",
+        "how many classes can i miss",
+      ],
+      attendedLabel: "Classes attended",
+      attendedHint: "Classes you have attended so far.",
+      totalLabel: "Classes held",
+      totalHint: "Total classes held so far, including the ones you missed.",
+      targetLabel: "Required attendance (%)",
+      targetHint: "Most colleges require 75%. Check your institution's rule.",
+      targetPlaceholder: "75",
+      currentLabel: "Current attendance",
+      canMissLabel: "Classes you can miss",
+      mustAttendLabel: "Classes to reach target",
+      unreachableValue: "Not possible",
+      summaryCanMiss:
+        "You are above the {target}% target. You can miss {count} more {classWord}.",
+      summaryNoMiss:
+        "You are at or above the {target}% target, but you cannot miss another class.",
+      summaryRecover:
+        "You are below the {target}% target. Attend {count} {classWord} in a row to reach it.",
+      summaryUnreachable:
+        "A class has already been missed, so 100% attendance is no longer reachable.",
+      classOne: "class",
+      classMany: "classes",
+      privacyTitle: "Calculated locally",
+      privacyBody:
+        "Class counts and the target stay in this browser. Nothing is uploaded or stored.",
+      errors: {
+        attendedRequired: "Enter the classes attended.",
+        attendedInvalid: "Enter a whole number of classes.",
+        attendedRange: "Enter a number of classes between 0 and 10,000.",
+        totalRequired: "Enter the classes held.",
+        totalInvalid: "Enter a whole number of classes.",
+        totalRange: "Enter a number of classes between 1 and 10,000.",
+        targetRequired: "Enter the required attendance.",
+        targetInvalid: "Enter a valid percentage.",
+        targetRange: "Enter a percentage between 1 and 100.",
+        attendedExceedsTotal: "Classes attended cannot exceed classes held.",
+      },
+      sections: [
+        {
+          heading: "How attendance percentage is calculated",
+          paragraphs: [
+            "Attendance = classes attended ÷ classes held × 100. If you attended 38 of 50 classes, your attendance is `38 ÷ 50 = 76%`.",
+            "Only classes actually held count. Cancelled classes, holidays, and future classes are not in the denominator.",
+          ],
+        },
+        {
+          heading: "How many classes you can miss",
+          paragraphs: [
+            "Attending a class raises both numbers; missing one adds only to the total. That is why a high percentage can still leave no room to skip.",
+            "At 9 attended out of 10 and a 75% target, you can miss 2 classes: `9 ÷ 12 = 75%`. At the same 9 out of 10 with an 80% target, you can miss only 1.",
+          ],
+        },
+        {
+          heading: "Getting back to the target",
+          paragraphs: [
+            "If you are below the target, every future class you attend adds one to both numbers, so the percentage moves gradually.",
+            "At 7 attended out of 10 with a 75% target, attending 2 classes in a row gives `9 ÷ 12 = 75%`. From 0 out of 10 you need 30 classes.",
+          ],
+        },
+        {
+          heading: "Why 75% is the usual target",
+          paragraphs: [
+            "Many Indian universities and CBSE require 75% attendance to sit exams. Some colleges set 80% or 85%.",
+            "Medical leave, duty leave, and condonation are handled by institution rules this calculator does not know. Use the official number before you rely on the result.",
+          ],
+        },
+        {
+          heading: "What this calculator does not do",
+          paragraphs: [
+            "It does not track attendance per subject, weight some classes more than others, or apply rounding and condonation rules.",
+            "If you need a percentage of marks, use the [percentage calculator](/percentage-calculator). To convert a CGPA, use the [CGPA calculator](/cgpa-calculator).",
+            "Everything runs in your browser; the class counts and target are not uploaded or stored.",
+          ],
+        },
+      ],
+    },
     cgpaCalculator: {
       title: "CGPA to Percentage Calculator — AppKitX",
       metaDescription:
