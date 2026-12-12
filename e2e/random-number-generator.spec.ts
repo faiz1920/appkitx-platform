@@ -590,7 +590,7 @@ test("exposes canonical, alternates, structured data, and sitemap entries", asyn
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  expect(urls).toHaveLength(100);
+  expect(urls).toHaveLength(102);
   expect(urls).toContain("https://appkitx.com/random-number-generator/");
   expect(urls).toContain("https://appkitx.com/es/random-number-generator/");
   expect(sitemap).not.toContain("pc-builder");

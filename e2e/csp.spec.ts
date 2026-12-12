@@ -200,8 +200,8 @@ test("representative pages and interactions emit no report-only violations", asy
   await page.keyboard.press("Control+k");
   await expect(page.locator("[data-search-palette]")).toBeVisible();
   await page.locator("[data-search-input]").fill("percent");
-  /* The tip, CGPA and attendance calculators also match "percent". */
-  await expect(page.getByRole("option")).toHaveCount(4);
+  /* The marks, tip, CGPA and attendance calculators also match "percent". */
+  await expect(page.getByRole("option")).toHaveCount(5);
   await page.keyboard.press("Escape");
 
   await page.locator("[data-hero-search-input]").fill("markdown");

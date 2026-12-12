@@ -79,6 +79,7 @@ describe("category membership", () => {
       "/gpa-calculator",
       "/cgpa-calculator",
       "/attendance-calculator",
+      "/marks-calculator",
       "/tip-calculator",
     ]);
     expect(toolsInCategory("Converters").map((tool) => tool.href)).toEqual([

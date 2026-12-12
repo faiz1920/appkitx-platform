@@ -1549,6 +1549,98 @@ export const es: Dictionary = {
         },
       ],
     },
+    marksCalculator: {
+      title: "Calculadora de porcentaje de notas — AppKitX",
+      metaDescription:
+        "Calculadora gratuita de porcentaje de notas: convierte las notas de un examen en porcentaje con un total único o suma las notas y los máximos de cada asignatura.",
+      name: "Calculadora de porcentaje de notas",
+      description:
+        "Convierte las notas de un examen en porcentaje con un total único o suma las notas de cada asignatura.",
+      cardDescription:
+        "Notas de examen a porcentaje, en total o por asignatura.",
+      keywords: [
+        "porcentaje de notas",
+        "calculadora de porcentaje de notas",
+        "notas a porcentaje",
+        "porcentaje de calificaciones",
+        "calcular porcentaje de notas",
+        "6 asignaturas",
+        "porcentaje por asignatura",
+        "notas de examen",
+        "notas obtenidas",
+        "nota total",
+      ],
+      modeLegend: "Modo",
+      overallOption: "Un total",
+      subjectsOption: "Por asignatura",
+      obtainedLabel: "Notas obtenidas",
+      obtainedHint: "Puntos conseguidos sobre la nota máxima.",
+      maxLabel: "Nota máxima",
+      maxHint: "Total sobre el que se puntúa el examen o el curso.",
+      subjectsHint:
+        "Añade una fila por asignatura, hasta {count}. La nota máxima de cada una empieza en 100.",
+      subjectLabel: "Asignatura {count}",
+      subjectObtainedLabel: "Notas obtenidas",
+      subjectMaxLabel: "Sobre",
+      addSubject: "Añadir asignatura",
+      removeSubject: "Quitar asignatura {count}",
+      resultLabel: "Porcentaje",
+      obtainedTotalLabel: "Notas obtenidas",
+      maxTotalLabel: "Nota máxima",
+      summary: "Has conseguido {obtained} de {max} puntos: {percentage} %.",
+      privacyTitle: "Calculado localmente",
+      privacyBody:
+        "Las notas y los máximos se quedan en este navegador. Nada se sube ni se almacena.",
+      errors: {
+        obtainedRequired: "Introduce las notas obtenidas.",
+        obtainedInvalid: "Introduce un número de notas válido.",
+        obtainedRange: "Introduce notas entre 0 y 100.000.",
+        maxRequired: "Introduce la nota máxima.",
+        maxInvalid: "Introduce una nota máxima válida.",
+        maxRange: "Introduce una nota máxima entre 1 y 100.000.",
+        obtainedExceedsMax:
+          "Las notas obtenidas no pueden superar la nota máxima.",
+        subjectRequired: "Introduce las notas de al menos una asignatura.",
+        tooManySubjects: "Usa 12 asignaturas o menos.",
+      },
+      sections: [
+        {
+          heading: "Cómo se calcula el porcentaje de notas",
+          paragraphs: [
+            "Porcentaje = notas obtenidas ÷ nota máxima × 100. Si conseguiste 380 de 500, el resultado es `380 ÷ 500 = 76 %`.",
+            "Usa el modo de total único cuando el examen ya da una sola nota final. Usa el modo por asignatura cuando solo tienes las notas de cada asignatura.",
+          ],
+        },
+        {
+          heading: "Sumar las notas asignatura por asignatura",
+          paragraphs: [
+            "Cada fila tiene su propia nota máxima, así que un práctico de 30 puntos y una teoría de 70 pueden convivir con una asignatura de 100. La calculadora suma todas las notas y todos los máximos, y divide los dos totales.",
+            "Seis asignaturas sobre 100 con 78, 85, 92, 67, 88 y 90 dan `500 ÷ 600 = 83,33 %`.",
+          ],
+        },
+        {
+          heading: "Porcentaje, percentil y CGPA",
+          paragraphs: [
+            "El porcentaje es la parte de la nota que has conseguido. El percentil compara tu puesto con el de otros candidatos, y el CGPA es una media de puntos de calificación, no un total de notas. Un mismo examen puede dar un percentil y un porcentaje muy distintos.",
+            "Si ya tienes un CGPA, usa la [calculadora de CGPA a porcentaje](/cgpa-calculator). Para un porcentaje normal de una parte sobre el total, usa la [calculadora de porcentajes](/percentage-calculator).",
+          ],
+        },
+        {
+          heading: "Redondeo y normas del consejo",
+          paragraphs: [
+            "La calculadora divide los totales exactos y muestra dos decimales. Los consejos y las universidades pueden redondear al entero más cercano, quitar decimales o ponderar la evaluación interna antes de publicar la nota final.",
+            "Introduce las notas tal como aparecen en tu boletín. Si tu institución aplica gracia, moderación o reglas de las mejores cinco, usa las notas ajustadas en lugar de las brutas.",
+          ],
+        },
+        {
+          heading: "Lo que esta calculadora no hace",
+          paragraphs: [
+            "No convierte notas en calificaciones, divisiones ni GPA, y no conoce las reglas de redondeo, moderación o ponderación de tu consejo. Tampoco controla la asistencia; para eso, usa la [calculadora de asistencia](/attendance-calculator).",
+            "Todo se ejecuta en tu navegador; las notas y los máximos no se suben ni se almacenan.",
+          ],
+        },
+      ],
+    },
     cgpaCalculator: {
       title: "Calculadora de CGPA a porcentaje — AppKitX",
       metaDescription:

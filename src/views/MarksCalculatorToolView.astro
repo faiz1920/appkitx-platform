@@ -1,0 +1,63 @@
+---
+import ToolLayout from "../layouts/ToolLayout.astro";
+import MarksCalculator from "../components/MarksCalculator.astro";
+import ProseText from "../components/ProseText.astro";
+import { getDictionary, type LocaleCode } from "../i18n/config";
+import { resolveLocalizedTools } from "../i18n/tool-catalog";
+import { localizedHref } from "../i18n/routing";
+import {
+  categoryPath,
+  isCategoryPublished,
+  toolCategory,
+} from "../lib/categories";
+import calculatorIcon from "lucide-static/icons/calculator.svg?raw";
+import calendarCheckIcon from "lucide-static/icons/calendar-check.svg?raw";
+import percentIcon from "lucide-static/icons/percent.svg?raw";
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.marksCalculator;
+
+const category = toolCategory("/marks-calculator");
+const relatedHref = isCategoryPublished(category)
+  ? localizedHref(categoryPath(category), locale)
+  : undefined;
+
+const toolIcons: Record<string, string> = {
+  calculator: calculatorIcon,
+  "calendar-check": calendarCheckIcon,
+  percent: percentIcon,
+};
+const relatedTools = resolveLocalizedTools(locale, [
+  "/percentage-calculator",
+  "/cgpa-calculator",
+  "/attendance-calculator",
+]).map((related) => ({
+  title: related.title,
+  description: related.description,
+  href: localizedHref(related.href, locale),
+  icon: toolIcons[related.icon] ?? "",
+}));
+---
+
+<ToolLayout
+  title={tool.title}
+  description={tool.metaDescription}
+  toolName={tool.name}
+  toolDescription={tool.description}
+  locale={locale}
+  breadcrumb={[
+    { label: t.toolLayout.breadcrumbHome, href: localizedHref("/", locale) },
+    { label: tool.name },
+  ]}
+  relatedTools={relatedTools}
+  relatedHref={relatedHref}
+>
+  <MarksCalculator slot="tool" locale={locale} />
+
+  <ProseText sections={tool.sections} locale={locale} />
+</ToolLayout>

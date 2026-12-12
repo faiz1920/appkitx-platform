@@ -1520,6 +1520,97 @@ export const en: Dictionary = {
         },
       ],
     },
+    marksCalculator: {
+      title: "Marks Percentage Calculator — AppKitX",
+      metaDescription:
+        "Free marks percentage calculator: turn exam marks into a percentage from one total, or add each subject's marks and maximums to get the aggregate percentage.",
+      name: "Marks Percentage Calculator",
+      description:
+        "Turn exam marks into a percentage from one total, or add each subject's marks to get the aggregate.",
+      cardDescription:
+        "Exam marks to a percentage, overall or subject by subject.",
+      keywords: [
+        "marks percentage",
+        "marks percentage calculator",
+        "percentage calculator of marks",
+        "marks to percentage",
+        "calculate percentage of marks",
+        "6 subjects",
+        "subject wise percentage",
+        "exam marks percentage",
+        "obtained marks",
+        "total marks",
+      ],
+      modeLegend: "Mode",
+      overallOption: "One total",
+      subjectsOption: "Subject-wise",
+      obtainedLabel: "Marks obtained",
+      obtainedHint: "Marks you scored out of the maximum.",
+      maxLabel: "Maximum marks",
+      maxHint: "The total the exam or term is marked out of.",
+      subjectsHint:
+        "Add one row per subject, up to {count}. Each subject's maximum starts at 100.",
+      subjectLabel: "Subject {count}",
+      subjectObtainedLabel: "Marks obtained",
+      subjectMaxLabel: "Out of",
+      addSubject: "Add subject",
+      removeSubject: "Remove subject {count}",
+      resultLabel: "Percentage",
+      obtainedTotalLabel: "Marks obtained",
+      maxTotalLabel: "Maximum marks",
+      summary: "You scored {obtained} of {max} marks — {percentage}%.",
+      privacyTitle: "Calculated locally",
+      privacyBody:
+        "Marks and maximums stay in this browser. Nothing is uploaded or stored.",
+      errors: {
+        obtainedRequired: "Enter the marks obtained.",
+        obtainedInvalid: "Enter a valid number of marks.",
+        obtainedRange: "Enter marks between 0 and 100,000.",
+        maxRequired: "Enter the maximum marks.",
+        maxInvalid: "Enter a valid maximum marks value.",
+        maxRange: "Enter a maximum between 1 and 100,000.",
+        obtainedExceedsMax: "Marks obtained cannot exceed the maximum marks.",
+        subjectRequired: "Enter the marks for at least one subject.",
+        tooManySubjects: "Use 12 subjects or fewer.",
+      },
+      sections: [
+        {
+          heading: "How to calculate percentage of marks",
+          paragraphs: [
+            "Percentage = marks obtained ÷ maximum marks × 100. If you scored 380 out of 500, that is `380 ÷ 500 = 76%`.",
+            "Use the one-total mode when the exam already gives you a single total. Use subject-wise mode when you only have the marks for each subject.",
+          ],
+        },
+        {
+          heading: "Adding marks subject by subject",
+          paragraphs: [
+            "Each row has its own maximum, so a 30-mark practical and a 70-mark theory paper can sit next to a 100-mark subject. The calculator sums every obtained mark and every maximum, then divides the two totals.",
+            "Six subjects out of 100 with 78, 85, 92, 67, 88 and 90 give `500 ÷ 600 = 83.33%`.",
+          ],
+        },
+        {
+          heading: "Percentage, percentile, and CGPA",
+          paragraphs: [
+            "A percentage is the share of marks you scored. A percentile compares your rank with other candidates, and a CGPA is a grade-point average, not a mark total. The same exam can produce very different percentile and percentage values.",
+            "If you already have a CGPA, use the [CGPA to percentage calculator](/cgpa-calculator). For a plain part-of-a-whole percentage, use the [percentage calculator](/percentage-calculator).",
+          ],
+        },
+        {
+          heading: "Rounding and board rules",
+          paragraphs: [
+            "The calculator divides your exact totals and shows two decimals. Boards and universities may round to the nearest whole number, drop decimals, or weight internal assessment before publishing a final result.",
+            "Enter the marks the way they appear on your mark sheet. If your institution applies grace marks, moderation, or best-of-five rules, use the adjusted marks rather than the raw ones.",
+          ],
+        },
+        {
+          heading: "What this calculator does not do",
+          paragraphs: [
+            "It does not convert marks into grades, divisions, or GPA, and it does not know your board's rounding, moderation, or subject-weighting rules. It also does not track attendance; use the [attendance calculator](/attendance-calculator) for that.",
+            "Everything runs in your browser; the marks and maximums are not uploaded or stored.",
+          ],
+        },
+      ],
+    },
     cgpaCalculator: {
       title: "CGPA to Percentage Calculator — AppKitX",
       metaDescription:
