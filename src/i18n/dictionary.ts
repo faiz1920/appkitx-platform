@@ -399,6 +399,56 @@ export interface AttendanceCalculatorToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** Marks Percentage Calculator page labels and interface strings. */
+export interface MarksCalculatorToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  modeLegend: string;
+  overallOption: string;
+  subjectsOption: string;
+  obtainedLabel: string;
+  obtainedHint: string;
+  maxLabel: string;
+  maxHint: string;
+  /** Token: {count} — the subject limit. */
+  subjectsHint: string;
+  /** Token: {count} — the one-based subject number. */
+  subjectLabel: string;
+  subjectObtainedLabel: string;
+  subjectMaxLabel: string;
+  addSubject: string;
+  /** Token: {count} — the one-based subject number. */
+  removeSubject: string;
+  resultLabel: string;
+  obtainedTotalLabel: string;
+  maxTotalLabel: string;
+  /** Tokens: {obtained}, {max}, {percentage}. */
+  summary: string;
+  privacyTitle: string;
+  privacyBody: string;
+  errors: {
+    obtainedRequired: string;
+    obtainedInvalid: string;
+    obtainedRange: string;
+    maxRequired: string;
+    maxInvalid: string;
+    maxRange: string;
+    obtainedExceedsMax: string;
+    subjectRequired: string;
+    tooManySubjects: string;
+  };
+  /** Explanation sections rendered by ProseText below the calculator. */
+  sections: readonly ProseSectionStrings[];
+}
+
 /** One CGPA-calculator mode: option label plus the value input copy. */
 export interface CgpaModeStrings {
   optionLabel: string;
@@ -1837,6 +1887,7 @@ export interface ToolsStrings {
   scientificCalculator: ScientificCalculatorToolStrings;
   bmiCalculator: BmiCalculatorToolStrings;
   attendanceCalculator: AttendanceCalculatorToolStrings;
+  marksCalculator: MarksCalculatorToolStrings;
   cgpaCalculator: CgpaCalculatorToolStrings;
   gpaCalculator: GpaCalculatorToolStrings;
   base64: Base64ToolStrings;

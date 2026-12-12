@@ -34,7 +34,7 @@ test("the English category page lists the registered calculators", async ({
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Open tool" });
-  await expect(cards).toHaveCount(13);
+  await expect(cards).toHaveCount(14);
   await expect(cards.nth(0)).toContainText("Percentage Calculator");
   await expect(cards.nth(0)).toHaveAttribute("href", "/percentage-calculator/");
   await expect(cards.nth(1)).toContainText("Discount Calculator");
@@ -68,8 +68,10 @@ test("the English category page lists the registered calculators", async ({
     "href",
     "/attendance-calculator/",
   );
-  await expect(cards.nth(12)).toContainText("Tip Calculator");
-  await expect(cards.nth(12)).toHaveAttribute("href", "/tip-calculator/");
+  await expect(cards.nth(12)).toContainText("Marks Percentage Calculator");
+  await expect(cards.nth(12)).toHaveAttribute("href", "/marks-calculator/");
+  await expect(cards.nth(13)).toContainText("Tip Calculator");
+  await expect(cards.nth(13)).toHaveAttribute("href", "/tip-calculator/");
 
   /* The converters belong to another category. */
   await expect(page.getByRole("main").getByText("Unit Converter")).toHaveCount(
@@ -111,7 +113,7 @@ test("the Spanish category page is fully localized", async ({ page }) => {
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Abrir herramienta" });
-  await expect(cards).toHaveCount(13);
+  await expect(cards).toHaveCount(14);
   await expect(cards.nth(0)).toContainText("Calculadora de porcentajes");
   await expect(cards.nth(0)).toHaveAttribute(
     "href",
@@ -159,8 +161,12 @@ test("the Spanish category page is fully localized", async ({ page }) => {
     "href",
     "/es/attendance-calculator/",
   );
-  await expect(cards.nth(12)).toContainText("Calculadora de propinas");
-  await expect(cards.nth(12)).toHaveAttribute("href", "/es/tip-calculator/");
+  await expect(cards.nth(12)).toContainText(
+    "Calculadora de porcentaje de notas",
+  );
+  await expect(cards.nth(12)).toHaveAttribute("href", "/es/marks-calculator/");
+  await expect(cards.nth(13)).toContainText("Calculadora de propinas");
+  await expect(cards.nth(13)).toHaveAttribute("href", "/es/tip-calculator/");
 
   await page.screenshot({
     path: "test-results/category-calculators-es.png",

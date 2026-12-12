@@ -1,0 +1,836 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import checkIcon from "lucide-static/icons/check.svg?raw";
+import copyIcon from "lucide-static/icons/copy.svg?raw";
+import plusIcon from "lucide-static/icons/plus.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import xIcon from "lucide-static/icons/x.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+import { interpolate } from "../i18n/interpolate";
+import { MARKS_DEFAULT_MAX, MARKS_MAX_SUBJECTS } from "../lib/marks";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.marksCalculator;
+const localeMeta = getLocale(locale);
+
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+  intlLocale: localeMeta.intlLocale,
+  defaultMax: MARKS_DEFAULT_MAX,
+  maxSubjects: MARKS_MAX_SUBJECTS,
+};
+---
+
+<div data-marks-calculator data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-marks-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <fieldset class="min-w-0">
+        <legend class="text-label text-text-primary">{tool.modeLegend}</legend>
+        <div class="segmented mt-2">
+          <label>
+            <input
+              type="radio"
+              name="mode"
+              value="overall"
+              class="sr-only"
+              checked
+            />
+            {tool.overallOption}
+          </label>
+          <label>
+            <input type="radio" name="mode" value="subjects" class="sr-only" />
+            {tool.subjectsOption}
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="mt-6 space-y-5" data-overall-panel>
+        <div>
+          <label for="marks-obtained" class="text-label text-text-primary">
+            {tool.obtainedLabel}
+          </label>
+          <input
+            id="marks-obtained"
+            name="obtained"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="marks-obtained-hint marks-obtained-error"
+            data-obtained
+          />
+          <p id="marks-obtained-hint" class="mt-1 text-caption text-text-muted">
+            {tool.obtainedHint}
+          </p>
+          <p
+            id="marks-obtained-error"
+            class="field-error mt-1"
+            hidden
+            data-obtained-error
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-obtained-error-text></span>
+          </p>
+        </div>
+
+        <div>
+          <label for="marks-max" class="text-label text-text-primary">
+            {tool.maxLabel}
+          </label>
+          <input
+            id="marks-max"
+            name="max"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="marks-max-hint marks-max-error"
+            data-max
+          />
+          <p id="marks-max-hint" class="mt-1 text-caption text-text-muted">
+            {tool.maxHint}
+          </p>
+          <p
+            id="marks-max-error"
+            class="field-error mt-1"
+            hidden
+            data-max-error
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-max-error-text></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6" data-subjects-panel hidden>
+        <p class="text-label text-text-primary" id="marks-subjects-legend">
+          {tool.subjectsOption}
+        </p>
+        <p class="mt-1 text-caption text-text-muted">
+          {interpolate(tool.subjectsHint, { count: MARKS_MAX_SUBJECTS })}
+        </p>
+        <div
+          class="mt-3 space-y-3"
+          role="group"
+          aria-labelledby="marks-subjects-legend"
+          data-subject-list
+        ></div>
+        <button
+          type="button"
+          class="btn btn-secondary mt-3 w-full"
+          data-add-subject
+        >
+          <span
+            class="h-4 w-4 [&_svg]:h-4 [&_svg]:w-4"
+            aria-hidden="true"
+            set:html={plusIcon}
+          />
+          {tool.addSubject}
+        </button>
+
+        <template data-subject-template>
+          <div
+            class="rounded-md border border-border-subtle p-3"
+            role="group"
+            data-subject-row
+          >
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-label text-text-primary" data-subject-title></p>
+              <button type="button" class="btn btn-ghost w-11 px-0" data-remove>
+                <span
+                  class="h-4 w-4 [&_svg]:h-4 [&_svg]:w-4"
+                  aria-hidden="true"
+                  set:html={xIcon}
+                />
+              </button>
+            </div>
+            <div class="mt-2 grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  class="text-caption text-text-secondary"
+                  data-subject-obtained-label
+                >
+                  {tool.subjectObtainedLabel}
+                </label>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  spellcheck="false"
+                  class="input mt-1 font-mono tabular-nums"
+                  data-subject-obtained
+                />
+              </div>
+              <div>
+                <label
+                  class="text-caption text-text-secondary"
+                  data-subject-max-label
+                >
+                  {tool.subjectMaxLabel}
+                </label>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  spellcheck="false"
+                  class="input mt-1 font-mono tabular-nums"
+                  data-subject-max
+                />
+              </div>
+            </div>
+            <p class="field-error mt-2" hidden data-row-error>
+              <span aria-hidden="true" set:html={alertIcon} />
+              <span data-row-error-text></span>
+            </p>
+          </div>
+        </template>
+      </div>
+
+      <div class="mt-6">
+        <button type="submit" class="btn btn-primary w-full">
+          {t.calculator.calculate}
+        </button>
+        <button type="button" class="btn btn-secondary mt-3 w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div
+    class="relative mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase">
+      {tool.resultLabel}
+    </p>
+    <div class="mt-2 flex items-baseline gap-2">
+      <p class="pr-14 text-mono-result text-text-disabled" data-result-value>
+        —
+      </p>
+      <span class="text-label text-text-secondary" data-result-unit></span>
+    </div>
+    <p class="mt-1 pr-14 text-caption text-text-muted" data-result-summary>
+      {t.calculator.resultsPlaceholder}
+    </p>
+
+    <dl class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <dt class="text-caption text-text-secondary">
+          {tool.obtainedTotalLabel}
+        </dt>
+        <dd
+          class="mt-1 font-mono text-body font-medium tabular-nums text-text-primary"
+          data-obtained-total
+        >
+          —
+        </dd>
+      </div>
+      <div>
+        <dt class="text-caption text-text-secondary">{tool.maxTotalLabel}</dt>
+        <dd
+          class="mt-1 font-mono text-body font-medium tabular-nums text-text-primary"
+          data-max-total
+        >
+          —
+        </dd>
+      </div>
+    </dl>
+
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-success"
+      hidden
+      data-copy-status-success
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={checkIcon}
+      />
+      {t.calculator.copied}
+    </p>
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-error"
+      hidden
+      data-copy-status-error
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={alertIcon}
+      />
+      {t.calculator.copyFailed}
+    </p>
+    <button
+      type="button"
+      class="btn btn-ghost absolute top-3 right-3 w-11 px-0"
+      aria-label={t.calculator.copyResult}
+      disabled
+      data-copy
+    >
+      <span
+        class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        data-copy-idle
+        set:html={copyIcon}
+      />
+      <span
+        class="h-5 w-5 text-success [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        hidden
+        data-copy-done
+        set:html={checkIcon}
+      />
+    </button>
+  </div>
+
+  <div class="mt-6 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    calculateMarks,
+    formatMarksPercentage,
+    type MarksIssue,
+    type MarksRow,
+    type MarksResult,
+  } from "../lib/marks";
+  import { parseLocaleNumber } from "../lib/number-input";
+  import type {
+    CalculatorStrings,
+    MarksCalculatorToolStrings,
+  } from "../i18n/dictionary";
+  import { interpolate } from "../i18n/interpolate";
+
+  const root = document.querySelector<HTMLElement>("[data-marks-calculator]");
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: MarksCalculatorToolStrings;
+      intlLocale: string;
+      defaultMax: number;
+      maxSubjects: number;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(
+      selector: string,
+      scope: ParentNode = root,
+    ): T => {
+      const el = scope.querySelector<T>(selector);
+      if (!el) throw new Error(`Marks calculator: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-marks-form]");
+    const overallPanel = requireEl<HTMLElement>("[data-overall-panel]");
+    const subjectsPanel = requireEl<HTMLElement>("[data-subjects-panel]");
+    const subjectList = requireEl<HTMLElement>("[data-subject-list]");
+    const subjectTemplate = requireEl<HTMLTemplateElement>(
+      "[data-subject-template]",
+    );
+    const addButton = requireEl<HTMLButtonElement>("[data-add-subject]");
+    const obtainedInput = requireEl<HTMLInputElement>("[data-obtained]");
+    const maxInput = requireEl<HTMLInputElement>("[data-max]");
+    const obtainedError = requireEl<HTMLElement>("[data-obtained-error]");
+    const obtainedErrorText = requireEl<HTMLElement>(
+      "[data-obtained-error-text]",
+    );
+    const maxError = requireEl<HTMLElement>("[data-max-error]");
+    const maxErrorText = requireEl<HTMLElement>("[data-max-error-text]");
+    const resultValue = requireEl<HTMLElement>("[data-result-value]");
+    const resultUnit = requireEl<HTMLElement>("[data-result-unit]");
+    const resultSummary = requireEl<HTMLElement>("[data-result-summary]");
+    const obtainedTotal = requireEl<HTMLElement>("[data-obtained-total]");
+    const maxTotal = requireEl<HTMLElement>("[data-max-total]");
+    const copyButton = requireEl<HTMLButtonElement>("[data-copy]");
+    const copyIdle = requireEl<HTMLElement>("[data-copy-idle]");
+    const copyDone = requireEl<HTMLElement>("[data-copy-done]");
+    const copyStatusSuccess = requireEl<HTMLElement>(
+      "[data-copy-status-success]",
+    );
+    const copyStatusError = requireEl<HTMLElement>("[data-copy-status-error]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+    const radios =
+      root.querySelectorAll<HTMLInputElement>('input[name="mode"]');
+
+    const intlLocale = i18n.intlLocale;
+    const marksFormat = new Intl.NumberFormat(intlLocale, {
+      maximumFractionDigits: 2,
+    });
+
+    type Mode = "overall" | "subjects";
+
+    let copyTimer: number | undefined;
+    let copyBusy = false;
+    let lastSummary = "";
+
+    const mode = (): Mode =>
+      (root.querySelector<HTMLInputElement>('input[name="mode"]:checked')
+        ?.value as Mode | undefined) ?? "overall";
+
+    const subjectRows = (): HTMLElement[] =>
+      Array.from(
+        subjectList.querySelectorAll<HTMLElement>("[data-subject-row]"),
+      );
+
+    const resetCopyFeedback = () => {
+      window.clearTimeout(copyTimer);
+      copyIdle.hidden = false;
+      copyDone.hidden = true;
+      copyStatusSuccess.hidden = true;
+      copyStatusError.hidden = true;
+    };
+
+    const resetResult = () => {
+      lastSummary = "";
+      resetCopyFeedback();
+      resultValue.textContent = "—";
+      resultValue.classList.replace("text-text-primary", "text-text-disabled");
+      resultUnit.textContent = "";
+      resultSummary.textContent = i18n.calculator.resultsPlaceholder;
+      obtainedTotal.textContent = "—";
+      maxTotal.textContent = "—";
+      copyButton.disabled = true;
+    };
+
+    const markInvalid = (input: HTMLInputElement) => {
+      input.setAttribute("aria-invalid", "true");
+    };
+
+    const showError = (
+      input: HTMLInputElement,
+      wrap: HTMLElement,
+      text: HTMLElement,
+      message: string,
+    ) => {
+      wrap.hidden = false;
+      text.textContent = message;
+      markInvalid(input);
+    };
+
+    const rowError = (row: HTMLElement) =>
+      requireEl<HTMLElement>("[data-row-error]", row);
+
+    const rowErrorText = (row: HTMLElement) =>
+      requireEl<HTMLElement>("[data-row-error-text]", row);
+
+    const showRowError = (row: HTMLElement, message: string) => {
+      rowErrorText(row).textContent = message;
+      rowError(row).hidden = false;
+    };
+
+    const clearRow = (row: HTMLElement) => {
+      rowError(row).hidden = true;
+      rowErrorText(row).textContent = "";
+      for (const input of Array.from(
+        row.querySelectorAll<HTMLInputElement>("input"),
+      )) {
+        input.removeAttribute("aria-invalid");
+      }
+    };
+
+    const clearErrors = () => {
+      for (const [wrap, text, input] of [
+        [obtainedError, obtainedErrorText, obtainedInput],
+        [maxError, maxErrorText, maxInput],
+      ] as const) {
+        wrap.hidden = true;
+        text.textContent = "";
+        input.removeAttribute("aria-invalid");
+      }
+      for (const row of subjectRows()) clearRow(row);
+    };
+
+    const renumber = () => {
+      const rows = subjectRows();
+      rows.forEach((row, index) => {
+        const count = index + 1;
+        const title = requireEl<HTMLElement>("[data-subject-title]", row);
+        title.textContent = interpolate(i18n.tool.subjectLabel, { count });
+        title.id = `marks-subject-title-${count}`;
+        row.setAttribute("aria-labelledby", title.id);
+
+        const obtained = requireEl<HTMLInputElement>(
+          "[data-subject-obtained]",
+          row,
+        );
+        const max = requireEl<HTMLInputElement>("[data-subject-max]", row);
+        const error = rowError(row);
+        error.id = `marks-row-error-${count}`;
+        obtained.id = `marks-obtained-${count}`;
+        max.id = `marks-max-${count}`;
+        requireEl<HTMLLabelElement>(
+          "[data-subject-obtained-label]",
+          row,
+        ).htmlFor = obtained.id;
+        requireEl<HTMLLabelElement>("[data-subject-max-label]", row).htmlFor =
+          max.id;
+        obtained.setAttribute("aria-describedby", error.id);
+        max.setAttribute("aria-describedby", error.id);
+
+        const remove = requireEl<HTMLButtonElement>("[data-remove]", row);
+        remove.setAttribute(
+          "aria-label",
+          interpolate(i18n.tool.removeSubject, { count }),
+        );
+        remove.disabled = rows.length === 1;
+      });
+      addButton.disabled = rows.length >= i18n.maxSubjects;
+    };
+
+    const addRow = (
+      obtained = "",
+      max = String(i18n.defaultMax),
+    ): HTMLElement => {
+      const fragment = subjectTemplate.content.cloneNode(
+        true,
+      ) as DocumentFragment;
+      const row = fragment.firstElementChild as HTMLElement;
+      requireEl<HTMLInputElement>("[data-subject-obtained]", row).value =
+        obtained;
+      requireEl<HTMLInputElement>("[data-subject-max]", row).value = max;
+      subjectList.append(row);
+      renumber();
+      return row;
+    };
+
+    const applyMode = () => {
+      const subjects = mode() === "subjects";
+      overallPanel.hidden = subjects;
+      subjectsPanel.hidden = !subjects;
+      clearErrors();
+      resetResult();
+    };
+
+    const parseNumber = (
+      input: HTMLInputElement,
+      wrap: HTMLElement,
+      text: HTMLElement,
+      requiredMessage: string,
+      invalidMessage: string,
+    ): number | null => {
+      const raw = input.value.trim();
+      if (raw === "") {
+        showError(input, wrap, text, requiredMessage);
+        return null;
+      }
+      const parsed = parseLocaleNumber(raw, intlLocale);
+      if (!parsed.ok) {
+        showError(
+          input,
+          wrap,
+          text,
+          parsed.issue === "ambiguous"
+            ? i18n.calculator.ambiguousNumber
+            : invalidMessage,
+        );
+        return null;
+      }
+      return parsed.value;
+    };
+
+    type RowParse =
+      | { kind: "skip" }
+      | { kind: "ok"; row: MarksRow }
+      | { kind: "error"; input: HTMLInputElement };
+
+    const parseRow = (row: HTMLElement): RowParse => {
+      const obtainedEl = requireEl<HTMLInputElement>(
+        "[data-subject-obtained]",
+        row,
+      );
+      const maxEl = requireEl<HTMLInputElement>("[data-subject-max]", row);
+      const rawObtained = obtainedEl.value.trim();
+      const rawMax = maxEl.value.trim();
+
+      /*
+       * A row without obtained marks is an unused slot: every row starts with
+       * a maximum of 100, so a blank subject cannot be told apart from an
+       * untouched one. Cleared rows are ignored instead of blocking submit.
+       */
+      if (rawObtained === "") return { kind: "skip" };
+
+      const fail = (input: HTMLInputElement, message: string): RowParse => {
+        markInvalid(input);
+        showRowError(row, message);
+        return { kind: "error", input };
+      };
+
+      const obtained = parseLocaleNumber(rawObtained, intlLocale);
+      if (!obtained.ok) {
+        return fail(
+          obtainedEl,
+          obtained.issue === "ambiguous"
+            ? i18n.calculator.ambiguousNumber
+            : i18n.tool.errors.obtainedInvalid,
+        );
+      }
+
+      if (rawMax === "") {
+        return fail(maxEl, i18n.tool.errors.maxRequired);
+      }
+      const max = parseLocaleNumber(rawMax, intlLocale);
+      if (!max.ok) {
+        return fail(
+          maxEl,
+          max.issue === "ambiguous"
+            ? i18n.calculator.ambiguousNumber
+            : i18n.tool.errors.maxInvalid,
+        );
+      }
+
+      return { kind: "ok", row: { obtained: obtained.value, max: max.value } };
+    };
+
+    const issueMessage = (issue: MarksIssue): string => {
+      switch (issue.code) {
+        case "obtainedInvalid":
+          return i18n.tool.errors.obtainedInvalid;
+        case "obtainedRange":
+          return i18n.tool.errors.obtainedRange;
+        case "maxInvalid":
+          return i18n.tool.errors.maxInvalid;
+        case "maxRange":
+          return i18n.tool.errors.maxRange;
+        case "obtainedExceedsMax":
+          return i18n.tool.errors.obtainedExceedsMax;
+        case "noRows":
+          return i18n.tool.errors.subjectRequired;
+        case "tooManyRows":
+          return i18n.tool.errors.tooManySubjects;
+      }
+    };
+
+    const renderResult = (result: Extract<MarksResult, { ok: true }>) => {
+      const formatted = formatMarksPercentage(result.percentage, intlLocale);
+      const summary = interpolate(i18n.tool.summary, {
+        obtained: marksFormat.format(result.obtained),
+        max: marksFormat.format(result.max),
+        percentage: formatted,
+      });
+
+      resetCopyFeedback();
+      resultValue.textContent = formatted;
+      resultValue.classList.replace("text-text-disabled", "text-text-primary");
+      resultUnit.textContent = "%";
+      resultSummary.textContent = summary;
+      obtainedTotal.textContent = marksFormat.format(result.obtained);
+      maxTotal.textContent = marksFormat.format(result.max);
+      lastSummary = summary;
+      copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
+    };
+
+    const submitOverall = () => {
+      const obtained = parseNumber(
+        obtainedInput,
+        obtainedError,
+        obtainedErrorText,
+        i18n.tool.errors.obtainedRequired,
+        i18n.tool.errors.obtainedInvalid,
+      );
+      const max = parseNumber(
+        maxInput,
+        maxError,
+        maxErrorText,
+        i18n.tool.errors.maxRequired,
+        i18n.tool.errors.maxInvalid,
+      );
+
+      if (obtained === null || max === null) {
+        resetResult();
+        (obtained === null ? obtainedInput : maxInput).focus();
+        return;
+      }
+
+      const result = calculateMarks([{ obtained, max }]);
+      if (!result.ok) {
+        let firstInvalid: HTMLInputElement | null = null;
+        for (const issue of result.issues) {
+          if (issue.field === "max") {
+            showError(maxInput, maxError, maxErrorText, issueMessage(issue));
+            firstInvalid ??= maxInput;
+          } else if (issue.field === "obtained") {
+            showError(
+              obtainedInput,
+              obtainedError,
+              obtainedErrorText,
+              issueMessage(issue),
+            );
+            firstInvalid ??= obtainedInput;
+          }
+        }
+        resetResult();
+        firstInvalid?.focus();
+        return;
+      }
+
+      renderResult(result);
+    };
+
+    const submitSubjects = () => {
+      const rows: MarksRow[] = [];
+      let firstInvalid: HTMLInputElement | null = null;
+
+      for (const row of subjectRows()) {
+        const parsed = parseRow(row);
+        if (parsed.kind === "error") {
+          firstInvalid ??= parsed.input;
+        } else if (parsed.kind === "ok") {
+          rows.push(parsed.row);
+        }
+      }
+
+      if (firstInvalid) {
+        resetResult();
+        firstInvalid.focus();
+        return;
+      }
+
+      const firstRow = subjectRows()[0];
+      if (rows.length === 0) {
+        if (firstRow) {
+          const input = requireEl<HTMLInputElement>(
+            "[data-subject-obtained]",
+            firstRow,
+          );
+          markInvalid(input);
+          showRowError(firstRow, i18n.tool.errors.subjectRequired);
+          resetResult();
+          input.focus();
+        }
+        return;
+      }
+
+      const result = calculateMarks(rows);
+      if (!result.ok) {
+        const perRow = new Map<
+          number,
+          { message: string; fields: Set<"obtained" | "max"> }
+        >();
+
+        for (const issue of result.issues) {
+          if (issue.index === null) continue;
+          const state = perRow.get(issue.index) ?? {
+            message: issueMessage(issue),
+            fields: new Set<"obtained" | "max">(),
+          };
+          if (issue.field === "max") state.fields.add("max");
+          if (issue.field === "obtained") state.fields.add("obtained");
+          perRow.set(issue.index, state);
+        }
+
+        let first: HTMLInputElement | null = null;
+        for (const [index, state] of perRow) {
+          const row = subjectRows()[index];
+          if (!row) continue;
+          const obtained = requireEl<HTMLInputElement>(
+            "[data-subject-obtained]",
+            row,
+          );
+          const max = requireEl<HTMLInputElement>("[data-subject-max]", row);
+          for (const field of state.fields) {
+            markInvalid(field === "max" ? max : obtained);
+          }
+          showRowError(row, state.message);
+          first ??= state.fields.has("obtained") ? obtained : max;
+        }
+
+        resetResult();
+        first?.focus();
+        return;
+      }
+
+      renderResult(result);
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearErrors();
+      if (mode() === "subjects") submitSubjects();
+      else submitOverall();
+    });
+
+    subjectList.addEventListener("click", (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>(
+        "[data-remove]",
+      );
+      if (!button || button.disabled) return;
+      button.closest("[data-subject-row]")?.remove();
+      renumber();
+      resetResult();
+      addButton.focus();
+    });
+
+    addButton.addEventListener("click", () => {
+      if (subjectRows().length >= i18n.maxSubjects) return;
+      const row = addRow();
+      resetResult();
+      requireEl<HTMLInputElement>("[data-subject-obtained]", row).focus();
+    });
+
+    radios.forEach((radio) => radio.addEventListener("change", applyMode));
+
+    resetButton.addEventListener("click", () => {
+      form.reset();
+      subjectList.replaceChildren();
+      for (let index = 0; index < 3; index += 1) addRow();
+      applyMode();
+      obtainedInput.focus();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      if (!lastSummary || copyBusy) return;
+      copyBusy = true;
+      resetCopyFeedback();
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
+        copyIdle.hidden = true;
+        copyDone.hidden = false;
+        copyStatusSuccess.hidden = false;
+        copyTimer = window.setTimeout(() => {
+          copyIdle.hidden = false;
+          copyDone.hidden = true;
+          copyStatusSuccess.hidden = true;
+        }, 2000);
+      } catch {
+        copyStatusError.hidden = false;
+      } finally {
+        copyBusy = false;
+      }
+    });
+
+    for (let index = 0; index < 3; index += 1) addRow();
+    resetResult();
+  }
+</script>
