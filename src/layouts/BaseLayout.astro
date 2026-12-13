@@ -18,7 +18,9 @@ import {
 } from "../i18n/preferences";
 import { alternateLinks, isTranslatedPage } from "../i18n/routing";
 import {
+  buildOrganizationJsonLd,
   serializeJsonLd,
+  siteAssetUrl,
   siteUrl,
   SOCIAL_IMAGE_HEIGHT,
   SOCIAL_IMAGE_WIDTH,
@@ -26,6 +28,7 @@ import {
   SITE_NAME,
   type JsonLdDocument,
 } from "../lib/seo";
+import { CONTACT_EMAIL } from "../lib/editorial";
 
 interface ArticleMeta {
   publishedTime: string;
@@ -91,6 +94,20 @@ const preferenceScript = noindex
       currentLocale: locale,
     });
 const analyticsScript = buildAnalyticsScript();
+
+/*
+ * One Organization node per indexable page, with a stable @id that the
+ * WebSite, WebApplication, and Article documents reference. The 404 stays
+ * schema-free along with its noindex and missing canonical.
+ */
+const organizationJsonLd = noindex
+  ? null
+  : buildOrganizationJsonLd({
+      url: siteUrl("/", Astro.site),
+      logoUrl: siteAssetUrl("/favicon.svg", Astro.site),
+      email: CONTACT_EMAIL,
+    });
+const documents = organizationJsonLd ? [organizationJsonLd, ...jsonLd] : jsonLd;
 ---
 
 <!doctype html>
@@ -148,7 +165,7 @@ const analyticsScript = buildAnalyticsScript();
       content="FqtwFyw8U6onLFiInewftYVJ-kJePykEmuxN2SwOe0c"
     />
     <title>{pageTitle}</title>
-    {jsonLd.map((document) => (
+    {documents.map((document) => (
       <script type="application/ld+json" set:html={serializeJsonLd(document)} />
     ))}
   </head>

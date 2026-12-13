@@ -3,6 +3,7 @@ import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
   buildCollectionPageJsonLd,
+  buildOrganizationJsonLd,
   buildWebApplicationJsonLd,
   buildWebSiteJsonLd,
   serializeJsonLd,
@@ -100,9 +101,11 @@ describe("buildWebSiteJsonLd", () => {
     ).toEqual({
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": "https://appkitx.com/#website",
       name: SITE_NAME,
       url: "https://appkitx.com/",
       inLanguage: "en",
+      publisher: { "@id": "https://appkitx.com/#organization" },
     });
   });
 
@@ -124,6 +127,44 @@ describe("buildWebSiteJsonLd", () => {
     expect(() =>
       buildWebSiteJsonLd({ url: "https://appkitx.com/", inLanguage: "" }),
     ).toThrow(/must not be empty/);
+  });
+});
+
+describe("buildOrganizationJsonLd", () => {
+  const input = {
+    url: "https://appkitx.com/",
+    logoUrl: "https://appkitx.com/favicon.svg",
+    email: "appkitx@gmail.com",
+  };
+
+  it("emits a stable site-wide organization id", () => {
+    expect(buildOrganizationJsonLd(input)).toEqual({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://appkitx.com/#organization",
+      name: SITE_NAME,
+      url: "https://appkitx.com/",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://appkitx.com/favicon.svg",
+      },
+      email: "appkitx@gmail.com",
+      description:
+        "Free online calculators, converters, and developer tools, plus practical PC hardware guides. Every tool runs in the browser.",
+      sameAs: ["https://dev.to/appkitx"],
+    });
+  });
+
+  it("rejects empty or relative inputs", () => {
+    expect(() => buildOrganizationJsonLd({ ...input, url: " " })).toThrow(
+      /must not be empty/,
+    );
+    expect(() =>
+      buildOrganizationJsonLd({ ...input, logoUrl: "/favicon.svg" }),
+    ).toThrow(/absolute URL/);
+    expect(() => buildOrganizationJsonLd({ ...input, email: " " })).toThrow(
+      /must not be empty/,
+    );
   });
 });
 
@@ -192,6 +233,7 @@ describe("buildWebApplicationJsonLd", () => {
       applicationCategory: "UtilitiesApplication",
       isAccessibleForFree: true,
       inLanguage: "en",
+      publisher: { "@id": "https://appkitx.com/#organization" },
     });
   });
 
@@ -304,6 +346,7 @@ describe("buildArticleJsonLd", () => {
       },
       publisher: {
         "@type": "Organization",
+        "@id": "https://appkitx.com/#organization",
         name: "AppKitX",
         url: "https://appkitx.com/",
       },

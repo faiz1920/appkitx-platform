@@ -42,9 +42,26 @@ export interface BreadcrumbListJsonLd {
 export interface WebSiteJsonLd {
   "@context": "https://schema.org";
   "@type": "WebSite";
+  "@id": string;
   name: string;
   url: string;
   inLanguage: string;
+  publisher: { "@id": string };
+}
+
+export interface OrganizationJsonLd {
+  "@context": "https://schema.org";
+  "@type": "Organization";
+  "@id": string;
+  name: string;
+  url: string;
+  logo: {
+    "@type": "ImageObject";
+    url: string;
+  };
+  email: string;
+  description: string;
+  sameAs: string[];
 }
 
 export interface WebApplicationJsonLd {
@@ -56,6 +73,7 @@ export interface WebApplicationJsonLd {
   applicationCategory: string;
   isAccessibleForFree: true;
   inLanguage: string;
+  publisher: { "@id": string };
 }
 
 export interface CollectionPageJsonLd {
@@ -81,6 +99,7 @@ export interface ArticleJsonLd {
   };
   publisher: {
     "@type": "Organization";
+    "@id": string;
     name: string;
     url: string;
   };
@@ -95,6 +114,7 @@ export interface ArticleJsonLd {
  * types join this union so BaseLayout's prop surface stays closed.
  */
 export type JsonLdDocument =
+  | OrganizationJsonLd
   | BreadcrumbListJsonLd
   | WebSiteJsonLd
   | WebApplicationJsonLd
@@ -188,12 +208,52 @@ export function buildWebSiteJsonLd(options: {
   url: string;
   inLanguage: string;
 }): WebSiteJsonLd {
+  const url = requireAbsoluteUrl(options.url, "WebSite url");
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${url}#website`,
     name: SITE_NAME,
-    url: requireAbsoluteUrl(options.url, "WebSite url"),
+    url,
     inLanguage: requireNonEmpty(options.inLanguage, "WebSite inLanguage"),
+    publisher: { "@id": organizationId(url) },
+  };
+}
+
+/*
+ * Entity graph: the Organization node is emitted site-wide by BaseLayout and
+ * referenced by @id from WebSite, WebApplication, and Article publisher
+ * fields. sameAs lists only owned, verified profiles; adding an unverified
+ * profile would be a false identity claim.
+ */
+export const ORGANIZATION_DESCRIPTION =
+  "Free online calculators, converters, and developer tools, plus practical PC hardware guides. Every tool runs in the browser.";
+
+export const SITE_PROFILES = ["https://dev.to/appkitx"] as const;
+
+function organizationId(url: string): string {
+  return new URL("/#organization", requireAbsoluteUrl(url, "url")).href;
+}
+
+export function buildOrganizationJsonLd(options: {
+  url: string;
+  logoUrl: string;
+  email: string;
+}): OrganizationJsonLd {
+  const url = requireAbsoluteUrl(options.url, "Organization url");
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": organizationId(url),
+    name: SITE_NAME,
+    url,
+    logo: {
+      "@type": "ImageObject",
+      url: requireAbsoluteUrl(options.logoUrl, "Organization logoUrl"),
+    },
+    email: requireNonEmpty(options.email, "Organization email"),
+    description: ORGANIZATION_DESCRIPTION,
+    sameAs: [...SITE_PROFILES],
   };
 }
 
@@ -252,6 +312,7 @@ export function buildWebApplicationJsonLd(options: {
       options.inLanguage,
       "WebApplication inLanguage",
     ),
+    publisher: { "@id": organizationId(options.url) },
   };
 }
 
@@ -337,6 +398,7 @@ export function buildArticleJsonLd(options: {
     },
     publisher: {
       "@type": "Organization",
+      "@id": organizationId(options.publisherUrl),
       name: requireNonEmpty(options.publisherName, "Article publisher name"),
       url: requireAbsoluteUrl(options.publisherUrl, "Article publisher url"),
     },

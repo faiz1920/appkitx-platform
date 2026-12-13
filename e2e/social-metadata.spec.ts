@@ -291,7 +291,7 @@ for (const route of actualRoutes) {
       },
     ]);
 
-    const expectedJsonLdCount = path === "/" || isInfoPage ? 1 : 2;
+    const expectedJsonLdCount = path === "/" || isInfoPage ? 2 : 3;
     expect(head.jsonLd, `${route} structured data`).toHaveLength(
       expectedJsonLdCount,
     );

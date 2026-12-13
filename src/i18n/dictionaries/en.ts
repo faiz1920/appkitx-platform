@@ -262,7 +262,7 @@ export const en: Dictionary = {
         {
           heading: "How it works",
           paragraphs: [
-            "The calculator covers three common percentage problems. Pick a mode, enter two numbers, and select Calculate. Results update in place — no page reload — and can be copied with one click.",
+            "Percentages answer three questions: X% of Y is `(X ÷ 100) × Y`, X out of Y is `X ÷ Y × 100` percent, and a change from X to Y is `(Y − X) ÷ X × 100` percent. Pick the matching mode, enter two numbers, and select Calculate; results update in place and can be copied with one click.",
           ],
         },
         {

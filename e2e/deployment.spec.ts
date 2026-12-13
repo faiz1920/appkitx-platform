@@ -150,3 +150,25 @@ test("robots.txt and the sitemap are served with the intended routes", async ({
   expect(sitemapText).not.toContain("/404");
   expect(sitemapText).not.toContain("localhost");
 });
+
+test("llms.txt lists the tool and guide index for answer engines", async ({
+  request,
+}) => {
+  const response = await request.get("/llms.txt");
+  expect(response.status()).toBe(200);
+  const body = await response.text();
+
+  expect(body).toContain("# AppKitX");
+  expect(body).toContain("## Tools");
+  expect(body).toContain("## Guides");
+  for (const url of [
+    "https://appkitx.com/percentage-calculator/",
+    "https://appkitx.com/marks-calculator/",
+    "https://appkitx.com/attendance-calculator/",
+    "https://appkitx.com/guides/how-to-choose-a-cpu/",
+  ]) {
+    expect(body).toContain(url);
+  }
+  expect(body).toContain("appkitx@gmail.com");
+  expect(body).not.toContain("localhost");
+});
