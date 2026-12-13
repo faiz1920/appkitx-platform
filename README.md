@@ -163,6 +163,8 @@ No Google account or Search Console setting is accessed or modified by this repo
 ### Automated checks (this repository)
 
 - `npm run build` emits `dist/sitemap-index.xml` (referenced from `robots.txt`) and `dist/sitemap-0.xml` via `@astrojs/sitemap`, with the en/es alternates derived from the locale registry, no `/en` URLs, no `x-default`, and no 404.
+- `npm run build` also emits `dist/llms.txt`, generated from the tool registry and the English guide collection, so AI crawlers get the same tool and guide index without a second hand-maintained list.
+- Every indexable page emits one site-wide `Organization` node with the `https://appkitx.com/#organization` `@id`; `WebSite`, `WebApplication`, and `Article` publisher fields reference that id. `sameAs` lists only the owned, verified `https://dev.to/appkitx` profile.
 - `npm test` asserts that the sitemap i18n configuration follows the locale registry (`tests/routing.test.ts`) and that canonical URL forms and the JSON-LD builders are consistent for every shipped page (`tests/seo.test.ts`).
 - `npm run test:e2e` serves the production build and checks rendered canonicals, hreflang alternates, Open Graph, Twitter, and structured data per page, the noindex 404, the shared social image dimensions and format, and that `robots.txt` and the sitemap are served with the expected routes (`e2e/seo.spec.ts`, `e2e/social-metadata.spec.ts`, `e2e/deployment.spec.ts`).
 

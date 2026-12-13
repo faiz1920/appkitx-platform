@@ -892,7 +892,7 @@ test("links to related calculators and exposes SEO metadata", async ({
     .evaluateAll((scripts) =>
       scripts.map((script) => JSON.parse(script.textContent ?? "")),
     );
-  expect(documents).toHaveLength(2);
+  expect(documents).toHaveLength(3);
   expect(
     documents.find((document) => document["@type"] === "BreadcrumbList"),
   ).toMatchObject({

@@ -279,7 +279,7 @@ export const es: Dictionary = {
         {
           heading: "Cómo funciona",
           paragraphs: [
-            "La calculadora cubre tres problemas comunes con porcentajes. Elige un modo, introduce dos números y pulsa Calcular. Los resultados se actualizan al momento, sin recargar la página, y puedes copiarlos con un solo clic.",
+            "Los porcentajes responden a tres preguntas: el X % de Y es `(X ÷ 100) × Y`, X sobre Y es `X ÷ Y × 100` por ciento, y un cambio de X a Y es `(Y − X) ÷ X × 100` por ciento. Elige el modo correspondiente, introduce dos números y pulsa Calcular; los resultados se actualizan al momento y puedes copiarlos con un solo clic.",
           ],
         },
         {

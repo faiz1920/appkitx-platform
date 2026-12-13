@@ -91,14 +91,35 @@ test("homepage exposes Open Graph, Twitter, and WebSite structured data", async 
   );
 
   const documents = await readJsonLd(page);
-  expect(documents).toHaveLength(1);
-  expect(documents[0]).toEqual({
+  expect(documents).toHaveLength(2);
+  expect(
+    documents.find((document) => document["@type"] === "Organization"),
+  ).toEqual({
     "@context": "https://schema.org",
-    "@type": "WebSite",
+    "@type": "Organization",
+    "@id": "https://appkitx.com/#organization",
     name: "AppKitX",
     url: "https://appkitx.com/",
-    inLanguage: "en",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://appkitx.com/favicon.svg",
+    },
+    email: "appkitx@gmail.com",
+    description:
+      "Free online calculators, converters, and developer tools, plus practical PC hardware guides. Every tool runs in the browser.",
+    sameAs: ["https://dev.to/appkitx"],
   });
+  expect(documents.find((document) => document["@type"] === "WebSite")).toEqual(
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://appkitx.com/#website",
+      name: "AppKitX",
+      url: "https://appkitx.com/",
+      inLanguage: "en",
+      publisher: { "@id": "https://appkitx.com/#organization" },
+    },
+  );
 });
 
 for (const tool of TOOL_PAGES) {
@@ -123,7 +144,16 @@ for (const tool of TOOL_PAGES) {
     await expect(canonical).toHaveAttribute("href", tool.canonical);
 
     const documents = await readJsonLd(page);
-    expect(documents).toHaveLength(2);
+    expect(documents).toHaveLength(3);
+
+    expect(
+      documents.find((document) => document["@type"] === "Organization"),
+    ).toMatchObject({
+      "@id": "https://appkitx.com/#organization",
+      name: "AppKitX",
+      url: "https://appkitx.com/",
+      email: "appkitx@gmail.com",
+    });
 
     const breadcrumb = documents.find(
       (document) => document["@type"] === "BreadcrumbList",
@@ -162,6 +192,7 @@ for (const tool of TOOL_PAGES) {
       applicationCategory: "UtilitiesApplication",
       isAccessibleForFree: true,
       inLanguage: tool.lang,
+      publisher: { "@id": "https://appkitx.com/#organization" },
     });
     for (const forbidden of [
       "aggregateRating",
@@ -225,14 +256,24 @@ test("Spanish homepage exposes localized metadata and structured data", async ({
   );
 
   const documents = await readJsonLd(page);
-  expect(documents).toHaveLength(1);
-  expect(documents[0]).toEqual({
-    "@context": "https://schema.org",
-    "@type": "WebSite",
+  expect(documents).toHaveLength(2);
+  expect(
+    documents.find((document) => document["@type"] === "Organization"),
+  ).toMatchObject({
+    "@id": "https://appkitx.com/#organization",
     name: "AppKitX",
-    url: "https://appkitx.com/es/",
-    inLanguage: "es",
   });
+  expect(documents.find((document) => document["@type"] === "WebSite")).toEqual(
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://appkitx.com/es/#website",
+      name: "AppKitX",
+      url: "https://appkitx.com/es/",
+      inLanguage: "es",
+      publisher: { "@id": "https://appkitx.com/#organization" },
+    },
+  );
 
   await page.screenshot({
     path: "test-results/es-homepage.png",
@@ -292,7 +333,13 @@ for (const categoryPage of CATEGORY_PAGES) {
     );
 
     const documents = await readJsonLd(page);
-    expect(documents).toHaveLength(2);
+    expect(documents).toHaveLength(3);
+    expect(
+      documents.find((document) => document["@type"] === "Organization"),
+    ).toMatchObject({
+      "@id": "https://appkitx.com/#organization",
+      name: "AppKitX",
+    });
 
     const breadcrumb = documents.find(
       (document) => document["@type"] === "BreadcrumbList",

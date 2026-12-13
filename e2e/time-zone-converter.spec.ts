@@ -578,7 +578,7 @@ test("links to related tools and exposes SEO metadata", async ({ page }) => {
     .evaluateAll((scripts) =>
       scripts.map((script) => JSON.parse(script.textContent ?? "")),
     );
-  expect(documents).toHaveLength(2);
+  expect(documents).toHaveLength(3);
   expect(
     documents.find((document) => document["@type"] === "BreadcrumbList"),
   ).toMatchObject({
