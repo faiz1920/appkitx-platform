@@ -99,6 +99,9 @@ export const es: Dictionary = {
     heroSubline:
       "Calculadoras, conversores de unidades, utilidades para desarrolladores, herramientas de texto y herramientas de fecha y hora, todo en un solo lugar.",
     browseByCategory: "Explorar por categoría",
+    studentHeading: "Calculadoras para estudiantes",
+    studentSubline:
+      "Porcentajes, notas, CGPA, GPA y asistencia: gratis, sin registro y al instante.",
     exploreHeading: "Explora el conjunto de herramientas.",
   },
   categories: {

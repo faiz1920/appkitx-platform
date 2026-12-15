@@ -34,6 +34,51 @@ test("homepage renders the chrome, hero, and token styles", async ({
   await page.screenshot({ path: "test-results/homepage.png", fullPage: true });
 });
 
+test("features the student calculator cluster with localized links", async ({
+  page,
+}) => {
+  const cases = [
+    {
+      path: "/",
+      heading: "Student calculators",
+      links: [
+        ["Marks Percentage Calculator", "/marks-calculator/"],
+        ["Percentage Calculator", "/percentage-calculator/"],
+        ["CGPA to Percentage Calculator", "/cgpa-calculator/"],
+        ["GPA Calculator", "/gpa-calculator/"],
+        ["Attendance Percentage Calculator", "/attendance-calculator/"],
+      ],
+    },
+    {
+      path: "/es/",
+      heading: "Calculadoras para estudiantes",
+      links: [
+        ["Calculadora de porcentaje de notas", "/es/marks-calculator/"],
+        ["Calculadora de porcentajes", "/es/percentage-calculator/"],
+        ["Calculadora de CGPA a porcentaje", "/es/cgpa-calculator/"],
+        ["Calculadora de GPA", "/es/gpa-calculator/"],
+        [
+          "Calculadora de porcentaje de asistencia",
+          "/es/attendance-calculator/",
+        ],
+      ],
+    },
+  ] as const;
+
+  for (const item of cases) {
+    await page.goto(item.path);
+    const section = page.locator("#student-calculators");
+    await expect(
+      section.getByRole("heading", { level: 2, name: item.heading }),
+    ).toBeVisible();
+    for (const [name, href] of item.links) {
+      await expect(
+        section.getByRole("link", { name: new RegExp(`^${name}`) }),
+      ).toHaveAttribute("href", href);
+    }
+  }
+});
+
 test("homepage copy describes every shipped tool family", async ({ page }) => {
   const cases = [
     {

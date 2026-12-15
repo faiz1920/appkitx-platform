@@ -17,7 +17,6 @@ const privacyHref = infoPageHref("privacy", locale);
   role="region"
   aria-labelledby="consent-title"
   tabindex="-1"
-  hidden
   data-consent-banner
 >
   <div class="mx-auto flex max-w-(--layout-container) flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -111,6 +110,7 @@ const privacyHref = infoPageHref("privacy", locale);
 
   const showBanner = (focus = false) => {
     if (!banner) return;
+    document.documentElement.removeAttribute("data-consent-stored");
     banner.hidden = false;
     if (focus) banner.focus();
   };
@@ -132,6 +132,21 @@ const privacyHref = infoPageHref("privacy", locale);
       opener.addEventListener("click", () => showBanner(true));
     }
 
-    if (readChoice() === null) showBanner();
+    if (readChoice() === null) {
+      showBanner();
+    } else {
+      hideBanner();
+    }
   }
 </script>
+
+<style>
+  /*
+   * The banner ships visible so first visits paint it with the document
+   * instead of after hydration. The head script marks returning visitors
+   * before paint so it never flashes.
+   */
+  :global(html[data-consent-stored]) :global([data-consent-banner]) {
+    display: none;
+  }
+</style>

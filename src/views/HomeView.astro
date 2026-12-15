@@ -4,7 +4,10 @@ import GlobalNav from "../components/GlobalNav.astro";
 import Footer from "../components/Footer.astro";
 import ToolCard from "../components/ToolCard.astro";
 import { getDictionary, getLocale, type LocaleCode } from "../i18n/config";
-import { localizedToolCatalog } from "../i18n/tool-catalog";
+import {
+  localizedToolCatalog,
+  resolveLocalizedTools,
+} from "../i18n/tool-catalog";
 import { localizedHref, localizedPath } from "../i18n/routing";
 import {
   CATEGORY_IDS,
@@ -100,6 +103,20 @@ const tools: Array<{
   href: localizedHref(tool.href, locale),
 }));
 
+/* Featured student cluster: gives the five related tools a direct homepage path. */
+const studentTools = resolveLocalizedTools(locale, [
+  "/marks-calculator",
+  "/percentage-calculator",
+  "/cgpa-calculator",
+  "/gpa-calculator",
+  "/attendance-calculator",
+]).map((tool) => ({
+  title: tool.title,
+  description: tool.description,
+  icon: registryIcons[tool.icon] ?? "",
+  href: localizedHref(tool.href, locale),
+}));
+
 /*
  * Chips follow the taxonomy order. Published categories link to their
  * landing page; the rest keep the in-page anchor they have always used.
@@ -164,6 +181,35 @@ const jsonLd = [
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="student-calculators"
+      aria-labelledby="student-calculators-heading"
+      class="bg-surface pb-16 md:pb-(--layout-section-y)"
+    >
+      <div class="mx-auto max-w-(--layout-container) px-6">
+        <h2
+          id="student-calculators-heading"
+          class="text-headline text-text-primary"
+        >
+          {t.home.studentHeading}
+        </h2>
+        <p class="mt-3 max-w-(--layout-prose) text-body-lg text-text-secondary">
+          {t.home.studentSubline}
+        </p>
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-(--layout-grid-gap) lg:grid-cols-3 xl:grid-cols-5">
+          {studentTools.map((tool) => (
+            <ToolCard
+              title={tool.title}
+              description={tool.description}
+              icon={tool.icon}
+              href={tool.href}
+              locale={locale}
+            />
+          ))}
         </div>
       </div>
     </section>

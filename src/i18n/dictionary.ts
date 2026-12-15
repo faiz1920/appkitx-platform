@@ -157,6 +157,10 @@ export interface HomeStrings {
   heroSubline: string;
   /** Overline label above the category chip rail. */
   browseByCategory: string;
+  /** Heading above the featured student calculator band. */
+  studentHeading: string;
+  /** One-line description of the student calculator band. */
+  studentSubline: string;
   /** Heading above the tool grid. */
   exploreHeading: string;
 }

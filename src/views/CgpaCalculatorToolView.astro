@@ -13,6 +13,7 @@ import {
 import calculatorIcon from "lucide-static/icons/calculator.svg?raw";
 import graduationCapIcon from "lucide-static/icons/graduation-cap.svg?raw";
 import calendarCheckIcon from "lucide-static/icons/calendar-check.svg?raw";
+import clipboardCheckIcon from "lucide-static/icons/clipboard-check.svg?raw";
 
 interface Props {
   locale: LocaleCode;
@@ -31,11 +32,13 @@ const toolIcons: Record<string, string> = {
   calculator: calculatorIcon,
   "graduation-cap": graduationCapIcon,
   "calendar-check": calendarCheckIcon,
+  "clipboard-check": clipboardCheckIcon,
 };
 const relatedTools = resolveLocalizedTools(locale, [
   "/attendance-calculator",
   "/gpa-calculator",
   "/percentage-calculator",
+  "/marks-calculator",
 ]).map((related) => ({
   title: related.title,
   description: related.description,

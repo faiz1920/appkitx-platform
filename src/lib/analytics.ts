@@ -48,6 +48,9 @@ export function buildAnalyticsScript(
   window.gtag = gtag;
   var stored = null;
   try { stored = window.localStorage.getItem("${CONSENT_STORAGE_KEY}"); } catch (error) { stored = null; }
+  if (stored === "granted" || stored === "denied") {
+    document.documentElement.setAttribute("data-consent-stored", "");
+  }
   var analytics = stored === "granted" ? "granted" : "denied";
   gtag("consent", "default", {
     ad_storage: "denied",
