@@ -58,6 +58,7 @@ const privacyHref = infoPageHref("privacy", locale);
   );
 
   type Gtag = (...args: unknown[]) => void;
+  type AnalyticsLoader = () => void;
 
   const readChoice = (): ConsentChoice | null => {
     try {
@@ -85,6 +86,12 @@ const privacyHref = infoPageHref("privacy", locale);
       ad_personalization: "denied",
       analytics_storage: choice,
     });
+    if (choice === "granted") {
+      const loadAnalytics = (
+        window as unknown as { __appkitxLoadAnalytics?: AnalyticsLoader }
+      ).__appkitxLoadAnalytics;
+      if (typeof loadAnalytics === "function") loadAnalytics();
+    }
   };
 
   /*

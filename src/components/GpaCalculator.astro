@@ -2,6 +2,7 @@
 import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
 import graduationCapIcon from "lucide-static/icons/graduation-cap.svg?raw";
 import plusIcon from "lucide-static/icons/plus.svg?raw";
+import shareIcon from "lucide-static/icons/share-2.svg?raw";
 import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
 import trashIcon from "lucide-static/icons/trash-2.svg?raw";
 import {
@@ -325,10 +326,10 @@ const initialGradeOptions = [
 
   <div class="mt-6" data-gpa-result hidden>
     <div
-      class="rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+      class="relative rounded-lg bg-accent-subtle p-(--layout-card-padding)"
       aria-live="polite"
     >
-      <p class="text-overline text-text-secondary">{tool.resultLabel}</p>
+      <p class="pr-24 text-overline text-text-secondary">{tool.resultLabel}</p>
       <div class="mt-2 flex items-baseline gap-2">
         <p
           class="text-mono-result tabular-nums text-text-primary"
@@ -374,6 +375,19 @@ const initialGradeOptions = [
           </dd>
         </div>
       </dl>
+      <button
+        type="button"
+        class="btn btn-ghost absolute top-3 right-3 w-11 px-0"
+        aria-label={t.calculator.shareResult}
+        disabled
+        data-share
+      >
+        <span
+          class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+          aria-hidden="true"
+          set:html={shareIcon}
+        />
+      </button>
     </div>
   </div>
 
@@ -523,6 +537,7 @@ const initialGradeOptions = [
     type GpaScaleIssue,
   } from "../lib/gpa";
   import { parseLocaleNumber } from "../lib/number-input";
+  import { buildWhatsAppShareUrl } from "../lib/share";
 
   interface ScriptStrings {
     tool: GpaCalculatorToolStrings;
@@ -570,6 +585,7 @@ const initialGradeOptions = [
     const totalCredits = requireEl<HTMLElement>("[data-total-credits]");
     const courseCount = requireEl<HTMLElement>("[data-course-count]");
     const resultScale = requireEl<HTMLElement>("[data-result-scale]");
+    const shareButton = requireEl<HTMLButtonElement>("[data-share]");
 
     const scaleEditor = requireEl<HTMLDetailsElement>("[data-scale-editor]");
     const scaleNameInput = requireEl<HTMLInputElement>("[data-scale-name]");
@@ -589,6 +605,7 @@ const initialGradeOptions = [
     let scale: GpaScale = defaultScale();
     let courseSeq = 0;
     let scaleSeq = 0;
+    let lastShareText = "";
 
     function defaultScale(): GpaScale {
       return {
@@ -618,6 +635,8 @@ const initialGradeOptions = [
       totalCredits.textContent = "—";
       courseCount.textContent = "—";
       resultScale.textContent = "—";
+      shareButton.disabled = true;
+      lastShareText = "";
     };
 
     const updateScaleSummary = (): void => {
@@ -1202,6 +1221,8 @@ const initialGradeOptions = [
       });
       emptyState.hidden = true;
       resultRegion.hidden = false;
+      lastShareText = `${resultValue.textContent} ${tool.gpaUnit} · ${tool.totalCreditsLabel}: ${totalCredits.textContent} · ${tool.coursesIncludedLabel}: ${courseCount.textContent} · ${tool.scaleUsedLabel}: ${resultScale.textContent}`;
+      shareButton.disabled = false;
       root.dispatchEvent(
         new CustomEvent("appkitx:tool-complete", { bubbles: true }),
       );
@@ -1219,6 +1240,15 @@ const initialGradeOptions = [
       resetResult();
       const first = courseRows()[0];
       if (first) courseRefs(first).credits.focus();
+    });
+
+    shareButton.addEventListener("click", () => {
+      if (!lastShareText) return;
+      const url = buildWhatsAppShareUrl(
+        lastShareText,
+        `${window.location.origin}${window.location.pathname}`,
+      );
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
     });
 
     const initialRows = courseRows();

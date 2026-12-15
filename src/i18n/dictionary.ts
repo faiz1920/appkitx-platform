@@ -221,6 +221,7 @@ export interface CalculatorStrings {
   copyResult: string;
   copied: string;
   copyFailed: string;
+  shareResult: string;
 }
 
 /** One percentage-calculator mode: option label plus input A/B strings. */

@@ -33,7 +33,9 @@ export function parseConsent(
  * One inline, pre-paint script: consent defaults, then a host-gated GA loader.
  *
  * `gtag` is defined globally so the consent banner can update the choice
- * later even when the tag itself is not loaded (local preview).
+ * later even when the tag itself is not loaded (local preview). The GA script
+ * is injected only when analytics consent is granted — immediately for a
+ * returning granted visitor, or from the banner after an accept click.
  */
 export function buildAnalyticsScript(
   measurementId: string = GA_MEASUREMENT_ID,
@@ -60,12 +62,17 @@ export function buildAnalyticsScript(
   });
   var host = window.location.hostname;
   var production = ${JSON.stringify(PRODUCTION_HOSTS)};
-  if (production.indexOf(host) === -1) return;
-  var script = document.createElement("script");
-  script.async = true;
-  script.src = "https://www.googletagmanager.com/gtag/js?id=${measurementId}";
-  document.head.appendChild(script);
-  gtag("js", new Date());
-  gtag("config", "${measurementId}");
+  var loaded = false;
+  window.__appkitxLoadAnalytics = function () {
+    if (loaded || production.indexOf(host) === -1) return;
+    loaded = true;
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=${measurementId}";
+    document.head.appendChild(script);
+    gtag("js", new Date());
+    gtag("config", "${measurementId}");
+  };
+  if (analytics === "granted") window.__appkitxLoadAnalytics();
 })();`;
 }

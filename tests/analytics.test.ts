@@ -50,12 +50,16 @@ describe("buildAnalyticsScript", () => {
     );
   });
 
-  it("loads the tag on production hosts only", () => {
+  it("loads the tag on production hosts only after consent is granted", () => {
     const script = buildAnalyticsScript();
 
     expect(script).toContain('"appkitx.com"');
     expect(script).toContain('"www.appkitx.com"');
     expect(script).toContain("production.indexOf(host) === -1");
+    expect(script).toContain("window.__appkitxLoadAnalytics = function ()");
+    expect(script).toContain(
+      'if (analytics === "granted") window.__appkitxLoadAnalytics();',
+    );
   });
 
   it("configures the approved stream", () => {

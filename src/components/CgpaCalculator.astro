@@ -2,6 +2,7 @@
 import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
 import checkIcon from "lucide-static/icons/check.svg?raw";
 import copyIcon from "lucide-static/icons/copy.svg?raw";
+import shareIcon from "lucide-static/icons/share-2.svg?raw";
 import {
   defaultLocale,
   getDictionary,
@@ -145,12 +146,12 @@ const scriptStrings = {
       {t.calculator.resultLabel}
     </p>
     <div class="mt-2 flex items-baseline gap-2">
-      <p class="pr-14 text-mono-result text-text-disabled" data-result-value>
+      <p class="pr-24 text-mono-result text-text-disabled" data-result-value>
         —
       </p>
       <span class="text-label text-text-secondary" data-result-unit></span>
     </div>
-    <p class="mt-1 pr-14 text-caption text-text-muted" data-result-caption>
+    <p class="mt-1 pr-24 text-caption text-text-muted" data-result-caption>
       {t.calculator.resultsPlaceholder}
     </p>
     <p
@@ -177,27 +178,42 @@ const scriptStrings = {
       />
       {t.calculator.copyFailed}
     </p>
-    <button
-      type="button"
-      class="btn btn-ghost absolute top-3 right-3 w-11 px-0"
-      aria-label={t.calculator.copyResult}
-      disabled
-      data-copy
-    >
-      <span
-        class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
-        aria-hidden="true"
-        data-copy-idle
-        set:html={copyIcon}
-      />
-      <span
-        class="h-5 w-5 text-success [&_svg]:h-5 [&_svg]:w-5"
-        aria-hidden="true"
-        hidden
-        data-copy-done
-        set:html={checkIcon}
-      />
-    </button>
+    <div class="absolute top-3 right-3 flex items-center gap-1">
+      <button
+        type="button"
+        class="btn btn-ghost w-11 px-0"
+        aria-label={t.calculator.copyResult}
+        disabled
+        data-copy
+      >
+        <span
+          class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+          aria-hidden="true"
+          data-copy-idle
+          set:html={copyIcon}
+        />
+        <span
+          class="h-5 w-5 text-success [&_svg]:h-5 [&_svg]:w-5"
+          aria-hidden="true"
+          hidden
+          data-copy-done
+          set:html={checkIcon}
+        />
+      </button>
+      <button
+        type="button"
+        class="btn btn-ghost w-11 px-0"
+        aria-label={t.calculator.shareResult}
+        disabled
+        data-share
+      >
+        <span
+          class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+          aria-hidden="true"
+          set:html={shareIcon}
+        />
+      </button>
+    </div>
   </div>
 
   <p class="mt-4 text-small text-text-secondary">
@@ -211,6 +227,7 @@ const scriptStrings = {
 <script>
   import { convertCgpa, formatCgpaValue, type CgpaMode } from "../lib/cgpa";
   import { parseLocaleNumber } from "../lib/number-input";
+  import { buildWhatsAppShareUrl } from "../lib/share";
   import type {
     CalculatorStrings,
     CgpaCalculatorToolStrings,
@@ -254,6 +271,7 @@ const scriptStrings = {
       "[data-copy-status-success]",
     );
     const copyStatusError = requireEl<HTMLElement>("[data-copy-status-error]");
+    const shareButton = requireEl<HTMLButtonElement>("[data-share]");
     const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
     const radios =
       root.querySelectorAll<HTMLInputElement>('input[name="mode"]');
@@ -265,6 +283,7 @@ const scriptStrings = {
     let copyTimer: number | undefined;
     let copyBusy = false;
     let lastResult = "";
+    let lastShareText = "";
 
     const mode = (): CgpaMode =>
       (root.querySelector<HTMLInputElement>('input[name="mode"]:checked')
@@ -310,6 +329,8 @@ const scriptStrings = {
       resultCaption.textContent = i18n.calculator.resultsPlaceholder;
       formulaEl.textContent = FORMULAS[mode()];
       copyButton.disabled = true;
+      shareButton.disabled = true;
+      lastShareText = "";
     };
 
     const applyMode = () => {
@@ -425,6 +446,8 @@ const scriptStrings = {
         ? `${formatted}${unit}`
         : `${formatted} ${unit}`;
       copyButton.disabled = false;
+      lastShareText = `${lastResult} — ${resultCaption.textContent}`;
+      shareButton.disabled = false;
       root.dispatchEvent(
         new CustomEvent("appkitx:tool-complete", { bubbles: true }),
       );
@@ -460,6 +483,15 @@ const scriptStrings = {
       } finally {
         copyBusy = false;
       }
+    });
+
+    shareButton.addEventListener("click", () => {
+      if (!lastShareText) return;
+      const url = buildWhatsAppShareUrl(
+        lastShareText,
+        `${window.location.origin}${window.location.pathname}`,
+      );
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
     });
   }
 </script>

@@ -184,6 +184,7 @@ export const en: Dictionary = {
     copyResult: "Copy result",
     copied: "Copied to clipboard.",
     copyFailed: "Copy failed — select the result text and copy it manually.",
+    shareResult: "Share result on WhatsApp",
   },
   tools: {
     percentage: {
@@ -287,6 +288,16 @@ export const en: Dictionary = {
           paragraphs: [
             "Measures the increase or decrease from an original value to a new value, as a percentage of the original.",
             "Formula: `((To − From) ÷ From) × 100`. Example: from 80 to 100 is `((100 − 80) ÷ 80) × 100 = 25%`, a 25% increase.",
+          ],
+        },
+        {
+          heading: "More worked examples",
+          items: [
+            "15% of 200: `(15 ÷ 100) × 200 = 30`.",
+            "45 out of 60: `45 ÷ 60 × 100 = 75%`.",
+            "From 250 to 300: `((300 − 250) ÷ 250) × 100 = 20%` increase; going back from 300 to 250 is a `16.67%` decrease.",
+            "Exam marks: 380 out of 500 = `380 ÷ 500 × 100 = 76%`.",
+            "Discount check: 20% off 1,200 takes `20 ÷ 100 × 1,200 = 240` off, leaving 960.",
           ],
         },
         {
@@ -1500,6 +1511,20 @@ export const en: Dictionary = {
           ],
         },
         {
+          heading: "Worked attendance scenarios",
+          paragraphs: [
+            "These examples all use a 75% target; enter your own attended and total counts to check a different target.",
+          ],
+          items: [
+            "9 attended out of 10: you can miss 2 more classes — `9 ÷ 12 = 75%`. At an 80% target you can miss only 1.",
+            "3 attended out of 4: you can miss 0 classes — missing the next class gives `3 ÷ 5 = 60%`.",
+            "7 attended out of 10: you are below target and need to attend 2 classes in a row — `9 ÷ 12 = 75%`.",
+            "0 attended out of 10: you need to attend 30 classes in a row — `30 ÷ 40 = 75%`.",
+            "30 attended out of 40: you are exactly at `75%` and can miss 0 classes — the next miss gives `30 ÷ 41 = 73.17%`.",
+            "24 attended out of 30: you are at `80%` and can miss 2 classes — `24 ÷ 32 = 75%`.",
+          ],
+        },
+        {
           heading: "Getting back to the target",
           paragraphs: [
             "If you are below the target, every future class you attend adds one to both numbers, so the percentage moves gradually.",
@@ -1592,6 +1617,16 @@ export const en: Dictionary = {
           ],
         },
         {
+          heading: "Worked percentage examples",
+          items: [
+            "Single total: `456 ÷ 500 × 100 = 91.2%`.",
+            "Six subjects out of 100: `78 + 85 + 92 + 67 + 88 + 90 = 500`; `500 ÷ 600 × 100 = 83.33%`.",
+            "Mixed maximums: a practical of 26 out of 30 and a theory paper of 58 out of 70 give `84 ÷ 100 × 100 = 84%`.",
+            "Subject-wise with different totals: 45 out of 50, 38 out of 50 and 72 out of 100 give `155 ÷ 200 × 100 = 77.5%`.",
+            "Exam out of 750: `612 ÷ 750 × 100 = 81.6%`.",
+          ],
+        },
+        {
           heading: "Percentage, percentile, and CGPA",
           paragraphs: [
             "A percentage is the share of marks you scored. A percentile compares your rank with other candidates, and a CGPA is a grade-point average, not a mark total. The same exam can produce very different percentile and percentage values.",
@@ -1680,6 +1715,28 @@ export const en: Dictionary = {
           paragraphs: [
             "Use the multiplier printed on your marksheet, transcript, or university conversion policy. If the policy does not state one, ask the examination cell before using the result in an application.",
             "Common conventions: CBSE 9.5, many universities 10, and some engineering colleges a formula with a fixed deduction such as `(CGPA − 0.75) × 10`. That last one is not a plain multiplier, so this calculator cannot apply it; use the official formula in that case.",
+          ],
+        },
+        {
+          heading: "University and board conversion rules",
+          paragraphs: [
+            "The rules below are common examples published by the institutions. Always confirm the scheme or regulation year printed on your grade card, because several universities use different formulas for older and newer batches.",
+          ],
+          items: [
+            "CBSE Class X (indicative): `percentage = CGPA × 9.5` — 8.2 CGPA becomes `77.9%`.",
+            "VTU B.E./B.Tech 2015, 2017 and 2018 schemes: `percentage = (CGPA − 0.75) × 10` — 8.2 CGPA becomes `74.5%`.",
+            "VTU 2021 and 2022 schemes: `percentage = CGPA × 10` — 8.2 CGPA becomes `82%`.",
+            "KTU B.Tech 2019 scheme (amended in June 2023): `percentage = CGPA × 10` — 8.2 CGPA becomes `82%`. The earlier KTU rule was `10 × CGPA − 2.5`.",
+            "Anna University (R2015, R2018 and R2019 university departments, and R2021 affiliated colleges): `percentage = CGPA × 10` — 8.2 CGPA becomes `82%`.",
+            "JNTU Hyderabad B.Tech (R22 and R25 regulations): `percentage = (CGPA − 0.5) × 10` — 8.2 CGPA becomes `77%`. JNTU Kakinada and JNTU Anantapur are separate universities with their own rules.",
+            "Delhi University: UGCF-2022 undergraduate programmes use `Grand CGPA × 10`; older CBCS undergraduate and PG programmes use `CGPA × 9.5`.",
+          ],
+        },
+        {
+          heading: "When your university uses another formula",
+          paragraphs: [
+            "Mumbai University's January 2026 circular discontinued formula-based CGPA to percentage conversion for the programmes it covers and moved to a marks-based conversion certificate. Request the current certificate from your college rather than applying an older formula.",
+            "Other universities and autonomous colleges can also differ. When no rule is printed on your marksheet or transcript, ask the examination cell before you enter the percentage on an application form.",
           ],
         },
         {

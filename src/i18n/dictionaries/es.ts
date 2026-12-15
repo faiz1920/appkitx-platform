@@ -197,6 +197,7 @@ export const es: Dictionary = {
     copied: "Copiado al portapapeles.",
     copyFailed:
       "No se pudo copiar: selecciona el texto del resultado y cópialo manualmente.",
+    shareResult: "Compartir resultado por WhatsApp",
   },
   tools: {
     percentage: {
@@ -304,6 +305,16 @@ export const es: Dictionary = {
           paragraphs: [
             "Mide el aumento o la disminución de un valor original a un valor nuevo, como porcentaje del original.",
             "Fórmula: `((A − De) ÷ De) × 100`. Ejemplo: de 80 a 100 es `((100 − 80) ÷ 80) × 100 = 25 %`, un aumento del 25 %.",
+          ],
+        },
+        {
+          heading: "Más ejemplos resueltos",
+          items: [
+            "El 15 % de 200: `(15 ÷ 100) × 200 = 30`.",
+            "45 de 60: `45 ÷ 60 × 100 = 75 %`.",
+            "De 250 a 300: `((300 − 250) ÷ 250) × 100 = 20 %` de aumento; volver de 300 a 250 es una disminución del `16,67 %`.",
+            "Notas de examen: 380 de 500 = `380 ÷ 500 × 100 = 76 %`.",
+            "Comprobación de descuento: el 20 % de descuento sobre 1.200 quita `20 ÷ 100 × 1.200 = 240` y deja 960.",
           ],
         },
         {
@@ -1529,6 +1540,20 @@ export const es: Dictionary = {
           ],
         },
         {
+          heading: "Escenarios de asistencia resueltos",
+          paragraphs: [
+            "Todos estos ejemplos usan un objetivo del 75 %; introduce tus propios datos de asistencia y total para comprobar otro objetivo.",
+          ],
+          items: [
+            "9 asistidas de 10: puedes faltar a 2 clases más, `9 ÷ 12 = 75 %`. Con un objetivo del 80 % solo puedes faltar a 1.",
+            "3 asistidas de 4: puedes faltar a 0 clases; si faltas a la siguiente, `3 ÷ 5 = 60 %`.",
+            "7 asistidas de 10: estás por debajo del objetivo y necesitas asistir a 2 clases seguidas, `9 ÷ 12 = 75 %`.",
+            "0 asistidas de 10: necesitas asistir a 30 clases seguidas, `30 ÷ 40 = 75 %`.",
+            "30 asistidas de 40: estás justo en `75 %` y puedes faltar a 0 clases; la siguiente falta da `30 ÷ 41 = 73,17 %`.",
+            "24 asistidas de 30: tienes un `80 %` y puedes faltar a 2 clases, `24 ÷ 32 = 75 %`.",
+          ],
+        },
+        {
           heading: "Volver al objetivo",
           paragraphs: [
             "Si estás por debajo del objetivo, cada clase futura a la que asistas suma uno a ambos números, así que el porcentaje sube poco a poco.",
@@ -1622,6 +1647,16 @@ export const es: Dictionary = {
           ],
         },
         {
+          heading: "Ejemplos de porcentaje resueltos",
+          items: [
+            "Total único: `456 ÷ 500 × 100 = 91,2 %`.",
+            "Seis asignaturas sobre 100: `78 + 85 + 92 + 67 + 88 + 90 = 500`; `500 ÷ 600 × 100 = 83,33 %`.",
+            "Máximos distintos: un práctico de 26 sobre 30 y una teoría de 58 sobre 70 dan `84 ÷ 100 × 100 = 84 %`.",
+            "Por asignatura con totales distintos: 45 de 50, 38 de 50 y 72 de 100 dan `155 ÷ 200 × 100 = 77,5 %`.",
+            "Examen sobre 750: `612 ÷ 750 × 100 = 81,6 %`.",
+          ],
+        },
+        {
           heading: "Porcentaje, percentil y CGPA",
           paragraphs: [
             "El porcentaje es la parte de la nota que has conseguido. El percentil compara tu puesto con el de otros candidatos, y el CGPA es una media de puntos de calificación, no un total de notas. Un mismo examen puede dar un percentil y un porcentaje muy distintos.",
@@ -1711,6 +1746,28 @@ export const es: Dictionary = {
           paragraphs: [
             "Usa el multiplicador que figure en tu expediente, certificado o política de conversión de tu universidad. Si la política no indica ninguno, pregunta en la oficina de exámenes antes de usar el resultado en una solicitud.",
             "Convenciones habituales: CBSE 9,5, muchas universidades 10 y algunas escuelas de ingeniería una fórmula con una resta fija como `(CGPA − 0,75) × 10`. Esa última no es un multiplicador simple, así que esta calculadora no puede aplicarla; usa la fórmula oficial en ese caso.",
+          ],
+        },
+        {
+          heading: "Reglas de conversión de universidades y consejos",
+          paragraphs: [
+            "Las reglas siguientes son ejemplos habituales publicados por las instituciones. Confirma siempre el plan de estudios o el año de reglamento que figura en tu expediente, porque varias universidades usan fórmulas distintas para lotes antiguos y nuevos.",
+          ],
+          items: [
+            "CBSE Clase X (indicativo): `porcentaje = CGPA × 9,5`; un CGPA de 8,2 da `77,9 %`.",
+            "VTU B.E./B.Tech, planes 2015, 2017 y 2018: `porcentaje = (CGPA − 0,75) × 10`; un CGPA de 8,2 da `74,5 %`.",
+            "VTU, planes 2021 y 2022: `porcentaje = CGPA × 10`; un CGPA de 8,2 da `82 %`.",
+            "KTU B.Tech, plan 2019 (modificado en junio de 2023): `porcentaje = CGPA × 10`; un CGPA de 8,2 da `82 %`. La regla anterior de KTU era `10 × CGPA − 2,5`.",
+            "Anna University (R2015, R2018 y R2019 de departamentos universitarios, y R2021 de facultades afiliadas): `porcentaje = CGPA × 10`; un CGPA de 8,2 da `82 %`.",
+            "JNTU Hyderabad, B.Tech (reglamentos R22 y R25): `porcentaje = (CGPA − 0,5) × 10`; un CGPA de 8,2 da `77 %`. JNTU Kakinada y JNTU Anantapur son universidades distintas con sus propias reglas.",
+            "Delhi University: los programas de grado UGCF-2022 usan `CGPA total × 10`; los programas anteriores de grado y posgrado CBCS usan `CGPA × 9,5`.",
+          ],
+        },
+        {
+          heading: "Cuando tu universidad usa otra fórmula",
+          paragraphs: [
+            "El circular de enero de 2026 de Mumbai University dejó de usar fórmulas de conversión de CGPA a porcentaje para los programas que abarca y pasó a un certificado de conversión basado en las notas. Pide el certificado actual en tu facultad en lugar de aplicar una fórmula antigua.",
+            "Otras universidades y facultades autónomas también pueden variar. Si no aparece ninguna regla en tu expediente o certificado, pregunta en la oficina de exámenes antes de escribir el porcentaje en una solicitud.",
           ],
         },
         {
