@@ -39,6 +39,17 @@ describe("buildAnalyticsScript", () => {
     expect(script).toContain("analytics_storage: analytics");
   });
 
+  it("marks returning visitors before paint so the consent banner stays hidden", () => {
+    const script = buildAnalyticsScript();
+
+    expect(script).toContain(
+      'if (stored === "granted" || stored === "denied") {',
+    );
+    expect(script).toContain(
+      'document.documentElement.setAttribute("data-consent-stored", "")',
+    );
+  });
+
   it("loads the tag on production hosts only", () => {
     const script = buildAnalyticsScript();
 

@@ -99,6 +99,16 @@ test("loads with three course rows, the default scale, and an empty result", asy
   });
 });
 
+test("server-renders the three initial course rows before hydration", async ({
+  request,
+}) => {
+  const response = await request.get("/gpa-calculator/");
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html.match(/data-course-id="\d+"/g) ?? []).toHaveLength(3);
+  expect(html).toContain("Course 1 name (optional)");
+});
+
 test("calculates a single course", async ({ page }) => {
   await page.goto("/gpa-calculator");
   await fillCourse(page, 0, "3", "A");
@@ -540,6 +550,11 @@ test("is discoverable from the Calculators category, homepage, search, and relat
       .getByRole("main")
       .getByRole("link", { name: /^Percentage Calculator/ }),
   ).toHaveAttribute("href", "/percentage-calculator/");
+  await expect(
+    page
+      .getByRole("main")
+      .getByRole("link", { name: /^Attendance Percentage Calculator/ }),
+  ).toHaveAttribute("href", "/attendance-calculator/");
   await expect(
     page.getByRole("main").locator('.prose a[href="/percentage-calculator/"]'),
   ).toHaveCount(1);

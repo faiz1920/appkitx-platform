@@ -87,6 +87,9 @@ export const en: Dictionary = {
     heroSubline:
       "Calculators, unit converters, developer utilities, text tools, and date and time tools — all in one place.",
     browseByCategory: "Browse by category",
+    studentHeading: "Student calculators",
+    studentSubline:
+      "Percentage, marks, CGPA, GPA, and attendance — free, no signup, and instant.",
     exploreHeading: "Explore the toolkit.",
   },
   categories: {

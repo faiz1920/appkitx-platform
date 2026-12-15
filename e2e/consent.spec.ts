@@ -37,6 +37,10 @@ test("shows the banner on a first visit with analytics denied", async ({
   await page.goto("/");
 
   await expect(banner(page)).toBeVisible();
+  await expect(page.locator("html")).not.toHaveAttribute(
+    "data-consent-stored",
+    /.*/,
+  );
   await expect(
     page.getByRole("heading", { name: "Cookies and analytics" }),
   ).toBeVisible();
@@ -80,6 +84,7 @@ test("accepting grants analytics storage and persists across reloads", async ({
 
   await page.reload();
   await expect(banner(page)).toBeHidden();
+  await expect(page.locator("html")).toHaveAttribute("data-consent-stored", "");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   /* A returning accepted visitor is granted from the very first hit. */
@@ -109,6 +114,7 @@ test("rejecting persists and clears any analytics cookies", async ({
 
   await page.reload();
   await expect(banner(page)).toBeHidden();
+  await expect(page.locator("html")).toHaveAttribute("data-consent-stored", "");
 });
 
 test("footer cookie settings reopens the banner and receives focus", async ({

@@ -11,6 +11,8 @@ import {
   toolCategory,
 } from "../lib/categories";
 import calculatorIcon from "lucide-static/icons/calculator.svg?raw";
+import calendarCheckIcon from "lucide-static/icons/calendar-check.svg?raw";
+import clipboardCheckIcon from "lucide-static/icons/clipboard-check.svg?raw";
 import percentIcon from "lucide-static/icons/percent.svg?raw";
 
 interface Props {
@@ -28,11 +30,15 @@ const relatedHref = isCategoryPublished(category)
 
 const toolIcons: Record<string, string> = {
   calculator: calculatorIcon,
+  "calendar-check": calendarCheckIcon,
+  "clipboard-check": clipboardCheckIcon,
   percent: percentIcon,
 };
 const relatedTools = resolveLocalizedTools(locale, [
   "/cgpa-calculator",
   "/percentage-calculator",
+  "/attendance-calculator",
+  "/marks-calculator",
 ]).map((related) => ({
   title: related.title,
   description: related.description,
