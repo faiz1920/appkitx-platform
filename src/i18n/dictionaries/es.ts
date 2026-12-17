@@ -98,6 +98,8 @@ export const es: Dictionary = {
     heroTitle: "Herramientas gratis para el día a día.",
     heroSubline:
       "Calculadoras, conversores de unidades, utilidades para desarrolladores, herramientas de texto y herramientas de fecha y hora, todo en un solo lugar.",
+    heroPrivacy:
+      "Todo se ejecuta en tu navegador: sin cuenta y sin subir archivos.",
     browseByCategory: "Explorar por categoría",
     studentHeading: "Calculadoras para estudiantes",
     studentSubline:
@@ -2284,11 +2286,10 @@ export const es: Dictionary = {
         {
           heading: "Supuestos y casos límite",
           items: [
-            "Solo cambian los espacios: las claves, los valores y su orden se conservan exactamente como se han analizado.",
+            "Solo cambian los espacios: al formatear o minimizar se reindentan los tokens originales, así que las claves, los escapes de cadena, los literales numéricos y el orden quedan exactos, incluidos los ID de 64 bits por encima del límite de entero seguro de JavaScript.",
             "Sirve cualquier valor JSON válido: objetos, arrays, cadenas, números, booleanos y `null`.",
-            "Los números se analizan como números de JavaScript, así que los enteros muy grandes pueden perder precisión al volver a imprimirlos.",
             "Las claves duplicadas conservan el último valor, igual que el comportamiento de `JSON.parse` en los navegadores.",
-            "Cuando la entrada no es válida, el mensaje muestra la línea y la columna donde se detuvo el análisis cuando esa posición se puede determinar, y el último resultado válido permanece en el panel de salida.",
+            "Cuando la entrada no es válida, el mensaje muestra la línea y la columna donde se detuvo el análisis cuando esa posición se puede determinar; además, el panel de salida se vacía y Copiar se desactiva para no copiar por error un resultado anterior.",
             "La entrada solo se analiza como datos (nunca se evalúa) y los resultados se muestran como texto sin formato.",
           ],
         },

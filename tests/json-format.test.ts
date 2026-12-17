@@ -95,42 +95,52 @@ describe("parseJson", () => {
 
 describe("formatJson", () => {
   it("indents with exactly two spaces", () => {
-    expect(formatJson({ b: 1, a: [1, 2] })).toBe(
+    expect(formatJson('{"b":1,"a":[1,2]}')).toBe(
       '{\n  "b": 1,\n  "a": [\n    1,\n    2\n  ]\n}',
     );
   });
 
-  it("keeps key order and values exactly as parsed", () => {
-    const input = '{"z":1,"a":{"nested":true},"m":[null,"s"]}';
-    const parsed = parseJson(input);
-    expect(parsed.ok).toBe(true);
-    if (!parsed.ok) return;
-    expect(formatJson(parsed.value)).toBe(
-      '{\n  "z": 1,\n  "a": {\n    "nested": true\n  },\n  "m": [\n    null,\n    "s"\n  ]\n}',
+  it("preserves key order, escape sequences, and number literals exactly", () => {
+    expect(
+      formatJson('{"z":1,"a":{"nested":true},"m":[null,"s"],"x":"\\u0041"}'),
+    ).toBe(
+      '{\n  "z": 1,\n  "a": {\n    "nested": true\n  },\n  "m": [\n    null,\n    "s"\n  ],\n  "x": "\\u0041"\n}',
     );
   });
 
-  it("formats scalar values as valid JSON", () => {
-    expect(formatJson("hello")).toBe('"hello"');
-    expect(formatJson(42)).toBe("42");
-    expect(formatJson(null)).toBe("null");
+  it("preserves 64-bit IDs and other unsafe integers without rounding", () => {
+    expect(
+      formatJson(
+        '{"id":9007199254740993,"big":123456789012345678901234567890}',
+      ),
+    ).toBe(
+      '{\n  "id": 9007199254740993,\n  "big": 123456789012345678901234567890\n}',
+    );
+  });
+
+  it("formats scalar values without changing their token", () => {
+    expect(formatJson('"hello"')).toBe('"hello"');
+    expect(formatJson("42")).toBe("42");
+    expect(formatJson("null")).toBe("null");
+    expect(formatJson("1e5")).toBe("1e5");
+  });
+
+  it("formats empty objects and arrays compactly", () => {
+    expect(formatJson('{"a":{},"b":[]}')).toBe('{\n  "a": {},\n  "b": []\n}');
   });
 });
 
 describe("minifyJson", () => {
-  it("removes insignificant whitespace", () => {
-    const input = '{\n  "a": [1, 2],\n  "b": {"c": true}\n}';
-    const parsed = parseJson(input);
-    expect(parsed.ok).toBe(true);
-    if (!parsed.ok) return;
-    expect(minifyJson(parsed.value)).toBe('{"a":[1,2],"b":{"c":true}}');
+  it("removes insignificant whitespace and preserves raw numbers", () => {
+    expect(
+      minifyJson(
+        '{\n  "a": [1, 2],\n  "b": {"c": true},\n  "id": 9007199254740993\n}',
+      ),
+    ).toBe('{"a":[1,2],"b":{"c":true},"id":9007199254740993}');
   });
 
   it("round-trips through parse", () => {
     const input = '{"a":[1,{"b":"x y"}],"c":null}';
-    const parsed = parseJson(input);
-    expect(parsed.ok).toBe(true);
-    if (!parsed.ok) return;
-    expect(parseJson(minifyJson(parsed.value))).toEqual(parsed);
+    expect(parseJson(minifyJson(input))).toEqual(parseJson(input));
   });
 });

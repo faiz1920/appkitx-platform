@@ -86,6 +86,7 @@ export const en: Dictionary = {
     heroTitle: "Free tools for everyday work.",
     heroSubline:
       "Calculators, unit converters, developer utilities, text tools, and date and time tools — all in one place.",
+    heroPrivacy: "Everything runs in your browser — no account and no uploads.",
     browseByCategory: "Browse by category",
     studentHeading: "Student calculators",
     studentSubline:
@@ -2255,11 +2256,10 @@ export const en: Dictionary = {
         {
           heading: "Assumptions and edge cases",
           items: [
-            "Only whitespace changes: keys, values, and their order are preserved exactly as parsed.",
+            "Only whitespace changes: formatting and minifying re-indent the original tokens, so keys, string escapes, number literals, and order stay exact — including 64-bit IDs above JavaScript's safe integer limit.",
             "Any valid JSON value works — objects, arrays, strings, numbers, booleans, and `null`.",
-            "Numbers are parsed as JavaScript numbers, so very large integers may lose precision when the result is re-printed.",
             "Duplicate keys keep the last value, matching `JSON.parse` behavior in browsers.",
-            "When the input is invalid, the message shows the line and column where parsing stopped when that position can be determined, and the last valid output stays in the output pane.",
+            "When the input is invalid, the message shows the line and column where parsing stopped when that position can be determined, and the output pane is cleared with Copy disabled so an older result cannot be copied by mistake.",
             "The input is only parsed as data — never evaluated — and results are rendered as plain text.",
           ],
         },
