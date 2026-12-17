@@ -655,6 +655,24 @@ test("keeps the form and preview usable at 320px", async ({ page }) => {
   expect(overflowWithPassword).toBeLessThanOrEqual(0);
 });
 
+test("shows the preview before customization on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/qr-code-generator");
+  await fillUrl(page, "appkitx.com");
+
+  const previewBox = await preview(page).boundingBox();
+  const customizationBox = await page.locator("#qr-foreground").boundingBox();
+  if (!previewBox || !customizationBox) {
+    throw new Error("preview or customization control is not rendered");
+  }
+  expect(previewBox.y).toBeLessThan(customizationBox.y);
+
+  await page.screenshot({
+    path: "test-results/qr-code-generator-mobile.png",
+    fullPage: true,
+  });
+});
+
 test("does not transmit or store entered content", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (request) => {

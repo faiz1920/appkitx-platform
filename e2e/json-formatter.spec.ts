@@ -131,7 +131,7 @@ test("locates a malformed array entry at the offending token", async ({
   await expect(input(page)).toHaveAttribute("aria-invalid", "true");
 });
 
-test("keeps the last valid output when a later parse fails", async ({
+test("clears the old output and disables Copy when a later parse fails", async ({
   page,
 }) => {
   await page.goto("/json-formatter");
@@ -139,11 +139,44 @@ test("keeps the last valid output when a later parse fails", async ({
   await input(page).fill('{"a":1}');
   await page.getByRole("button", { name: "Format" }).click();
   await expect(output(page)).toHaveValue('{\n  "a": 1\n}');
+  await expect(copy(page)).toBeEnabled();
 
   await input(page).fill('{"a":1,,}');
+  await expect(output(page)).toHaveValue("");
   await page.getByRole("button", { name: "Format" }).click();
   await expect(error(page)).toBeVisible();
+  await expect(output(page)).toHaveValue("");
+  await expect(copy(page)).toBeDisabled();
+});
+
+test("preserves large integer IDs without floating-point rounding", async ({
+  page,
+}) => {
+  await page.goto("/json-formatter");
+
+  const payload =
+    '{"id":9007199254740993,"account":123456789012345678901234567890}';
+  await input(page).fill(payload);
+  await page.getByRole("button", { name: "Format" }).click();
+
+  await expect(output(page)).toHaveValue(
+    '{\n  "id": 9007199254740993,\n  "account": 123456789012345678901234567890\n}',
+  );
+  await expect(status(page)).toContainText("Valid JSON");
+  await expect(copy(page)).toBeEnabled();
+});
+
+test("scrolls the output into view on a phone after Format", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/json-formatter");
+
+  await input(page).fill('{"a":1}');
+  await page.getByRole("button", { name: "Format" }).click();
+
   await expect(output(page)).toHaveValue('{\n  "a": 1\n}');
+  await expect(output(page)).toBeInViewport();
 });
 
 test("requires JSON input", async ({ page }) => {
@@ -162,7 +195,7 @@ test("renders input as text only and never executes it", async ({ page }) => {
   await page.getByRole("button", { name: "Format" }).click();
 
   await expect(output(page)).toHaveValue(
-    '{\n  "x": "</script><script>window.__pwned=1</script>"\n}',
+    '{\n  "x": "<\\/script><script>window.__pwned=1<\\/script>"\n}',
   );
   await expect(status(page)).toContainText("Valid JSON");
   const pwned = await page.evaluate(

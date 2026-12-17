@@ -155,6 +155,8 @@ export interface NotFoundStrings {
 export interface HomeStrings {
   heroTitle: string;
   heroSubline: string;
+  /** Short privacy line below the hero subline. */
+  heroPrivacy: string;
   /** Overline label above the category chip rail. */
   browseByCategory: string;
   /** Heading above the featured student calculator band. */

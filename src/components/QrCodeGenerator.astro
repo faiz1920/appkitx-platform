@@ -45,361 +45,510 @@ const scriptStrings = {
 ---
 
 <div data-qr-generator data-i18n={JSON.stringify(scriptStrings)}>
-  <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_260px] md:items-start">
-    <form
-      class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)"
-      novalidate
-      data-qr-form
-    >
-      <div>
-        <label for="qr-type" class="text-label text-text-primary">
-          {tool.contentTypeLabel}
-        </label>
-        <select id="qr-type" name="type" class="input mt-2">
-          {QR_CONTENT_TYPES.map((type) => (
-            <option value={type}>{tool.contentTypes[type]}</option>
-          ))}
-        </select>
-      </div>
-
-      <div class="mt-5 space-y-5">
-        <div data-panel="url">
-          <label for="qr-url" class="text-label text-text-primary">
-            {tool.fields.url.label}
+  <form novalidate data-qr-form>
+    <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_260px] md:items-start">
+      <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding) md:col-start-1 md:row-start-1">
+        <div>
+          <label for="qr-type" class="text-label text-text-primary">
+            {tool.contentTypeLabel}
           </label>
-          <input
-            id="qr-url"
-            name="url"
-            type="url"
-            class="input mt-2"
-            placeholder={tool.fields.url.placeholder}
-            autocomplete="off"
-            spellcheck="false"
-            aria-describedby="qr-url-hint qr-url-error"
-          />
-          <p id="qr-url-hint" class="mt-1 text-caption text-text-muted">
-            {tool.fields.url.hint}
-          </p>
-          <FieldError field="url" id="qr-url-error" />
+          <select id="qr-type" name="type" class="input mt-2">
+            {QR_CONTENT_TYPES.map((type) => (
+              <option value={type}>{tool.contentTypes[type]}</option>
+            ))}
+          </select>
         </div>
 
-        <div data-panel="text" hidden>
-          <label for="qr-text" class="text-label text-text-primary">
-            {tool.fields.text.label}
-          </label>
-          <textarea
-            id="qr-text"
-            name="text"
-            class="textarea mt-2 min-h-24"
-            placeholder={tool.fields.text.placeholder}
-            autocomplete="off"
-            aria-describedby="qr-text-hint qr-text-error"
-          ></textarea>
-          <p id="qr-text-hint" class="mt-1 text-caption text-text-muted">
-            {tool.fields.text.hint}
-          </p>
-          <FieldError field="text" id="qr-text-error" />
-        </div>
-
-        <div data-panel="email" hidden>
-          <label for="qr-email" class="text-label text-text-primary">
-            {tool.fields.email.label}
-          </label>
-          <input
-            id="qr-email"
-            name="email"
-            type="email"
-            class="input mt-2"
-            placeholder={tool.fields.email.placeholder}
-            autocomplete="off"
-            spellcheck="false"
-            aria-describedby="qr-email-hint qr-email-error"
-          />
-          <p id="qr-email-hint" class="mt-1 text-caption text-text-muted">
-            {tool.fields.email.hint}
-          </p>
-          <FieldError field="email" id="qr-email-error" />
-        </div>
-
-        <div data-panel="phone" hidden>
-          <label for="qr-phone" class="text-label text-text-primary">
-            {tool.fields.phone.label}
-          </label>
-          <input
-            id="qr-phone"
-            name="phone"
-            type="tel"
-            class="input mt-2"
-            placeholder={tool.fields.phone.placeholder}
-            autocomplete="off"
-            aria-describedby="qr-phone-hint qr-phone-error"
-          />
-          <p id="qr-phone-hint" class="mt-1 text-caption text-text-muted">
-            {tool.fields.phone.hint}
-          </p>
-          <FieldError field="phone" id="qr-phone-error" />
-        </div>
-
-        <div data-panel="sms" hidden>
-          <div>
-            <label for="qr-sms-phone" class="text-label text-text-primary">
-              {tool.fields.sms.phone.label}
+        <div class="mt-5 space-y-5">
+          <div data-panel="url">
+            <label for="qr-url" class="text-label text-text-primary">
+              {tool.fields.url.label}
             </label>
             <input
-              id="qr-sms-phone"
-              name="smsPhone"
-              type="tel"
-              class="input mt-2"
-              placeholder={tool.fields.sms.phone.placeholder}
-              autocomplete="off"
-              aria-describedby="qr-sms-phone-hint qr-sms-phone-error"
-            />
-            <p id="qr-sms-phone-hint" class="mt-1 text-caption text-text-muted">
-              {tool.fields.sms.phone.hint}
-            </p>
-            <FieldError field="smsPhone" id="qr-sms-phone-error" />
-          </div>
-
-          <div class="mt-5">
-            <label for="qr-sms-message" class="text-label text-text-primary">
-              {tool.fields.sms.message.label}
-            </label>
-            <textarea
-              id="qr-sms-message"
-              name="smsMessage"
-              class="textarea mt-2 min-h-20"
-              placeholder={tool.fields.sms.message.placeholder}
-              autocomplete="off"
-              aria-describedby="qr-sms-message-hint"
-            ></textarea>
-            <p
-              id="qr-sms-message-hint"
-              class="mt-1 text-caption text-text-muted"
-            >
-              {tool.fields.sms.message.hint}
-            </p>
-          </div>
-        </div>
-
-        <div data-panel="wifi" hidden>
-          <div>
-            <label for="qr-wifi-ssid" class="text-label text-text-primary">
-              {tool.fields.wifi.ssid.label}
-            </label>
-            <input
-              id="qr-wifi-ssid"
-              name="wifiSsid"
-              type="text"
-              class="input mt-2"
-              placeholder={tool.fields.wifi.ssid.placeholder}
-              autocomplete="off"
-              spellcheck="false"
-              aria-describedby="qr-wifi-ssid-hint qr-wifi-ssid-error"
-            />
-            <p id="qr-wifi-ssid-hint" class="mt-1 text-caption text-text-muted">
-              {tool.fields.wifi.ssid.hint}
-            </p>
-            <FieldError field="wifiSsid" id="qr-wifi-ssid-error" />
-          </div>
-
-          <div class="mt-5">
-            <label for="qr-wifi-password" class="text-label text-text-primary">
-              {tool.fields.wifi.password.label}
-            </label>
-            <div class="mt-2 flex items-start gap-2">
-              <input
-                id="qr-wifi-password"
-                name="wifiPassword"
-                type="password"
-                class="input min-w-0 flex-1 font-mono"
-                placeholder={tool.fields.wifi.password.placeholder}
-                autocomplete="off"
-                spellcheck="false"
-                aria-describedby="qr-wifi-password-hint qr-wifi-password-error"
-              />
-              <button
-                type="button"
-                class="btn btn-secondary w-11 shrink-0 px-0"
-                aria-controls="qr-wifi-password"
-                aria-label={tool.fields.wifi.passwordShow}
-                aria-pressed="false"
-                data-password-toggle
-              >
-                <span
-                  class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
-                  aria-hidden="true"
-                  data-password-show-icon
-                  set:html={eyeIcon}
-                />
-                <span
-                  class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
-                  aria-hidden="true"
-                  hidden
-                  data-password-hide-icon
-                  set:html={eyeOffIcon}
-                />
-              </button>
-            </div>
-            <p
-              id="qr-wifi-password-hint"
-              class="mt-1 text-caption text-text-muted"
-            >
-              {tool.fields.wifi.password.hint}
-            </p>
-            <FieldError field="wifiPassword" id="qr-wifi-password-error" />
-          </div>
-
-          <div class="mt-5">
-            <label for="qr-wifi-security" class="text-label text-text-primary">
-              {tool.fields.wifi.securityLabel}
-            </label>
-            <select
-              id="qr-wifi-security"
-              name="wifiSecurity"
-              class="input mt-2"
-              aria-describedby="qr-wifi-security-hint"
-            >
-              {QR_WIFI_SECURITIES.map((security) => (
-                <option value={security} selected={security === "WPA"}>
-                  {tool.fields.wifi.securityOptions[security]}
-                </option>
-              ))}
-            </select>
-            <p
-              id="qr-wifi-security-hint"
-              class="mt-1 text-caption text-text-muted"
-            >
-              {tool.fields.wifi.securityHint}
-            </p>
-          </div>
-
-          <div class="mt-5">
-            <ToggleSwitch
-              name="wifiHidden"
-              label={tool.fields.wifi.hiddenLabel}
-              hint={tool.fields.wifi.hiddenHint}
-            />
-          </div>
-        </div>
-
-        <div data-panel="vcard" hidden>
-          <div>
-            <label for="qr-vcard-name" class="text-label text-text-primary">
-              {tool.fields.vcard.name.label}
-            </label>
-            <input
-              id="qr-vcard-name"
-              name="vcardName"
-              type="text"
-              class="input mt-2"
-              placeholder={tool.fields.vcard.name.placeholder}
-              autocomplete="off"
-              aria-describedby="qr-vcard-name-hint qr-vcard-name-error"
-            />
-            <p
-              id="qr-vcard-name-hint"
-              class="mt-1 text-caption text-text-muted"
-            >
-              {tool.fields.vcard.name.hint}
-            </p>
-            <FieldError field="vcardName" id="qr-vcard-name-error" />
-          </div>
-
-          <div class="mt-5">
-            <label for="qr-vcard-phone" class="text-label text-text-primary">
-              {tool.fields.vcard.phone.label}
-            </label>
-            <input
-              id="qr-vcard-phone"
-              name="vcardPhone"
-              type="tel"
-              class="input mt-2"
-              placeholder={tool.fields.vcard.phone.placeholder}
-              autocomplete="off"
-              aria-describedby="qr-vcard-phone-hint qr-vcard-phone-error"
-            />
-            <p
-              id="qr-vcard-phone-hint"
-              class="mt-1 text-caption text-text-muted"
-            >
-              {tool.fields.vcard.phone.hint}
-            </p>
-            <FieldError field="vcardPhone" id="qr-vcard-phone-error" />
-          </div>
-
-          <div class="mt-5">
-            <label for="qr-vcard-email" class="text-label text-text-primary">
-              {tool.fields.vcard.email.label}
-            </label>
-            <input
-              id="qr-vcard-email"
-              name="vcardEmail"
-              type="email"
-              class="input mt-2"
-              placeholder={tool.fields.vcard.email.placeholder}
-              autocomplete="off"
-              spellcheck="false"
-              aria-describedby="qr-vcard-email-hint qr-vcard-email-error"
-            />
-            <p
-              id="qr-vcard-email-hint"
-              class="mt-1 text-caption text-text-muted"
-            >
-              {tool.fields.vcard.email.hint}
-            </p>
-            <FieldError field="vcardEmail" id="qr-vcard-email-error" />
-          </div>
-
-          <div class="mt-5">
-            <label
-              for="qr-vcard-organization"
-              class="text-label text-text-primary"
-            >
-              {tool.fields.vcard.organization.label}
-            </label>
-            <input
-              id="qr-vcard-organization"
-              name="vcardOrganization"
-              type="text"
-              class="input mt-2"
-              placeholder={tool.fields.vcard.organization.placeholder}
-              autocomplete="off"
-              aria-describedby="qr-vcard-organization-hint"
-            />
-            <p
-              id="qr-vcard-organization-hint"
-              class="mt-1 text-caption text-text-muted"
-            >
-              {tool.fields.vcard.organization.hint}
-            </p>
-          </div>
-
-          <div class="mt-5">
-            <label for="qr-vcard-website" class="text-label text-text-primary">
-              {tool.fields.vcard.website.label}
-            </label>
-            <input
-              id="qr-vcard-website"
-              name="vcardWebsite"
+              id="qr-url"
+              name="url"
               type="url"
               class="input mt-2"
-              placeholder={tool.fields.vcard.website.placeholder}
+              placeholder={tool.fields.url.placeholder}
               autocomplete="off"
               spellcheck="false"
-              aria-describedby="qr-vcard-website-hint qr-vcard-website-error"
+              aria-describedby="qr-url-hint qr-url-error"
             />
-            <p
-              id="qr-vcard-website-hint"
-              class="mt-1 text-caption text-text-muted"
-            >
-              {tool.fields.vcard.website.hint}
+            <p id="qr-url-hint" class="mt-1 text-caption text-text-muted">
+              {tool.fields.url.hint}
             </p>
-            <FieldError field="vcardWebsite" id="qr-vcard-website-error" />
+            <FieldError field="url" id="qr-url-error" />
+          </div>
+
+          <div data-panel="text" hidden>
+            <label for="qr-text" class="text-label text-text-primary">
+              {tool.fields.text.label}
+            </label>
+            <textarea
+              id="qr-text"
+              name="text"
+              class="textarea mt-2 min-h-24"
+              placeholder={tool.fields.text.placeholder}
+              autocomplete="off"
+              aria-describedby="qr-text-hint qr-text-error"
+            ></textarea>
+            <p id="qr-text-hint" class="mt-1 text-caption text-text-muted">
+              {tool.fields.text.hint}
+            </p>
+            <FieldError field="text" id="qr-text-error" />
+          </div>
+
+          <div data-panel="email" hidden>
+            <label for="qr-email" class="text-label text-text-primary">
+              {tool.fields.email.label}
+            </label>
+            <input
+              id="qr-email"
+              name="email"
+              type="email"
+              class="input mt-2"
+              placeholder={tool.fields.email.placeholder}
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="qr-email-hint qr-email-error"
+            />
+            <p id="qr-email-hint" class="mt-1 text-caption text-text-muted">
+              {tool.fields.email.hint}
+            </p>
+            <FieldError field="email" id="qr-email-error" />
+          </div>
+
+          <div data-panel="phone" hidden>
+            <label for="qr-phone" class="text-label text-text-primary">
+              {tool.fields.phone.label}
+            </label>
+            <input
+              id="qr-phone"
+              name="phone"
+              type="tel"
+              class="input mt-2"
+              placeholder={tool.fields.phone.placeholder}
+              autocomplete="off"
+              aria-describedby="qr-phone-hint qr-phone-error"
+            />
+            <p id="qr-phone-hint" class="mt-1 text-caption text-text-muted">
+              {tool.fields.phone.hint}
+            </p>
+            <FieldError field="phone" id="qr-phone-error" />
+          </div>
+
+          <div data-panel="sms" hidden>
+            <div>
+              <label for="qr-sms-phone" class="text-label text-text-primary">
+                {tool.fields.sms.phone.label}
+              </label>
+              <input
+                id="qr-sms-phone"
+                name="smsPhone"
+                type="tel"
+                class="input mt-2"
+                placeholder={tool.fields.sms.phone.placeholder}
+                autocomplete="off"
+                aria-describedby="qr-sms-phone-hint qr-sms-phone-error"
+              />
+              <p
+                id="qr-sms-phone-hint"
+                class="mt-1 text-caption text-text-muted"
+              >
+                {tool.fields.sms.phone.hint}
+              </p>
+              <FieldError field="smsPhone" id="qr-sms-phone-error" />
+            </div>
+
+            <div class="mt-5">
+              <label for="qr-sms-message" class="text-label text-text-primary">
+                {tool.fields.sms.message.label}
+              </label>
+              <textarea
+                id="qr-sms-message"
+                name="smsMessage"
+                class="textarea mt-2 min-h-20"
+                placeholder={tool.fields.sms.message.placeholder}
+                autocomplete="off"
+                aria-describedby="qr-sms-message-hint"
+              ></textarea>
+              <p
+                id="qr-sms-message-hint"
+                class="mt-1 text-caption text-text-muted"
+              >
+                {tool.fields.sms.message.hint}
+              </p>
+            </div>
+          </div>
+
+          <div data-panel="wifi" hidden>
+            <div>
+              <label for="qr-wifi-ssid" class="text-label text-text-primary">
+                {tool.fields.wifi.ssid.label}
+              </label>
+              <input
+                id="qr-wifi-ssid"
+                name="wifiSsid"
+                type="text"
+                class="input mt-2"
+                placeholder={tool.fields.wifi.ssid.placeholder}
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="qr-wifi-ssid-hint qr-wifi-ssid-error"
+              />
+              <p
+                id="qr-wifi-ssid-hint"
+                class="mt-1 text-caption text-text-muted"
+              >
+                {tool.fields.wifi.ssid.hint}
+              </p>
+              <FieldError field="wifiSsid" id="qr-wifi-ssid-error" />
+            </div>
+
+            <div class="mt-5">
+              <label
+                for="qr-wifi-password"
+                class="text-label text-text-primary"
+              >
+                {tool.fields.wifi.password.label}
+              </label>
+              <div class="mt-2 flex items-start gap-2">
+                <input
+                  id="qr-wifi-password"
+                  name="wifiPassword"
+                  type="password"
+                  class="input min-w-0 flex-1 font-mono"
+                  placeholder={tool.fields.wifi.password.placeholder}
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="qr-wifi-password-hint qr-wifi-password-error"
+                />
+                <button
+                  type="button"
+                  class="btn btn-secondary w-11 shrink-0 px-0"
+                  aria-controls="qr-wifi-password"
+                  aria-label={tool.fields.wifi.passwordShow}
+                  aria-pressed="false"
+                  data-password-toggle
+                >
+                  <span
+                    class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+                    aria-hidden="true"
+                    data-password-show-icon
+                    set:html={eyeIcon}
+                  />
+                  <span
+                    class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+                    aria-hidden="true"
+                    hidden
+                    data-password-hide-icon
+                    set:html={eyeOffIcon}
+                  />
+                </button>
+              </div>
+              <p
+                id="qr-wifi-password-hint"
+                class="mt-1 text-caption text-text-muted"
+              >
+                {tool.fields.wifi.password.hint}
+              </p>
+              <FieldError field="wifiPassword" id="qr-wifi-password-error" />
+            </div>
+
+            <div class="mt-5">
+              <label
+                for="qr-wifi-security"
+                class="text-label text-text-primary"
+              >
+                {tool.fields.wifi.securityLabel}
+              </label>
+              <select
+                id="qr-wifi-security"
+                name="wifiSecurity"
+                class="input mt-2"
+                aria-describedby="qr-wifi-security-hint"
+              >
+                {QR_WIFI_SECURITIES.map((security) => (
+                  <option value={security} selected={security === "WPA"}>
+                    {tool.fields.wifi.securityOptions[security]}
+                  </option>
+                ))}
+              </select>
+              <p
+                id="qr-wifi-security-hint"
+                class="mt-1 text-caption text-text-muted"
+              >
+                {tool.fields.wifi.securityHint}
+              </p>
+            </div>
+
+            <div class="mt-5">
+              <ToggleSwitch
+                name="wifiHidden"
+                label={tool.fields.wifi.hiddenLabel}
+                hint={tool.fields.wifi.hiddenHint}
+              />
+            </div>
+          </div>
+
+          <div data-panel="vcard" hidden>
+            <div>
+              <label for="qr-vcard-name" class="text-label text-text-primary">
+                {tool.fields.vcard.name.label}
+              </label>
+              <input
+                id="qr-vcard-name"
+                name="vcardName"
+                type="text"
+                class="input mt-2"
+                placeholder={tool.fields.vcard.name.placeholder}
+                autocomplete="off"
+                aria-describedby="qr-vcard-name-hint qr-vcard-name-error"
+              />
+              <p
+                id="qr-vcard-name-hint"
+                class="mt-1 text-caption text-text-muted"
+              >
+                {tool.fields.vcard.name.hint}
+              </p>
+              <FieldError field="vcardName" id="qr-vcard-name-error" />
+            </div>
+
+            <div class="mt-5">
+              <label for="qr-vcard-phone" class="text-label text-text-primary">
+                {tool.fields.vcard.phone.label}
+              </label>
+              <input
+                id="qr-vcard-phone"
+                name="vcardPhone"
+                type="tel"
+                class="input mt-2"
+                placeholder={tool.fields.vcard.phone.placeholder}
+                autocomplete="off"
+                aria-describedby="qr-vcard-phone-hint qr-vcard-phone-error"
+              />
+              <p
+                id="qr-vcard-phone-hint"
+                class="mt-1 text-caption text-text-muted"
+              >
+                {tool.fields.vcard.phone.hint}
+              </p>
+              <FieldError field="vcardPhone" id="qr-vcard-phone-error" />
+            </div>
+
+            <div class="mt-5">
+              <label for="qr-vcard-email" class="text-label text-text-primary">
+                {tool.fields.vcard.email.label}
+              </label>
+              <input
+                id="qr-vcard-email"
+                name="vcardEmail"
+                type="email"
+                class="input mt-2"
+                placeholder={tool.fields.vcard.email.placeholder}
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="qr-vcard-email-hint qr-vcard-email-error"
+              />
+              <p
+                id="qr-vcard-email-hint"
+                class="mt-1 text-caption text-text-muted"
+              >
+                {tool.fields.vcard.email.hint}
+              </p>
+              <FieldError field="vcardEmail" id="qr-vcard-email-error" />
+            </div>
+
+            <div class="mt-5">
+              <label
+                for="qr-vcard-organization"
+                class="text-label text-text-primary"
+              >
+                {tool.fields.vcard.organization.label}
+              </label>
+              <input
+                id="qr-vcard-organization"
+                name="vcardOrganization"
+                type="text"
+                class="input mt-2"
+                placeholder={tool.fields.vcard.organization.placeholder}
+                autocomplete="off"
+                aria-describedby="qr-vcard-organization-hint"
+              />
+              <p
+                id="qr-vcard-organization-hint"
+                class="mt-1 text-caption text-text-muted"
+              >
+                {tool.fields.vcard.organization.hint}
+              </p>
+            </div>
+
+            <div class="mt-5">
+              <label
+                for="qr-vcard-website"
+                class="text-label text-text-primary"
+              >
+                {tool.fields.vcard.website.label}
+              </label>
+              <input
+                id="qr-vcard-website"
+                name="vcardWebsite"
+                type="url"
+                class="input mt-2"
+                placeholder={tool.fields.vcard.website.placeholder}
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="qr-vcard-website-hint qr-vcard-website-error"
+              />
+              <p
+                id="qr-vcard-website-hint"
+                class="mt-1 text-caption text-text-muted"
+              >
+                {tool.fields.vcard.website.hint}
+              </p>
+              <FieldError field="vcardWebsite" id="qr-vcard-website-error" />
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="mt-8 border-t border-border-subtle pt-6">
+      <aside
+        class="rounded-lg border border-border-subtle bg-surface-subtle p-(--layout-card-padding) md:sticky md:top-24 md:col-start-2 md:row-start-1 md:row-span-2 md:self-start"
+        aria-labelledby="qr-preview-heading"
+      >
+        <h2 id="qr-preview-heading" class="text-title text-text-primary">
+          {tool.preview.heading}
+        </h2>
+
+        <div class="mt-4 flex justify-center">
+          <div
+            class="flex aspect-square w-full max-w-[240px] items-center justify-center rounded-md border border-dashed border-border-control bg-surface p-6 text-center"
+            data-qr-placeholder
+          >
+            <div>
+              <span
+                class="mx-auto flex h-10 w-10 items-center justify-center rounded-md bg-surface-muted text-text-muted [&_svg]:h-5 [&_svg]:w-5"
+                aria-hidden="true"
+                set:html={qrCodeIcon}
+              />
+              <p class="mt-3 text-caption text-text-muted">
+                {tool.preview.placeholder}
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="[&_svg]:block [&_svg]:h-auto [&_svg]:max-w-full"
+            data-qr-preview
+            role="img"
+            aria-label={tool.preview.alt}
+            hidden
+          ></div>
+        </div>
+
+        <div
+          class="mt-4 flex items-start gap-2 rounded-md bg-warning-subtle p-3 text-caption text-warning"
+          role="status"
+          hidden
+          data-qr-contrast
+        >
+          <span
+            class="mt-0.5 h-4 w-4 shrink-0 [&_svg]:h-4 [&_svg]:w-4"
+            aria-hidden="true"
+            set:html={alertIcon}
+          />
+          <p data-qr-contrast-text></p>
+        </div>
+
+        <p
+          class="mt-4 flex items-start gap-2 rounded-md bg-error-subtle p-3 text-caption text-error"
+          role="alert"
+          hidden
+          data-qr-capacity
+        >
+          <span
+            class="mt-0.5 h-4 w-4 shrink-0 [&_svg]:h-4 [&_svg]:w-4"
+            aria-hidden="true"
+            set:html={alertIcon}
+          />
+          <span>{tool.preview.capacityError}</span>
+        </p>
+
+        <div class="mt-5 grid gap-3">
+          <button
+            type="button"
+            class="btn btn-primary w-full"
+            data-qr-download-png
+          >
+            <span
+              class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+              aria-hidden="true"
+              set:html={downloadIcon}
+            />
+            {tool.preview.downloadPng}
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary w-full"
+            data-qr-download-svg
+          >
+            <span
+              class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+              aria-hidden="true"
+              set:html={fileCodeIcon}
+            />
+            {tool.preview.downloadSvg}
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary w-full"
+            disabled
+            data-qr-copy
+          >
+            <span
+              class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+              aria-hidden="true"
+              set:html={copyIcon}
+            />
+            {tool.preview.copyImage}
+          </button>
+        </div>
+
+        <p
+          id="qr-copy-unsupported"
+          class="mt-2 text-caption text-text-muted"
+          hidden
+          data-qr-copy-unsupported
+        >
+          {tool.preview.copyUnsupported}
+        </p>
+
+        <p
+          class="mt-3 text-caption"
+          role="status"
+          aria-live="polite"
+          hidden
+          data-qr-action-status
+        ></p>
+
+        <div class="mt-6 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+          <span
+            class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+            aria-hidden="true"
+            set:html={shieldCheckIcon}
+          />
+          <div>
+            <p class="text-label text-text-primary">
+              {tool.preview.privacyTitle}
+            </p>
+            <p class="mt-1 text-caption text-text-secondary">
+              {tool.preview.privacyBody}
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding) md:col-start-1 md:row-start-2">
         <h2 class="text-title text-text-primary">
           {tool.customization.heading}
         </h2>
@@ -495,151 +644,15 @@ const scriptStrings = {
             checked
           />
         </div>
-      </div>
 
-      <div class="mt-6">
-        <button type="button" class="btn btn-secondary w-full" data-qr-reset>
-          {t.calculator.reset}
-        </button>
-      </div>
-    </form>
-
-    <aside
-      class="rounded-lg border border-border-subtle bg-surface-subtle p-(--layout-card-padding) md:sticky md:top-24"
-      aria-labelledby="qr-preview-heading"
-    >
-      <h2 id="qr-preview-heading" class="text-title text-text-primary">
-        {tool.preview.heading}
-      </h2>
-
-      <div class="mt-4 flex justify-center">
-        <div
-          class="flex aspect-square w-full max-w-[240px] items-center justify-center rounded-md border border-dashed border-border-control bg-surface p-6 text-center"
-          data-qr-placeholder
-        >
-          <div>
-            <span
-              class="mx-auto flex h-10 w-10 items-center justify-center rounded-md bg-surface-muted text-text-muted [&_svg]:h-5 [&_svg]:w-5"
-              aria-hidden="true"
-              set:html={qrCodeIcon}
-            />
-            <p class="mt-3 text-caption text-text-muted">
-              {tool.preview.placeholder}
-            </p>
-          </div>
-        </div>
-
-        <div
-          class="[&_svg]:block [&_svg]:h-auto [&_svg]:max-w-full"
-          data-qr-preview
-          role="img"
-          aria-label={tool.preview.alt}
-          hidden
-        ></div>
-      </div>
-
-      <div
-        class="mt-4 flex items-start gap-2 rounded-md bg-warning-subtle p-3 text-caption text-warning"
-        role="status"
-        hidden
-        data-qr-contrast
-      >
-        <span
-          class="mt-0.5 h-4 w-4 shrink-0 [&_svg]:h-4 [&_svg]:w-4"
-          aria-hidden="true"
-          set:html={alertIcon}
-        />
-        <p data-qr-contrast-text></p>
-      </div>
-
-      <p
-        class="mt-4 flex items-start gap-2 rounded-md bg-error-subtle p-3 text-caption text-error"
-        role="alert"
-        hidden
-        data-qr-capacity
-      >
-        <span
-          class="mt-0.5 h-4 w-4 shrink-0 [&_svg]:h-4 [&_svg]:w-4"
-          aria-hidden="true"
-          set:html={alertIcon}
-        />
-        <span>{tool.preview.capacityError}</span>
-      </p>
-
-      <div class="mt-5 grid gap-3">
-        <button
-          type="button"
-          class="btn btn-primary w-full"
-          data-qr-download-png
-        >
-          <span
-            class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
-            aria-hidden="true"
-            set:html={downloadIcon}
-          />
-          {tool.preview.downloadPng}
-        </button>
-        <button
-          type="button"
-          class="btn btn-secondary w-full"
-          data-qr-download-svg
-        >
-          <span
-            class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
-            aria-hidden="true"
-            set:html={fileCodeIcon}
-          />
-          {tool.preview.downloadSvg}
-        </button>
-        <button
-          type="button"
-          class="btn btn-secondary w-full"
-          disabled
-          data-qr-copy
-        >
-          <span
-            class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
-            aria-hidden="true"
-            set:html={copyIcon}
-          />
-          {tool.preview.copyImage}
-        </button>
-      </div>
-
-      <p
-        id="qr-copy-unsupported"
-        class="mt-2 text-caption text-text-muted"
-        hidden
-        data-qr-copy-unsupported
-      >
-        {tool.preview.copyUnsupported}
-      </p>
-
-      <p
-        class="mt-3 text-caption"
-        role="status"
-        aria-live="polite"
-        hidden
-        data-qr-action-status
-      ></p>
-
-      <div class="mt-6 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
-        <span
-          class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
-          aria-hidden="true"
-          set:html={shieldCheckIcon}
-        />
-        <div>
-          <p class="text-label text-text-primary">
-            {tool.preview.privacyTitle}
-          </p>
-          <p class="mt-1 text-caption text-text-secondary">
-            {tool.preview.privacyBody}
-          </p>
+        <div class="mt-6">
+          <button type="button" class="btn btn-secondary w-full" data-qr-reset>
+            {t.calculator.reset}
+          </button>
         </div>
       </div>
-    </aside>
-  </div>
+    </div>
+  </form>
 </div>
 
 <script>

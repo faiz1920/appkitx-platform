@@ -224,11 +224,13 @@ const scriptStrings = {
       const result = parseJson(value);
 
       if (!result.ok && result.issue === "empty") {
+        resetOutput();
         showError(i18n.tool.errors.empty);
         return;
       }
 
       if (!result.ok) {
+        resetOutput();
         showError(
           result.line !== undefined && result.column !== undefined
             ? interpolate(i18n.tool.errors.invalidAt, {
@@ -242,14 +244,20 @@ const scriptStrings = {
       }
 
       output.value =
-        mode() === "format"
-          ? formatJson(result.value)
-          : minifyJson(result.value);
+        mode() === "format" ? formatJson(value) : minifyJson(value);
       setStatus(true, value.length);
       copyButton.disabled = false;
+      if (window.matchMedia("(max-width: 1023px)").matches) {
+        output.scrollIntoView({ block: "center" });
+      }
       root.dispatchEvent(
         new CustomEvent("appkitx:tool-complete", { bubbles: true }),
       );
+    });
+
+    input.addEventListener("input", () => {
+      clearError();
+      resetOutput();
     });
 
     radios.forEach((radio) => radio.addEventListener("change", applyMode));

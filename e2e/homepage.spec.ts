@@ -11,6 +11,11 @@ test("homepage renders the chrome, hero, and token styles", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Free tools for everyday work.",
   );
+  await expect(
+    page.getByText(
+      "Everything runs in your browser — no account and no uploads.",
+    ),
+  ).toBeVisible();
   await expect(page.getByPlaceholder("Search free tools…")).toBeVisible();
 
   const openLabel = page.getByText("Open tool").first();

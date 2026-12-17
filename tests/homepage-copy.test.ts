@@ -76,8 +76,12 @@ describe("homepage copy", () => {
   });
 
   it("keeps the homepage description and hero copy non-empty", () => {
-    for (const dictionary of Object.values(dictionaries)) {
+    for (const [code, dictionary] of Object.entries(dictionaries)) {
       expect(dictionary.home.heroSubline.trim()).not.toBe("");
+      expect(dictionary.home.heroPrivacy.trim()).not.toBe("");
+      expect(dictionary.home.heroPrivacy, `${code} privacy line`).toMatch(
+        code === "es" ? /navegador/i : /browser/i,
+      );
       expect(dictionary.layout.defaultDescription.trim()).not.toBe("");
       expect(dictionary.layout.socialImageAlt.trim()).not.toBe("");
     }

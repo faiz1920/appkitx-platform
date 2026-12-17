@@ -2,9 +2,10 @@
  * Pure JSON parse/format helpers for the JSON Formatter tool (M7 Phase 1).
  *
  * - Parsing uses JSON.parse only — user input is data, never evaluated.
- * - Format re-prints with two-space indentation; Minify removes all
- *   insignificant whitespace. Keys and values are preserved exactly as
- *   parsed.
+ * - Format re-indents and Minify removes insignificant whitespace from the
+ *   raw JSON tokens, without re-serializing numbers. Large integer IDs stay
+ *   exact instead of being rounded through a JavaScript Number, so the
+ *   output changes only whitespace.
  * - Parse failures are located with a browser-independent diagnostic scan
  *   of the input, so line/column feedback does not depend on engine-specific
  *   SyntaxError wording. The scanner only runs after JSON.parse rejects the
@@ -34,14 +35,136 @@ export function parseJson(input: string): JsonParseResult {
   }
 }
 
-/** Pretty-print with the fixed two-space indentation. */
-export function formatJson(value: unknown): string {
-  return JSON.stringify(value, null, 2) ?? "";
+/**
+ * Split validated JSON into raw tokens so formatting keeps number literals
+ * and string escapes byte-for-byte. Callers validate with parseJson first.
+ */
+function tokenizeJson(input: string): string[] {
+  const tokens: string[] = [];
+  let index = 0;
+
+  while (index < input.length) {
+    const character = input[index];
+
+    if (
+      character === " " ||
+      character === "\t" ||
+      character === "\n" ||
+      character === "\r"
+    ) {
+      index += 1;
+      continue;
+    }
+
+    if ("{}[]:,".includes(character ?? "")) {
+      tokens.push(character as string);
+      index += 1;
+      continue;
+    }
+
+    const start = index;
+    if (character === '"') {
+      index += 1;
+      while (index < input.length) {
+        const current = input[index];
+        if (current === "\\") {
+          index += 2;
+          continue;
+        }
+        index += 1;
+        if (current === '"') break;
+      }
+      tokens.push(input.slice(start, index));
+      continue;
+    }
+
+    while (index < input.length) {
+      const next = input[index] as string;
+      if (
+        next === " " ||
+        next === "\t" ||
+        next === "\n" ||
+        next === "\r" ||
+        "{}[]:,".includes(next)
+      ) {
+        break;
+      }
+      index += 1;
+    }
+    if (index === start) {
+      throw new Error(`Unexpected JSON token at offset ${index}`);
+    }
+    tokens.push(input.slice(start, index));
+  }
+
+  return tokens;
 }
 
-/** Strip all insignificant whitespace. */
-export function minifyJson(value: unknown): string {
-  return JSON.stringify(value) ?? "";
+/** Pretty-print validated JSON with two-space indentation. */
+export function formatJson(input: string): string {
+  const tokens = tokenizeJson(input);
+  let index = 0;
+  const pad = (depth: number): string => " ".repeat(depth * 2);
+
+  const parseValue = (depth: number): string => {
+    const token = tokens[index];
+    if (token === undefined) throw new Error("Unexpected end of JSON");
+    index += 1;
+
+    if (token === "{") {
+      if (tokens[index] === "}") {
+        index += 1;
+        return "{}";
+      }
+      const lines: string[] = [];
+      while (true) {
+        const key = tokens[index];
+        index += 1;
+        if (key === undefined || tokens[index] !== ":") {
+          throw new Error("Invalid object token sequence");
+        }
+        index += 1;
+        const value = parseValue(depth + 1);
+        lines.push(`${pad(depth + 1)}${key}: ${value}`);
+        const separator = tokens[index];
+        index += 1;
+        if (separator === "}") break;
+        if (separator !== ",") {
+          throw new Error("Invalid object separator");
+        }
+      }
+      return `{\n${lines.join(",\n")}\n${pad(depth)}}`;
+    }
+
+    if (token === "[") {
+      if (tokens[index] === "]") {
+        index += 1;
+        return "[]";
+      }
+      const lines: string[] = [];
+      while (true) {
+        lines.push(`${pad(depth + 1)}${parseValue(depth + 1)}`);
+        const separator = tokens[index];
+        index += 1;
+        if (separator === "]") break;
+        if (separator !== ",") {
+          throw new Error("Invalid array separator");
+        }
+      }
+      return `[\n${lines.join(",\n")}\n${pad(depth)}]`;
+    }
+
+    return token;
+  };
+
+  const output = parseValue(0);
+  if (index !== tokens.length) throw new Error("Trailing JSON tokens");
+  return output;
+}
+
+/** Strip all insignificant whitespace while preserving raw JSON tokens. */
+export function minifyJson(input: string): string {
+  return tokenizeJson(input).join("");
 }
 
 /*
