@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dictionaries } from "../src/i18n/config";
+import { dictionaries, type LocaleCode } from "../src/i18n/config";
 
 type StudentToolKey =
   "percentage" | "marksCalculator" | "attendanceCalculator" | "cgpaCalculator";
@@ -43,6 +43,22 @@ describe("student calculator content depth", () => {
           `${locale} ${entry.key} section "${heading}"`,
         ).toBeDefined();
         expect(section?.items?.length ?? 0).toBeGreaterThanOrEqual(4);
+      }
+    }
+  });
+
+  it("keeps the same worked-example depth in every added locale", () => {
+    for (const locale of Object.keys(dictionaries) as LocaleCode[]) {
+      for (const entry of EXPECTED_SECTIONS) {
+        const tool = dictionaries[locale].tools[entry.key];
+        expect(
+          tool.sections.length,
+          `${locale} ${entry.key} section count`,
+        ).toBeGreaterThanOrEqual(6);
+        expect(
+          tool.sections.some((section) => (section.items?.length ?? 0) >= 4),
+          `${locale} ${entry.key} needs worked-example list items`,
+        ).toBe(true);
       }
     }
   });

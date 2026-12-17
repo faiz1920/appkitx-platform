@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { locales, type LocaleCode } from "../src/i18n/config";
+import { INFO_CONTENT } from "../src/i18n/info-content";
 import {
   CONTACT_EMAIL,
   INFO_COPY,
@@ -7,7 +9,7 @@ import {
   type InfoPageKey,
 } from "../src/lib/editorial";
 
-const LOCALES = ["en", "es"] as const;
+const LOCALES = Object.keys(locales) as LocaleCode[];
 const INFO_KEYS = Object.keys(INFO_PAGE_PATHS) as InfoPageKey[];
 
 const INFO_PAGES = LOCALES.flatMap((locale) =>
@@ -29,7 +31,7 @@ const readJsonLd = async (page: Page): Promise<Record<string, unknown>[]> => {
   return documents;
 };
 
-test("information pages are indexable, canonical, and breadcrumb-linked in both locales", async ({
+test("information pages are indexable, canonical, and breadcrumb-linked in every locale", async ({
   page,
 }) => {
   for (const item of INFO_PAGES) {
@@ -43,10 +45,14 @@ test("information pages are indexable, canonical, and breadcrumb-linked in both 
       "href",
       `https://appkitx.com${item.route}`,
     );
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-      "content",
-      /.{50,}/,
-    );
+    const description =
+      (await page
+        .locator('meta[name="description"]')
+        .getAttribute("content")) ?? "";
+    expect(
+      description.trim().length,
+      `${item.route} meta description length`,
+    ).toBeGreaterThanOrEqual(item.locale === "zh" ? 20 : 50);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute(
       "content",
@@ -99,6 +105,11 @@ test("legal pages are final, identify India/Lucknow, and keep Spanish translatio
         await expect(
           page.getByText(/Traducción al español provisional/i).first(),
         ).toBeVisible();
+      } else if (locale !== "en") {
+        const note = INFO_CONTENT[locale]?.note;
+        expect(typeof note, `${locale}/${key} translation note`).toBe("string");
+        expect(note?.trim().length ?? 0).toBeGreaterThan(0);
+        await expect(page.getByRole("note")).toContainText(note ?? "");
       }
     }
   }
@@ -146,15 +157,28 @@ test("legal pages are final, identify India/Lucknow, and keep Spanish translatio
 
   for (const locale of LOCALES) {
     await page.goto(infoPageHref("affiliateDisclosure", locale));
-    await expect(
-      page
-        .getByText(
-          locale === "es"
-            ? /no participa actualmente en ningún programa de afiliados/i
-            : /does not currently participate in any affiliate program/i,
-        )
-        .first(),
-    ).toBeVisible();
+    if (locale === "es") {
+      await expect(
+        page
+          .getByText(
+            /no participa actualmente en ningún programa de afiliados/i,
+          )
+          .first(),
+      ).toBeVisible();
+    } else if (locale === "en") {
+      await expect(
+        page
+          .getByText(/does not currently participate in any affiliate program/i)
+          .first(),
+      ).toBeVisible();
+    } else {
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        INFO_COPY[locale].pageLabels.affiliateDisclosure,
+      );
+      await expect(page.getByRole("note")).toContainText(
+        INFO_CONTENT[locale]?.note ?? "",
+      );
+    }
     await expect(page.getByText(/As an Amazon Associate/i)).toHaveCount(0);
     await expect(page.locator('a[href*="amazon."]')).toHaveCount(0);
   }
@@ -170,7 +194,7 @@ test("no public AppKitX page mentions Nexverra or exposes the PC Builder", async
   }
 });
 
-test("privacy pages desktop visual proof in both locales", async ({ page }) => {
+test("privacy pages desktop visual proof in every locale", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   for (const locale of LOCALES) {
     await page.goto(infoPageHref("privacy", locale));
@@ -181,7 +205,7 @@ test("privacy pages desktop visual proof in both locales", async ({ page }) => {
   }
 });
 
-test("information pages remain readable at 320px without overflow in both locales", async ({
+test("information pages remain readable at 320px without overflow in every locale", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 700 });

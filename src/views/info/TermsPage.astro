@@ -1,6 +1,7 @@
 ---
 import InfoPageLayout from "../../layouts/InfoPageLayout.astro";
 import { defaultLocale, type LocaleCode } from "../../i18n/config";
+import { INFO_CONTENT } from "../../i18n/info-content";
 import {
   CONTACT_EMAIL,
   GOVERNING_COURTS,
@@ -17,10 +18,11 @@ interface Props {
 const { locale = defaultLocale } = Astro.props;
 const copy = INFO_COPY[locale];
 const isEs = locale === "es";
+const generated = INFO_CONTENT[locale]?.pages.terms;
 
 const translationNote = isEs
   ? "Traducción al español provisional. La versión inglesa es la versión de referencia y prevalece en caso de discrepancia."
-  : undefined;
+  : INFO_CONTENT[locale]?.note;
 ---
 
 <InfoPageLayout
@@ -29,7 +31,8 @@ const translationNote = isEs
   description={
     isEs
       ? "Términos aplicables al sitio web de AppKitX, sus herramientas gratuitas y sus guías de hardware."
-      : "The terms that apply to the AppKitX website, its free tools, and its PC hardware guides."
+      : (generated?.description ??
+        "The terms that apply to the AppKitX website, its free tools, and its PC hardware guides.")
   }
   current="terms"
   lastUpdated={LEGAL_LAST_UPDATED}
@@ -210,6 +213,8 @@ const translationNote = isEs
         </li>
       </ul>
     </>
+  ) : generated ? (
+    <Fragment set:html={generated.bodyHtml} />
   ) : (
     <>
       <p>

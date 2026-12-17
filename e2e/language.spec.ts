@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { locales } from "../src/i18n/config";
+import { getDictionary, locales } from "../src/i18n/config";
+import { localizedHref } from "../src/i18n/routing";
 import { PREFERENCE_STORAGE_KEY } from "../src/i18n/preferences";
 
 /*
@@ -220,7 +221,7 @@ test("a stored choice keeps canonical non-root URLs in both directions", async (
 test("invalid stored choices are ignored and cleaned up", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(
-    (key) => window.localStorage.setItem(key, "fr"),
+    (key) => window.localStorage.setItem(key, "de"),
     PREFERENCE_STORAGE_KEY,
   );
   await page.goto("/");
@@ -275,6 +276,30 @@ test.describe("with a French browser and no stored choice", () => {
       "Free tools for everyday work.",
     );
   });
+});
+
+test("added locales render their language and direction attributes", async ({
+  page,
+}) => {
+  const cases = [
+    { locale: "fr", dir: "ltr" },
+    { locale: "zh", dir: "ltr" },
+    { locale: "hi", dir: "ltr" },
+    { locale: "ar", dir: "rtl" },
+    { locale: "ur", dir: "rtl" },
+  ] as const;
+
+  for (const item of cases) {
+    await page.goto(localizedHref("/", item.locale));
+    await expect(page.locator("html")).toHaveAttribute(
+      "lang",
+      locales[item.locale].hreflang,
+    );
+    await expect(page.locator("html")).toHaveAttribute("dir", item.dir);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      getDictionary(item.locale).home.heroTitle,
+    );
+  }
 });
 
 test.describe("without JavaScript", () => {

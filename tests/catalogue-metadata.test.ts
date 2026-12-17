@@ -14,6 +14,104 @@ const LOCALE_CODES = Object.keys(dictionaries) as Array<
 >;
 
 /*
+ * Category-page vocabulary per locale: proves the translated copy still
+ * describes the actual tool families on each published category page.
+ */
+const CATEGORY_TERMS: Record<
+  string,
+  {
+    calculators: RegExp[];
+    converters: RegExp[];
+    dateTime: RegExp[];
+  }
+> = {
+  en: {
+    calculators: [
+      /loans?/i,
+      /interest/i,
+      /compound interest|investment growth/i,
+      /savings goals?|monthly savings/i,
+      /retirement/i,
+      /scientific|degrees|radians/i,
+    ],
+    converters: [/area/i, /volume/i, /speed/i],
+    dateTime: [/time zones?|UTC offsets?/i, /age/i, /dates?/i],
+  },
+  es: {
+    calculators: [
+      /préstamos?/i,
+      /intereses/i,
+      /interés compuesto|crecimiento de una inversión/i,
+      /objetivos? de ahorro|ahorro mensual/i,
+      /jubilación|retiro/i,
+      /científic|grados|radianes/i,
+    ],
+    converters: [/superficie/i, /volumen/i, /velocidad/i],
+    dateTime: [/zonas? horarias?|desfases? UTC/i, /edad/i, /fechas?/i],
+  },
+  fr: {
+    calculators: [
+      /prêts?/i,
+      /intérêts/i,
+      /intérêts? composés?|croissance des investissements/i,
+      /objectifs? d'épargne|épargne mensuelle/i,
+      /retraite/i,
+      /scientifiques?|degrés|radians/i,
+    ],
+    converters: [/surface/i, /volume/i, /vitesse/i],
+    dateTime: [/fuseaux horaires?|décalages? UTC/i, /âge/i, /dates?/i],
+  },
+  zh: {
+    calculators: [
+      /贷款/,
+      /利息/,
+      /复利|投资增长/,
+      /储蓄目标|每月储蓄/,
+      /退休/,
+      /科学|度|弧度/,
+    ],
+    converters: [/面积/, /体积/, /速度/],
+    dateTime: [/时区|UTC/, /年龄/, /日期/],
+  },
+  hi: {
+    calculators: [
+      /ऋण|लोन/,
+      /ब्याज/,
+      /चक्रवृद्धि ब्याज|निवेश वृद्धि/,
+      /बचत लक्ष्य|मासिक बचत/,
+      /सेवानिवृत्ति/,
+      /वैज्ञानिक|डिग्री|रेडियन/,
+    ],
+    converters: [/क्षेत्र/, /आयतन/, /गति/],
+    dateTime: [/समय क्षेत्र|UTC/, /आयु/, /तिथि|तारीख/],
+  },
+  ar: {
+    calculators: [
+      /القروض|قرض/,
+      /الفائدة/,
+      /الفائدة المركبة|نمو الاستثمار/,
+      /أهداف الادخار|الادخار الشهري/,
+      /التقاعد/,
+      /العلمية|الدرجات|الراديان/,
+    ],
+    converters: [/المساحة/, /الحجم/, /السرعة/],
+    dateTime: [/المناطق الزمنية|UTC/, /العمر|عمرك/, /التاريخ|التواريخ/],
+  },
+  ur: {
+    calculators: [
+      /قرض|قرضے/,
+      /سود|انٹرسٹ/,
+      /مرکب سود|سرمایہ کاری میں اضافہ/,
+      /بچت کا ہدف|بچت کے اہداف|ماہانہ بچت/,
+      /ریٹائرمنٹ/,
+      /سائنسی|ڈگری|ریڈین/,
+    ],
+    converters: [/رقبہ/, /حجم/, /رفتار/],
+    dateTime: [/ٹائم زون|UTC/, /عمر/, /تاریخ|تاریخیں/],
+  },
+};
+
+/*
  * Catalogue contract: the tool registry, category derivation, and bilingual
  * metadata describe the same published catalogue. Expected values come from
  * those registries; only the confirmed route baseline is pinned so an
@@ -33,7 +131,7 @@ describe("published catalogue", () => {
     expect(new Set(members.map((tool) => tool.href)).size).toBe(tools.length);
   });
 
-  it("derives the confirmed 102 indexable routes", () => {
+  it("derives the confirmed 357 indexable routes across seven locales", () => {
     const localeLess =
       1 + // homepage
       tools.length +
@@ -45,7 +143,7 @@ describe("published catalogue", () => {
 
     expect(paths).toHaveLength(localeLess);
     expect(new Set(paths).size).toBe(paths.length);
-    expect(localeLess * LOCALE_CODES.length).toBe(102);
+    expect(localeLess * LOCALE_CODES.length).toBe(357);
   });
 });
 
@@ -62,7 +160,7 @@ describe("tool metadata", () => {
         expect(
           strings.metaDescription.trim().length,
           `${tool.href} meta description`,
-        ).toBeGreaterThan(40);
+        ).toBeGreaterThan(locale === "zh" ? 30 : 40);
         expect(
           strings.cardDescription.trim().length,
           `${tool.href} card description`,
@@ -108,7 +206,9 @@ describe("category metadata", () => {
           page.title.toLowerCase(),
           `${category} title must name the category`,
         ).toContain(strings.name.toLowerCase());
-        expect(page.metaDescription.trim().length).toBeGreaterThan(40);
+        expect(page.metaDescription.trim().length).toBeGreaterThan(
+          locale === "zh" ? 30 : 40,
+        );
         expect(page.intro.length).toBeGreaterThan(0);
         return page;
       });
@@ -124,26 +224,9 @@ describe("category metadata", () => {
       if (page === undefined) throw new Error("Calculators page copy");
 
       const copy = [page.metaDescription, ...page.intro].join(" ");
-      expect(copy).toMatch(locale === "es" ? /préstamos?/i : /loans?/i);
-      expect(copy).toMatch(locale === "es" ? /intereses/i : /interest/i);
-      expect(copy).toMatch(
-        locale === "es"
-          ? /interés compuesto|crecimiento de una inversión/i
-          : /compound interest|investment growth/i,
-      );
-      expect(copy).toMatch(
-        locale === "es"
-          ? /objetivos? de ahorro|ahorro mensual/i
-          : /savings goals?|monthly savings/i,
-      );
-      expect(copy).toMatch(
-        locale === "es" ? /jubilación|retiro/i : /retirement/i,
-      );
-      expect(copy).toMatch(
-        locale === "es"
-          ? /científic|grados|radianes/i
-          : /scientific|degrees|radians/i,
-      );
+      for (const pattern of CATEGORY_TERMS[locale]?.calculators ?? []) {
+        expect(copy, `${locale} Calculators copy ${pattern}`).toMatch(pattern);
+      }
     });
 
     it(`describes unit and speed conversions on the Converters page in ${locale}`, () => {
@@ -151,9 +234,9 @@ describe("category metadata", () => {
       if (page === undefined) throw new Error("Converters page copy");
 
       const copy = [page.metaDescription, ...page.intro].join(" ");
-      expect(copy).toMatch(locale === "es" ? /superficie/i : /area/i);
-      expect(copy).toMatch(locale === "es" ? /volumen/i : /volume/i);
-      expect(copy).toMatch(locale === "es" ? /velocidad/i : /speed/i);
+      for (const pattern of CATEGORY_TERMS[locale]?.converters ?? []) {
+        expect(copy, `${locale} Converters copy ${pattern}`).toMatch(pattern);
+      }
     });
 
     it(`describes the time zone converter on the Date & time page in ${locale}`, () => {
@@ -161,13 +244,9 @@ describe("category metadata", () => {
       if (page === undefined) throw new Error("Date & time page copy");
 
       const copy = [page.metaDescription, ...page.intro].join(" ");
-      expect(copy).toMatch(
-        locale === "es"
-          ? /zonas? horarias?|desfases? UTC/i
-          : /time zones?|UTC offsets?/i,
-      );
-      expect(copy).toMatch(locale === "es" ? /edad/i : /age/i);
-      expect(copy).toMatch(locale === "es" ? /fechas?/i : /dates?/i);
+      for (const pattern of CATEGORY_TERMS[locale]?.dateTime ?? []) {
+        expect(copy, `${locale} Date & time copy ${pattern}`).toMatch(pattern);
+      }
     });
   }
 });

@@ -159,6 +159,7 @@ const jsonLd = [
 
 <script>
   import {
+    isToolEventLocale,
     sendToolEvent,
     toolSlugFromPath,
     type ToolEventContext,
@@ -167,7 +168,8 @@ const jsonLd = [
   const root = document.querySelector<HTMLElement>("[data-tool-root]");
   const slug = root?.dataset.toolSlug;
   const category = root?.dataset.toolCategory;
-  const locale = root?.dataset.toolLocale === "es" ? "es" : "en";
+  const rawLocale = root?.dataset.toolLocale ?? "";
+  const locale = isToolEventLocale(rawLocale) ? rawLocale : "en";
 
   if (root && slug && category) {
     const context: ToolEventContext = {

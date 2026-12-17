@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { locales, type LocaleCode } from "../src/i18n/config";
 import {
   GUIDE_CATEGORIES,
   GUIDE_SLUGS,
@@ -11,10 +12,10 @@ import { publishedCategoryPaths } from "../src/lib/categories";
 import { tools } from "../src/lib/tools";
 
 const GUIDE_DIR = "src/content/guides";
-const LOCALES = ["en", "es"] as const;
+const LOCALES = Object.keys(locales) as LocaleCode[];
 
 interface ParsedGuide {
-  lang: (typeof LOCALES)[number];
+  lang: LocaleCode;
   slug: string;
   body: string;
   title: string;
@@ -26,7 +27,7 @@ interface ParsedGuide {
   referenceUrls: string[];
 }
 
-function parseGuide(lang: (typeof LOCALES)[number], file: string): ParsedGuide {
+function parseGuide(lang: LocaleCode, file: string): ParsedGuide {
   const text = readFileSync(join(GUIDE_DIR, lang, file), "utf8");
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   if (!match) {
@@ -61,23 +62,22 @@ function parseGuide(lang: (typeof LOCALES)[number], file: string): ParsedGuide {
   };
 }
 
-const guidesByLocale = {
-  en: readdirSync(join(GUIDE_DIR, "en"))
-    .filter((file) => file.endsWith(".md"))
-    .sort()
-    .map((file) => parseGuide("en", file)),
-  es: readdirSync(join(GUIDE_DIR, "es"))
-    .filter((file) => file.endsWith(".md"))
-    .sort()
-    .map((file) => parseGuide("es", file)),
-};
+const guidesByLocale = Object.fromEntries(
+  LOCALES.map((lang) => [
+    lang,
+    readdirSync(join(GUIDE_DIR, lang))
+      .filter((file) => file.endsWith(".md"))
+      .sort()
+      .map((file) => parseGuide(lang, file)),
+  ]),
+) as Record<LocaleCode, ParsedGuide[]>;
 
-const allGuides = [...guidesByLocale.en, ...guidesByLocale.es];
+const allGuides = LOCALES.flatMap((lang) => guidesByLocale[lang]);
 
-function allowedInternalPaths(lang: (typeof LOCALES)[number]): Set<string> {
-  const prefix = lang === "en" ? "" : "/es";
+function allowedInternalPaths(lang: LocaleCode): Set<string> {
+  const prefix = lang === "en" ? "" : `/${lang}`;
   return new Set([
-    prefix === "" ? "/" : "/es",
+    prefix === "" ? "/" : prefix,
     `${prefix}/guides`,
     ...Object.values(INFO_PAGE_PATHS).map((path) => `${prefix}${path}`),
     ...tools.map((tool) => `${prefix}${tool.href}`),
@@ -86,16 +86,15 @@ function allowedInternalPaths(lang: (typeof LOCALES)[number]): Set<string> {
   ]);
 }
 
-describe("bilingual editorial guide library", () => {
-  it("pairs every guide across English and Spanish", () => {
-    expect(guidesByLocale.en).toHaveLength(10);
-    expect(guidesByLocale.es).toHaveLength(10);
-    expect(guidesByLocale.en.map((guide) => guide.slug).sort()).toEqual(
-      [...GUIDE_SLUGS].sort(),
-    );
-    expect(guidesByLocale.es.map((guide) => guide.slug).sort()).toEqual(
-      [...GUIDE_SLUGS].sort(),
-    );
+describe("localized editorial guide library", () => {
+  it("pairs every guide across every registered locale", () => {
+    for (const locale of LOCALES) {
+      expect(guidesByLocale[locale]).toHaveLength(10);
+      expect(
+        guidesByLocale[locale].map((guide) => guide.slug).sort(),
+        locale,
+      ).toEqual([...GUIDE_SLUGS].sort());
+    }
   });
 
   it("has unique titles within each locale", () => {
@@ -105,16 +104,18 @@ describe("bilingual editorial guide library", () => {
     }
   });
 
-  it("has complete, valid frontmatter in both languages", () => {
+  it("has complete, valid frontmatter in every language", () => {
     for (const guide of allGuides) {
       expect(guide.slug, `${guide.lang}/${guide.slug} slug`).not.toBe("");
       expect(GUIDE_SLUGS, `${guide.lang}/${guide.slug} known slug`).toContain(
         guide.slug,
       );
+      const minTitle = guide.lang === "zh" ? 4 : 10;
+      const minDescription = guide.lang === "zh" ? 20 : 50;
       expect(
         guide.title.length,
         `${guide.lang}/${guide.slug} title`,
-      ).toBeGreaterThanOrEqual(10);
+      ).toBeGreaterThanOrEqual(minTitle);
       expect(
         guide.title.length,
         `${guide.lang}/${guide.slug} title`,
@@ -122,7 +123,7 @@ describe("bilingual editorial guide library", () => {
       expect(
         guide.description.length,
         `${guide.lang}/${guide.slug} description`,
-      ).toBeGreaterThanOrEqual(50);
+      ).toBeGreaterThanOrEqual(minDescription);
       expect(
         guide.description.length,
         `${guide.lang}/${guide.slug} description`,
@@ -152,13 +153,18 @@ describe("bilingual editorial guide library", () => {
     }
   });
 
-  it("contains substantial article bodies in both languages", () => {
+  it("contains substantial article bodies in every language", () => {
     for (const guide of allGuides) {
-      const words = guide.body
+      const text = guide.body
         .replace(/```[\s\S]*?```/g, " ")
-        .replace(/[#>*_`[\]()|-]/g, " ")
-        .split(/\s+/)
-        .filter((word) => /[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ]/.test(word)).length;
+        .replace(/[#>*_`[\]()|-]/g, " ");
+      const segmenter = new Intl.Segmenter(
+        guide.lang === "zh" ? "zh-CN" : guide.lang,
+        { granularity: "word" },
+      );
+      const words = [...segmenter.segment(text)].filter(
+        (part) => part.isWordLike && /\p{L}/u.test(part.segment),
+      ).length;
       expect(
         words,
         `${guide.lang}/${guide.slug} word count`,

@@ -64,6 +64,21 @@ describe("editorial dates", () => {
     expect(formatEditorialDate(new Date("2026-11-01T00:00:00Z"), "es")).toBe(
       "1 de noviembre de 2026",
     );
+    expect(formatEditorialDate(new Date("2026-11-01T00:00:00Z"), "fr")).toBe(
+      "1 novembre 2026",
+    );
+    expect(formatEditorialDate(new Date("2026-11-01T00:00:00Z"), "zh")).toBe(
+      "2026年11月1日",
+    );
+    expect(formatEditorialDate(new Date("2026-11-01T00:00:00Z"), "hi")).toBe(
+      "1 नवंबर 2026",
+    );
+    expect(formatEditorialDate(new Date("2026-11-01T00:00:00Z"), "ar")).toBe(
+      "1 نوفمبر 2026",
+    );
+    expect(formatEditorialDate(new Date("2026-11-01T00:00:00Z"), "ur")).toBe(
+      "1 نومبر، 2026",
+    );
   });
 });
 
