@@ -3,7 +3,6 @@ import {
   CONTACT_EMAIL,
   INFO_COPY,
   INFO_PAGE_PATHS,
-  INTENDED_JURISDICTION,
   infoPageHref,
   type InfoPageKey,
 } from "../src/lib/editorial";
@@ -78,7 +77,7 @@ test("contact page shows the approved address in both locales", async ({
   }
 });
 
-test("legal drafts identify the review requirement, India, and translation provenance", async ({
+test("legal pages are final, identify India/Lucknow, and keep Spanish translation provenance", async ({
   page,
 }) => {
   for (const locale of LOCALES) {
@@ -86,16 +85,16 @@ test("legal drafts identify the review requirement, India, and translation prove
       await page.goto(infoPageHref(key, locale));
       await expect(
         page.getByText(
-          locale === "es"
-            ? /Borrador para revisión del propietario y legal/i
-            : /Draft for owner and legal review/i,
+          /Draft for owner and legal review|Borrador para revisión del propietario y legal/i,
         ),
-        `${locale}/${key} must show the draft notice`,
-      ).toBeVisible();
+        `${locale}/${key} must not show a draft notice`,
+      ).toHaveCount(0);
       await expect(
-        page.getByText(INTENDED_JURISDICTION).first(),
-        `${locale}/${key} must mention the intended jurisdiction`,
-      ).toBeVisible();
+        page.getByText(
+          /not yet legally registered|todavía no está legalmente registrada/i,
+        ),
+        `${locale}/${key} must not show draft registration language`,
+      ).toHaveCount(0);
       if (locale === "es") {
         await expect(
           page.getByText(/Traducción al español provisional/i).first(),
@@ -105,12 +104,23 @@ test("legal drafts identify the review requirement, India, and translation prove
   }
 
   await page.goto(infoPageHref("privacy", "en"));
+  await expect(
+    page.getByText(/What you type into the tools never leaves your browser/i),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Lucknow, Uttar Pradesh, India/i).first(),
+  ).toBeVisible();
   await expect(page.getByText(/appkitx\.locale/).first()).toBeVisible();
   await expect(page.getByText(/__csp-report/).first()).toBeVisible();
   await expect(page.getByText(/Cloudflare/).first()).toBeVisible();
   await expect(page.getByText(/Google Search Console/).first()).toBeVisible();
 
   await page.goto(infoPageHref("privacy", "es"));
+  await expect(
+    page.getByText(
+      /Los datos que escribes en las herramientas nunca salen de tu navegador/i,
+    ),
+  ).toBeVisible();
   await expect(page.getByText(/appkitx\.locale/).first()).toBeVisible();
   await expect(page.getByText(/__csp-report/).first()).toBeVisible();
   await expect(page.getByText(/Cloudflare/).first()).toBeVisible();
@@ -119,13 +129,19 @@ test("legal drafts identify the review requirement, India, and translation prove
   await page.goto(infoPageHref("terms", "en"));
   await expect(page.getByText(/Governing law and jurisdiction/i)).toBeVisible();
   await expect(
-    page.getByText(/not yet legally registered/i).first(),
+    page.getByText(/governed by the laws of India/i).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/courts located in Lucknow, Uttar Pradesh, India/i).first(),
   ).toBeVisible();
 
   await page.goto(infoPageHref("terms", "es"));
   await expect(page.getByText(/Ley aplicable y jurisdicción/i)).toBeVisible();
   await expect(
-    page.getByText(/todavía no está legalmente registrada/i).first(),
+    page.getByText(/se rigen por las leyes de India/i).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/tribunales de Lucknow, Uttar Pradesh, India/i).first(),
   ).toBeVisible();
 
   for (const locale of LOCALES) {

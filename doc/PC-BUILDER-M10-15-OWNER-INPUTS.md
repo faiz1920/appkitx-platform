@@ -240,3 +240,17 @@ Gate A is passed and Gate B is explicitly authorized.
 | RI-6 | Accessibility audit                                | Open      |             |            | Automated checks added in M10.15.2; manual assistive-technology pass still open                                                |
 | RI-7 | Search Console transition                          | Complete  | Owner       | 2026-10-29 | Domain property verified; primary and backup owners set; sitemap submitted                                                     |
 | RI-8 | Release approval for remaining gated functionality | Open      |             |            | Editorial site deployed 2026-11-03; Amazon integration, affiliate links, pricing providers, and public PC Builder not approved |
+
+## Addendum — legal pages finalized by owner self-review (2026-12-17)
+
+The owner confirmed the remaining decisions and directed the public legal pages to be finalized without engaging independent legal counsel:
+
+- **Operating entity (OD-2):** AppKitX remains an independent, unregistered brand operated by its owner in Lucknow, Uttar Pradesh, India. No registered company name, address, or registration number is claimed.
+- **Governing law and jurisdiction (OD-3):** Laws of India; courts located in Lucknow, Uttar Pradesh, India, without prejudice to mandatory consumer rights.
+- **Review record:** Owner self-review completed for the purposes of publication; **no lawyer or independent legal counsel review is recorded** and none is claimed.
+- **Contact mailbox (OD-1):** `appkitx@gmail.com` remains the published address.
+- **Analytics/data facts:** The Privacy Policy was aligned with the current code and documented configuration: Cloudflare Web Analytics/RUM at the edge (automatic setup, EU visitor data excluded), Google Analytics 4 loaded only after analytics consent is granted, and CSP reports written to Cloudflare Analytics Engine (`appkitx_csp_reports`, up to 90-day retention). Retention wording is conservative where provider configuration controls the period.
+- **Affiliates (OD-8):** No affiliate program or affiliate links are active.
+- **Spanish:** No Spanish legal/translation review is recorded; Spanish legal pages remain provisionally translated with the English-page-precedence caveat.
+
+Visible `Draft for owner and legal review` notices and the draft-registration paragraphs were removed from Privacy, Terms, and Affiliate Disclosure, and the About page was updated to match. The prior RI-1, RI-2, and RI-3 entries remain a record of the earlier open state; publication proceeds on owner self-review, not on independent legal advice.

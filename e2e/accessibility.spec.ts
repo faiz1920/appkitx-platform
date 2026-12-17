@@ -327,7 +327,7 @@ test("representative text pairings meet WCAG AA contrast", async ({ page }) => {
     4.5,
   );
 
-  await page.goto(infoPageHref("privacy", "en"));
+  await page.goto(infoPageHref("privacy", "es"));
   expect(await contrast("[role='note']")).toBeGreaterThanOrEqual(4.5);
   expect(await contrast("aside nav a")).toBeGreaterThanOrEqual(4.5);
 });

@@ -308,3 +308,16 @@ details, qualified counsel records a review, the Spanish legal text is reviewed,
 and release approval is given. A Gate A pass would authorize preparing an
 Amazon.in Associates application; it would not authorize API access, live
 integration, affiliate links, or a public PC Builder release.
+
+## Addendum — owner self-review and publication (2026-12-17)
+
+On 2026-12-17 the owner supplied the remaining decisions and directed the legal pages to be finalized:
+
+- AppKitX is an independent, unregistered brand operated by its owner in Lucknow, Uttar Pradesh, India; no registered entity, address, or registration number is claimed.
+- Governing law: India; jurisdiction: courts located in Lucknow, Uttar Pradesh, India, without prejudice to mandatory consumer rights.
+- Contact remains `appkitx@gmail.com`; no affiliate program or links are active.
+- Google Analytics 4 loads only after analytics consent is granted. Cloudflare RUM/EU-exclusion and CSP report collection were retained with conservative retention wording; CSP reports use the documented `appkitx_csp_reports` Analytics Engine dataset (up to 90 days).
+- **Review status:** owner self-review only. No independent lawyer or legal counsel review is recorded, and none is claimed.
+- Spanish legal pages remain provisional translations pending a separate Spanish review.
+
+The draft review notices and draft-registration wording were removed from Privacy, Terms, and Affiliate Disclosure, and the About page was updated to match. The findings and risk items in the original register remain for future counsel review; owner self-review does not close them as legal conclusions.

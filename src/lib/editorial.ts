@@ -27,17 +27,20 @@ export const AFFILIATE_DISCLOSURE_PATH = "/affiliate-disclosure";
  */
 export const CONTACT_EMAIL = "appkitx@gmail.com";
 
-/** Date shown on legal drafts; update when owner/legal review lands. */
-export const LEGAL_LAST_UPDATED = "2026-11-01";
+/** Date shown on the legal pages; update when their wording changes. */
+export const LEGAL_LAST_UPDATED = "2026-12-17";
 
-/** Date shown on the privacy draft after factual corrections. */
-export const PRIVACY_LAST_UPDATED = "2026-11-23";
+/** Date shown on the privacy policy after factual or wording updates. */
+export const PRIVACY_LAST_UPDATED = "2026-12-17";
 
 /** Date shown on company pages. */
 export const COMPANY_LAST_UPDATED = "2026-11-01";
 
-/** Intended jurisdiction confirmed by the owner; not a legal conclusion. */
-export const INTENDED_JURISDICTION = "India";
+/** Governing jurisdiction stated on the legal pages (owner decision). */
+export const GOVERNING_JURISDICTION = "India";
+
+/** Courts named in the terms' jurisdiction clause (owner decision). */
+export const GOVERNING_COURTS = "Lucknow, Uttar Pradesh, India";
 
 /**
  * Guide categories. The enum key is stable across locales; the visible label

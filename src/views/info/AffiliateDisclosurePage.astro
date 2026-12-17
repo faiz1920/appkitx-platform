@@ -5,7 +5,6 @@ import { defaultLocale, type LocaleCode } from "../../i18n/config";
 import {
   CONTACT_EMAIL,
   INFO_COPY,
-  INTENDED_JURISDICTION,
   LEGAL_LAST_UPDATED,
   infoPageHref,
 } from "../../lib/editorial";
@@ -18,12 +17,8 @@ const { locale = defaultLocale } = Astro.props;
 const copy = INFO_COPY[locale];
 const isEs = locale === "es";
 
-const reviewNotice = isEs
-  ? `Borrador para revisión del propietario y legal. Jurisdicción prevista: ${INTENDED_JURISDICTION}. Esta es una divulgación general de uso futuro, no una afirmación de que AppKitX participe hoy en algún programa de afiliados. Debe revisarse antes de publicar cualquier enlace de afiliado.`
-  : `Draft for owner and legal review. Intended jurisdiction: ${INTENDED_JURISDICTION}. This is a general future-use disclosure, not a statement that AppKitX participates in any affiliate program today. It must be reviewed before any affiliate link is published.`;
-
 const translationNote = isEs
-  ? "Traducción al español provisional. La versión inglesa es el borrador de referencia y prevalece hasta que ambas versiones hayan sido revisadas legalmente."
+  ? "Traducción al español provisional. La versión inglesa es la versión de referencia y prevalece en caso de discrepancia."
   : undefined;
 ---
 
@@ -32,12 +27,11 @@ const translationNote = isEs
   title={copy.pageLabels.affiliateDisclosure}
   description={
     isEs
-      ? "Divulgación de afiliados de uso futuro de AppKitX: hoy no hay ningún programa de afiliados activo y cualquier enlace con comisión se divulgará claramente."
-      : "AppKitX's future-use affiliate disclosure: no affiliate program is active today, and any future commission link will be disclosed clearly."
+      ? "Divulgación de afiliados de AppKitX: hoy no hay ningún programa de afiliados activo y cualquier enlace con comisión se divulgará claramente."
+      : "AppKitX's affiliate disclosure: no affiliate program is active today, and any future commission link will be disclosed clearly."
   }
   current="affiliateDisclosure"
   lastUpdated={LEGAL_LAST_UPDATED}
-  reviewNotice={reviewNotice}
   translationNote={translationNote}
 >
   <AffiliateDisclosure variant="full" locale={locale} />
@@ -103,9 +97,9 @@ const translationNote = isEs
       <h2>Qué no es esta página</h2>
       <p>
         Esta página no afirma que AppKitX participe en el programa de afiliados
-        de ningún vendedor ni que sea parte de un acuerdo de afiliación. Es una
-        divulgación general de uso futuro preparada antes de que exista tal
-        relación.
+        de ningún vendedor ni que sea parte de un acuerdo de afiliación.
+        Describe la situación actual sin afiliados y cómo se divulgaría
+        cualquier relación futura.
       </p>
 
       <h2>Preguntas</h2>
@@ -191,9 +185,9 @@ const translationNote = isEs
       <h2>What this page is not</h2>
       <p>
         This page is not a claim that AppKitX participates in any retailer's
-        affiliate program or is a party to any affiliate agreement. It is a
-        general future-use disclosure prepared before any such relationship
-        exists.
+        affiliate program or is a party to any affiliate agreement. It describes
+        the current no-affiliate status and how any future relationship would be
+        disclosed.
       </p>
 
       <h2>Questions</h2>

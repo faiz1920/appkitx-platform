@@ -21,9 +21,7 @@ interface Props {
   description: string;
   current: InfoPageKey;
   lastUpdated: string;
-  /** Owner/legal review notice. Rendered as a status panel, not body copy. */
-  reviewNotice?: string;
-  /** Translation provenance note, e.g. the Spanish legal draft caveat. */
+  /** Translation provenance note, e.g. the Spanish provisional caveat. */
   translationNote?: string;
 }
 
@@ -33,7 +31,6 @@ const {
   description,
   current,
   lastUpdated,
-  reviewNotice,
   translationNote,
 } = Astro.props;
 
@@ -82,14 +79,6 @@ const jsonLd = [
 
     <div class="mx-auto grid max-w-(--layout-container) gap-12 px-6 py-10 md:py-12 lg:grid-cols-[minmax(0,var(--layout-prose))_240px] lg:justify-center">
       <div>
-        {reviewNotice && (
-          <div
-            class="mb-8 rounded-lg border border-border-subtle bg-warning-subtle p-4 text-small text-warning"
-            role="note"
-          >
-            {reviewNotice}
-          </div>
-        )}
         {translationNote && (
           <div
             class="mb-8 rounded-lg border border-border-subtle bg-surface-subtle p-4 text-small text-text-secondary"
