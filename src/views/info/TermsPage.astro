@@ -3,8 +3,9 @@ import InfoPageLayout from "../../layouts/InfoPageLayout.astro";
 import { defaultLocale, type LocaleCode } from "../../i18n/config";
 import {
   CONTACT_EMAIL,
+  GOVERNING_COURTS,
+  GOVERNING_JURISDICTION,
   INFO_COPY,
-  INTENDED_JURISDICTION,
   LEGAL_LAST_UPDATED,
   infoPageHref,
 } from "../../lib/editorial";
@@ -17,12 +18,8 @@ const { locale = defaultLocale } = Astro.props;
 const copy = INFO_COPY[locale];
 const isEs = locale === "es";
 
-const reviewNotice = isEs
-  ? `Borrador para revisión del propietario y legal. Jurisdicción prevista: ${INTENDED_JURISDICTION}. AppKitX todavía no está legalmente registrada. La entidad legal, la ley aplicable y la jurisdicción definitivas deben confirmarse antes de publicar.`
-  : `Draft for owner and legal review. Intended jurisdiction: ${INTENDED_JURISDICTION}. AppKitX is not yet legally registered. The final legal entity, governing law, and jurisdiction must be confirmed before publication.`;
-
 const translationNote = isEs
-  ? "Traducción al español provisional. La versión inglesa es el borrador de referencia y prevalece hasta que ambas versiones hayan sido revisadas legalmente."
+  ? "Traducción al español provisional. La versión inglesa es la versión de referencia y prevalece en caso de discrepancia."
   : undefined;
 ---
 
@@ -36,7 +33,6 @@ const translationNote = isEs
   }
   current="terms"
   lastUpdated={LEGAL_LAST_UPDATED}
-  reviewNotice={reviewNotice}
   translationNote={translationNote}
 >
   {isEs ? (
@@ -45,6 +41,12 @@ const translationNote = isEs
         Estos términos describen cómo puedes usar el sitio web de AppKitX, sus
         herramientas y su contenido editorial. Al usar el sitio, aceptas estos
         términos. Si no estás de acuerdo, no uses el sitio.
+      </p>
+      <p>
+        AppKitX es una marca independiente operada por su propietario en
+        Lucknow, Uttar Pradesh, India. No es una sociedad registrada y no se
+        afirma ningún nombre de empresa registrada, dirección registrada ni
+        número de registro.
       </p>
 
       <h2>Qué ofrece AppKitX</h2>
@@ -177,11 +179,11 @@ const translationNote = isEs
 
       <h2>Ley aplicable y jurisdicción</h2>
       <p>
-        La jurisdicción prevista es {INTENDED_JURISDICTION}. AppKitX todavía no
-        está legalmente registrada. La entidad operadora, la ley aplicable y la
-        jurisdicción definitivas deben confirmarse con asesoramiento legal antes
-        de publicar. No supongas que se aplica la ley de tu país ni que una
-        disputa puede llevarse a tus tribunales locales.
+        Estos términos se rigen por las leyes de {GOVERNING_JURISDICTION}. Sin
+        perjuicio de los derechos obligatorios que te correspondan como
+        consumidor en tu lugar de residencia, las disputas relacionadas con el
+        sitio o con estos términos se someten a la jurisdicción de los
+        tribunales de {GOVERNING_COURTS}.
       </p>
 
       <h2>Contacto</h2>
@@ -214,6 +216,11 @@ const translationNote = isEs
         These terms describe how you may use the AppKitX website, its tools, and
         its editorial content. By using the site, you agree to these terms. If
         you do not agree, do not use the site.
+      </p>
+      <p>
+        AppKitX is an independent brand operated by its owner in Lucknow, Uttar
+        Pradesh, India. It is not a registered company, and no registered
+        company name, registered address, or registration number is claimed.
       </p>
 
       <h2>What AppKitX provides</h2>
@@ -340,11 +347,10 @@ const translationNote = isEs
 
       <h2>Governing law and jurisdiction</h2>
       <p>
-        The intended jurisdiction is {INTENDED_JURISDICTION}. AppKitX is not yet
-        legally registered. The final operating entity, governing law, and
-        jurisdiction must be confirmed with legal advice before publication. Do
-        not assume that the law of your country applies or that a dispute can be
-        brought in your local courts.
+        These terms are governed by the laws of {GOVERNING_JURISDICTION}.
+        Without prejudice to any mandatory consumer rights available where you
+        live, disputes relating to the site or these terms are subject to the
+        jurisdiction of the courts located in {GOVERNING_COURTS}.
       </p>
 
       <h2>Contact</h2>

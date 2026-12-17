@@ -3,8 +3,8 @@ import InfoPageLayout from "../../layouts/InfoPageLayout.astro";
 import { defaultLocale, type LocaleCode } from "../../i18n/config";
 import {
   CONTACT_EMAIL,
+  GOVERNING_JURISDICTION,
   INFO_COPY,
-  INTENDED_JURISDICTION,
   PRIVACY_LAST_UPDATED,
   infoPageHref,
 } from "../../lib/editorial";
@@ -17,12 +17,8 @@ const { locale = defaultLocale } = Astro.props;
 const copy = INFO_COPY[locale];
 const isEs = locale === "es";
 
-const reviewNotice = isEs
-  ? `Borrador para revisión del propietario y legal. Jurisdicción prevista: ${INTENDED_JURISDICTION}. Esta política describe el comportamiento actual del sitio web, no una configuración de producción verificada. Debe comprobarse con la configuración desplegada de Cloudflare, la configuración de Google Analytics, el acuerdo de Google Search Console y las obligaciones de la entidad legal antes de publicarse.`
-  : `Draft for owner and legal review. Intended jurisdiction: ${INTENDED_JURISDICTION}. This policy describes the current website's behavior, not a verified production configuration. It must be checked against the deployed Cloudflare settings, the Google Analytics configuration, the Google Search Console arrangement, and the legal entity's obligations before publication.`;
-
 const translationNote = isEs
-  ? "Traducción al español provisional. La versión inglesa es el borrador de referencia y prevalece hasta que ambas versiones hayan sido revisadas legalmente."
+  ? "Traducción al español provisional. La versión inglesa es la versión de referencia y prevalece en caso de discrepancia."
   : undefined;
 ---
 
@@ -36,11 +32,18 @@ const translationNote = isEs
   }
   current="privacy"
   lastUpdated={PRIVACY_LAST_UPDATED}
-  reviewNotice={reviewNotice}
   translationNote={translationNote}
 >
   {isEs ? (
     <>
+      <p>
+        <strong>
+          Los datos que escribes en las herramientas nunca salen de tu
+          navegador.
+        </strong>{" "}
+        AppKitX no tiene cuentas y no sube ni almacena lo que escribes en sus
+        calculadoras, conversores o utilidades.
+      </p>
       <p>
         Esta política explica qué datos puede tratar AppKitX, por qué y qué
         opciones tienes. Está redactada para coincidir con el código actual del
@@ -50,11 +53,15 @@ const translationNote = isEs
 
       <h2>Quién opera AppKitX</h2>
       <p>
-        AppKitX es una marca independiente y separada. Todavía no está
-        legalmente registrada. La entidad legal que opera el sitio, su dirección
-        registrada y la identidad legal no se han confirmado. La jurisdicción
-        prevista es {INTENDED_JURISDICTION}. Esos datos deben añadirse antes de
-        publicar esta política. Hasta entonces, esta página es un borrador.
+        AppKitX es una marca independiente y separada operada por su propietario
+        en Lucknow, Uttar Pradesh, India. No es una sociedad registrada y no se
+        afirma ningún nombre social, dirección registrada ni número de registro.
+        El responsable del tratamiento de los datos descritos en esta política
+        puede contactarse en{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} class="break-all">
+          {CONTACT_EMAIL}
+        </a>
+        . Esta política se rige por las leyes de {GOVERNING_JURISDICTION}.
       </p>
 
       <h2>Resumen</h2>
@@ -96,9 +103,9 @@ const translationNote = isEs
             <td>Analítica web de producción</td>
             <td>
               Cloudflare Web Analytics con Real User Measurements está activado
-              en el borde. Google Analytics 4 (identificador G-YF9V8GSC89)
-              funciona con modo de consentimiento; las cookies analíticas solo
-              se instalan después de que las aceptes.
+              en el borde. Google Analytics 4 (identificador G-YF9V8GSC89) solo
+              se carga después de que aceptes la analítica; las cookies
+              analíticas se instalan solo después de que las aceptes.
             </td>
             <td>Cloudflare, Google LLC</td>
           </tr>
@@ -185,23 +192,24 @@ const translationNote = isEs
       <h2>Cookies y tecnologías similares</h2>
       <p>
         El código del sitio AppKitX no establece cookies publicitarias ni
-        píxeles de seguimiento. Las páginas de producción cargan Google
-        Analytics 4 con el modo de consentimiento denegado: no se instalan
-        cookies analíticas ni se guarda un identificador de usuario hasta que
-        aceptas la analítica en el aviso de cookies. Al aceptar se instalan las
-        cookies propias <code>_ga</code> y <code>_ga_&lt;id&gt;</code> que se
-        describen abajo. Al rechazar, o al usar «Configuración de cookies» en el
-        pie para retirar el consentimiento, el almacenamiento analítico sigue
-        denegado y esas cookies se borran. En producción, Cloudflare también
-        inyecta su beacon de Web Analytics en el borde; no forma parte del
-        código fuente ni del build estático.
+        píxeles de seguimiento. Las páginas de producción no cargan Google
+        Analytics 4 hasta que aceptas la analítica en el aviso de cookies: antes
+        de aceptar no se carga el script de Google y no se instalan cookies
+        analíticas ni se guarda un identificador de usuario. Al aceptar se carga
+        Google Analytics y se instalan las cookies propias <code>_ga</code> y{" "}
+        <code>_ga_&lt;id&gt;</code> que se describen abajo. Al rechazar, o al
+        usar «Configuración de cookies» en el pie para retirar el
+        consentimiento, el almacenamiento analítico sigue denegado, no se carga
+        el script si aún no se había cargado y esas cookies se borran. En
+        producción, Cloudflare también inyecta su beacon de Web Analytics en el
+        borde; no forma parte del código fuente ni del build estático.
       </p>
       <p>
         Cloudflare, como proveedor de alojamiento y red, puede establecer
         cookies de seguridad o rendimiento en el borde según la configuración de
-        la cuenta, como una cookie de gestión de bots o una cookie de desafío.
-        La configuración exacta de producción no se puede verificar desde el
-        sitio público y debe confirmarse antes de la publicación.
+        la cuenta y sus reglas de seguridad, como una cookie de gestión de bots
+        o una cookie de desafío. Se aplican la política de cookies y el aviso de
+        privacidad de Cloudflare.
       </p>
       <p>
         Google Search Console no añade un script de seguimiento a las páginas
@@ -244,25 +252,24 @@ const translationNote = isEs
         direcciones IP completas.
       </p>
       <p>
-        El almacenamiento analítico está denegado por defecto. Hasta que
-        aceptes, GA4 funciona en modo de consentimiento sin cookies analíticas y
-        sin un identificador de usuario almacenado; puede enviar señales
-        agregadas sin cookies. Si aceptas, GA4 instala las cookies propias
-        <code>_ga</code> y <code>_ga_&lt;id&gt;</code> (hasta dos años) y asocia
-        tus visitas a un identificador aleatorio. La retención de datos de
-        usuario es de dos meses por defecto. Puedes cambiar o retirar tu
-        elección en cualquier momento desde «Configuración de cookies» en el pie
-        de página; al retirarla se borran esas cookies.
+        El almacenamiento analítico está denegado por defecto y el script de
+        Google Analytics 4 no se carga hasta que aceptas. Si aceptas, GA4 puede
+        instalar las cookies propias <code>_ga</code> y{" "}
+        <code>_ga_&lt;id&gt;</code> (hasta dos años) y procesar eventos de uso,
+        la ruta de la página, el referente, la ubicación aproximada derivada de
+        la dirección IP, información del navegador y del dispositivo, e
+        interacciones con las herramientas. La retención de datos de usuario es
+        de dos meses por defecto. Puedes cambiar o retirar tu elección en
+        cualquier momento desde «Configuración de cookies» en el pie de página;
+        al retirarla se borran esas cookies.
       </p>
       <p>
-        Google trata estos datos como encargado del servicio conforme a las
-        Condiciones de tratamiento de datos de Google Ads aceptadas para esta
-        propiedad, que incluyen las cláusulas contractuales tipo de la Comisión
-        Europea para transferencias internacionales. El sitio se apoya en tu
-        consentimiento para las cookies analíticas. La configuración de
-        analítica de Cloudflare descrita arriba sigue requiriendo confirmación
-        del propietario y legal, y la retención debe mantenerse alineada con
-        esta política.
+        Google trata estos datos conforme a sus términos de Google Analytics y
+        su política de privacidad, que describen las garantías que aplica para
+        transferencias internacionales. El sitio se apoya en tu consentimiento
+        para cargar Google Analytics y para las cookies analíticas. Cloudflare
+        trata sus datos de analítica y alojamiento conforme a sus propios
+        términos y aviso de privacidad.
       </p>
 
       <h2>Administración del rendimiento en búsquedas</h2>
@@ -339,21 +346,21 @@ const translationNote = isEs
       <p>
         Cloudflare opera una red global, por lo que los datos técnicos pueden
         procesarse fuera de tu país. Google también puede procesar datos de
-        Search Console fuera de tu país. El mecanismo legal para cualquier
-        transferencia restringida y los países implicados deben confirmarse a
-        partir de la configuración desplegada y de los acuerdos de la entidad
-        operadora antes de publicar esta política.
+        analítica y Search Console fuera de tu país. Cloudflare y Google
+        publican en sus términos de tratamiento de datos y avisos de privacidad
+        las garantías que aplican a las transferencias internacionales.
       </p>
 
       <h2>Conservación</h2>
       <p>
         La conservación depende del servicio. La retención de registros y
-        analítica de Cloudflare se controla desde la configuración de la cuenta.
-        La retención de Search Console la controla Google según sus términos y
-        la configuración de la cuenta. Los correos de contacto se conservan solo
-        el tiempo necesario para responder y mantener un registro de
-        correcciones, salvo que la ley exija un periodo mayor. Los periodos
-        exactos deben confirmarse antes de la publicación.
+        analítica de Cloudflare se rige por la configuración de la cuenta de
+        Cloudflare y sus términos. La retención de Search Console la controla
+        Google según sus términos y la configuración de la cuenta. Los informes
+        de seguridad escritos en Cloudflare Analytics Engine se conservan hasta
+        90 días según las condiciones del servicio de Cloudflare. Los correos de
+        contacto se conservan solo el tiempo necesario para responder y mantener
+        un registro de correcciones, salvo que la ley exija un periodo mayor.
       </p>
 
       <h2>Tus derechos</h2>
@@ -364,7 +371,7 @@ const translationNote = isEs
         <a href={`mailto:${CONTACT_EMAIL}`} class="break-all">
           {CONTACT_EMAIL}
         </a>
-        . Este borrador no crea derechos distintos de los que otorga la
+        . Esta política no crea derechos distintos de los que otorga la
         legislación aplicable.
       </p>
 
@@ -398,6 +405,11 @@ const translationNote = isEs
   ) : (
     <>
       <p>
+        <strong>What you type into the tools never leaves your browser.</strong>{" "}
+        AppKitX has no accounts and does not upload or store what you enter in
+        its calculators, converters, or developer utilities.
+      </p>
+      <p>
         This policy explains what data AppKitX may handle, why, and what choices
         you have. It is written to match the current website code and the
         hosting documentation. It is not legal advice, and it does not claim
@@ -406,11 +418,15 @@ const translationNote = isEs
 
       <h2>Who operates AppKitX</h2>
       <p>
-        AppKitX is a separate, independent brand. It is not yet legally
-        registered. The legal entity that operates the site, its registered
-        address, and its legal identity have not been confirmed. The intended
-        jurisdiction is {INTENDED_JURISDICTION}. Those details must be added
-        before this policy is published. Until then, this page is a draft.
+        AppKitX is a separate, independent brand operated by its owner in
+        Lucknow, Uttar Pradesh, India. It is not a registered company, and no
+        registered company name, address, or registration number is claimed. The
+        operator responsible for the data practices described in this policy can
+        be contacted at{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} class="break-all">
+          {CONTACT_EMAIL}
+        </a>
+        . This policy is governed by the laws of {GOVERNING_JURISDICTION}.
       </p>
 
       <h2>Summary</h2>
@@ -451,9 +467,9 @@ const translationNote = isEs
             <td>Production website analytics</td>
             <td>
               Cloudflare Web Analytics with Real User Measurements is enabled at
-              the edge. Google Analytics 4 (measurement ID G-YF9V8GSC89) runs
-              with consent mode; analytics cookies are set only after you
-              accept.
+              the edge. Google Analytics 4 (measurement ID G-YF9V8GSC89) loads
+              only after you accept analytics; analytics cookies are set only
+              after you accept.
             </td>
             <td>Cloudflare, Google LLC</td>
           </tr>
@@ -536,21 +552,22 @@ const translationNote = isEs
       <h2>Cookies and similar technologies</h2>
       <p>
         The AppKitX site code sets no advertising cookies and no tracking
-        pixels. Production pages load Google Analytics 4 with consent mode set
-        to denied: no analytics cookies are set and no user-level identifier is
-        stored until you accept analytics in the cookie banner. Accepting sets
-        the first-party <code>_ga</code> and <code>_ga_&lt;id&gt;</code> cookies
-        described below. Rejecting, or using "Cookie settings" in the footer to
-        withdraw consent, keeps analytics storage denied and clears those
-        cookies. In production, Cloudflare also injects its Web Analytics beacon
-        at the edge; it is not part of the site's source or static build.
+        pixels. Production pages do not load Google Analytics 4 until you accept
+        analytics in the cookie banner: before you accept, the Google script is
+        not loaded and no analytics cookies are set or user identifier stored.
+        Accepting loads Google Analytics and sets the first-party{" "}
+        <code>_ga</code> and <code>_ga_&lt;id&gt;</code> cookies described
+        below. Rejecting, or using "Cookie settings" in the footer to withdraw
+        consent, keeps analytics storage denied, prevents the script from
+        loading if it has not loaded already, and clears those cookies. In
+        production, Cloudflare also injects its Web Analytics beacon at the
+        edge; it is not part of the site's source or static build.
       </p>
       <p>
         Cloudflare, as the hosting and network provider, may set security or
-        performance cookies at the edge depending on the account configuration,
-        such as a bot-management cookie or a challenge cookie. The exact
-        production configuration is not verifiable from the public site and must
-        be confirmed before publication.
+        performance cookies at the edge depending on the account configuration
+        and its security rules, such as a bot-management cookie or a challenge
+        cookie. Cloudflare's cookie policy and privacy notice apply.
       </p>
       <p>
         Google Search Console does not add a tracking script to the public
@@ -591,23 +608,22 @@ const translationNote = isEs
         full IP addresses.
       </p>
       <p>
-        Analytics storage is denied by default. Until you accept, GA4 runs in
-        consent mode without analytics cookies and without a stored user-level
-        identifier; it may send cookieless, aggregated signals. If you accept,
-        GA4 sets the first-party cookies <code>_ga</code> and
-        <code>_ga_&lt;id&gt;</code> (up to two years) and associates your visits
-        with a random identifier. User data retention is set to two months by
-        default. You can change or withdraw your choice at any time through
-        "Cookie settings" in the footer; withdrawing clears those cookies.
+        Analytics storage is denied by default, and the Google Analytics 4
+        script is not loaded until you accept. If you accept, GA4 may set the
+        first-party cookies <code>_ga</code> and <code>_ga_&lt;id&gt;</code> (up
+        to two years) and process usage events, page path, referrer, approximate
+        location derived from the IP address, browser and device information,
+        and interactions with the tools. User data retention is set to two
+        months by default. You can change or withdraw your choice at any time
+        through "Cookie settings" in the footer; withdrawing clears those
+        cookies.
       </p>
       <p>
-        Google processes this data as a service provider under the Google Ads
-        Data Processing Terms accepted for this property, which include the
-        European Commission's standard contractual clauses for international
-        transfers. The site relies on your consent for analytics cookies. The
-        Cloudflare analytics configuration described above still requires owner
-        and legal confirmation, and retention settings must be kept aligned with
-        this policy.
+        Google processes this data under its applicable Google Analytics terms
+        and privacy policy, which describe the safeguards it uses for
+        international transfers. The site relies on your consent to load Google
+        Analytics and to set analytics cookies. Cloudflare processes its
+        analytics and hosting data under its own terms and privacy notice.
       </p>
 
       <h2>Search performance administration</h2>
@@ -680,22 +696,22 @@ const translationNote = isEs
       <h2>International transfers</h2>
       <p>
         Cloudflare operates a global network, so technical data may be processed
-        outside your country. Google may also process Search Console data
-        outside your country. The legal mechanism for any restricted transfer,
-        and the countries involved, must be confirmed from the deployed
-        configuration and the operating entity's agreements before this policy
-        is published.
+        outside your country. Google may also process analytics and Search
+        Console data outside your country. Cloudflare and Google publish the
+        safeguards they use for international transfers in their data-processing
+        terms and privacy notices.
       </p>
 
       <h2>Retention</h2>
       <p>
         Retention depends on the service. Cloudflare log and analytics retention
-        is controlled by the Cloudflare account configuration. Search Console
-        retention is controlled by Google under its terms and the account
-        configuration. Contact emails are kept only as long as needed to answer
-        the message and maintain a record of corrections, unless a longer period
-        is required by law. The exact periods must be confirmed before
-        publication.
+        is governed by the Cloudflare account configuration and its terms.
+        Search Console retention is controlled by Google under its terms and the
+        account configuration. Security reports written to Cloudflare Analytics
+        Engine are retained for up to 90 days under Cloudflare's service terms.
+        Contact emails are kept only as long as needed to answer the message and
+        maintain a record of corrections, unless a longer period is required by
+        law.
       </p>
 
       <h2>Your rights</h2>
@@ -706,7 +722,7 @@ const translationNote = isEs
         <a href={`mailto:${CONTACT_EMAIL}`} class="break-all">
           {CONTACT_EMAIL}
         </a>
-        . This draft does not create rights beyond those provided by applicable
+        . This policy does not create rights beyond those provided by applicable
         law.
       </p>
 

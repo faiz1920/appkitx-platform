@@ -138,7 +138,7 @@ A future Content Security Policy must account for the externally injected Cloudf
 
 The current Cloudflare dashboard setting excludes visitor data in the EU. That setting is not, by itself, a determination that GDPR, ePrivacy, or any other privacy or consent requirement is satisfied. Privacy and consent requirements need a separate, informed assessment if applicable.
 
-The deployed M10.15 public site includes draft privacy policy and terms pages with visible owner/legal review notices. They describe the current code and the documented Cloudflare configuration, but they are not final, have not been legally reviewed, and remain drafts pending review; deployment does not make them final or compliant. This documentation does not add a cookie banner, consent manager, or legal conclusion.
+The legal pages describe the current code and the documented Cloudflare, Google Analytics, and Search Console configuration. Their draft review notices were removed on 2026-12-17 after owner self-review (no independent legal counsel was engaged); the pages are not legal advice and do not certify compliance with any law. Spanish legal pages remain provisional translations with a reference-to-English caveat. This documentation does not add a cookie banner, consent manager, or legal conclusion.
 
 ## Search Console monitoring
 
