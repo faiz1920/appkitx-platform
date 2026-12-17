@@ -244,9 +244,17 @@ test("Spanish homepage exposes localized metadata and structured data", async ({
     "content",
     "es_ES",
   );
-  await expect(
-    page.locator('meta[property="og:locale:alternate"]'),
-  ).toHaveAttribute("content", "en_US");
+  const alternateLocales = await page
+    .locator('meta[property="og:locale:alternate"]')
+    .evaluateAll((elements) =>
+      elements.map((element) => element.getAttribute("content")),
+    );
+  expect(alternateLocales.sort()).toEqual(
+    Object.values(locales)
+      .filter((meta) => meta.code !== "es")
+      .map((meta) => meta.ogLocale)
+      .sort(),
+  );
 
   const canonical = page.locator('link[rel="canonical"]');
   await expect(canonical).toHaveAttribute("href", "https://appkitx.com/es/");

@@ -2,6 +2,7 @@
 import InfoPageLayout from "../../layouts/InfoPageLayout.astro";
 import { defaultLocale, type LocaleCode } from "../../i18n/config";
 import { localizedHref } from "../../i18n/routing";
+import { INFO_CONTENT } from "../../i18n/info-content";
 import {
   COMPANY_LAST_UPDATED,
   CONTACT_EMAIL,
@@ -17,6 +18,7 @@ interface Props {
 const { locale = defaultLocale } = Astro.props;
 const copy = INFO_COPY[locale];
 const isEs = locale === "es";
+const generated = INFO_CONTENT[locale]?.pages.about;
 const homeTools = `${localizedHref("/", locale)}#tools`;
 ---
 
@@ -26,7 +28,8 @@ const homeTools = `${localizedHref("/", locale)}#tools`;
   description={
     isEs
       ? "AppKitX es una marca independiente que ofrece herramientas online gratuitas y guías prácticas de hardware para un público global."
-      : "AppKitX is an independent brand offering free online tools and practical PC hardware guidance for a global audience."
+      : (generated?.description ??
+        "AppKitX is an independent brand offering free online tools and practical PC hardware guidance for a global audience.")
   }
   current="about"
   lastUpdated={COMPANY_LAST_UPDATED}
@@ -58,12 +61,14 @@ const homeTools = `${localizedHref("/", locale)}#tools`;
 
       <h2>Para quién es</h2>
       <p>
-        AppKitX se publica en inglés y español. El inglés es el idioma de origen
-        y el español es una traducción provisional. Las guías evitan
-        afirmaciones sobre precios o disponibilidad específicos de un país,
-        porque cambian constantemente y varían por región. Cuando una decisión
-        depende de una variante regional, de un vendedor o de la documentación
-        local del fabricante, las guías lo indican.
+        AppKitX se publica en inglés, español, francés, chino simplificado,
+        hindi, árabe y urdu. El inglés es el idioma de origen; el español, el
+        francés, el chino simplificado, el hindi, el árabe y el urdu son
+        traducciones provisionales. Las guías evitan afirmaciones sobre precios
+        o disponibilidad específicos de un país, porque cambian constantemente y
+        varían por región. Cuando una decisión depende de una variante regional,
+        de un vendedor o de la documentación local del fabricante, las guías lo
+        indican.
       </p>
 
       <h2 id="editorial-principles">Principios editoriales</h2>
@@ -168,6 +173,8 @@ const homeTools = `${localizedHref("/", locale)}#tools`;
         </li>
       </ul>
     </>
+  ) : generated ? (
+    <Fragment set:html={generated.bodyHtml} />
   ) : (
     <>
       <p>
@@ -193,12 +200,13 @@ const homeTools = `${localizedHref("/", locale)}#tools`;
 
       <h2>Who it is for</h2>
       <p>
-        AppKitX is published in English and Spanish. English is the source
-        language and Spanish is a provisional translation. The guidance avoids
-        country-specific pricing and availability claims because those change
-        constantly and vary by region. Where a decision depends on a regional
-        SKU, a retailer, or a manufacturer's local documentation, the guides say
-        so.
+        AppKitX is published in English, Spanish, French, Simplified Chinese,
+        Hindi, Arabic, and Urdu. English is the source language; Spanish,
+        French, Simplified Chinese, Hindi, Arabic, and Urdu are provisional
+        translations. The guidance avoids country-specific pricing and
+        availability claims because those change constantly and vary by region.
+        Where a decision depends on a regional SKU, a retailer, or a
+        manufacturer's local documentation, the guides say so.
       </p>
 
       <h2 id="editorial-principles">Editorial principles</h2>

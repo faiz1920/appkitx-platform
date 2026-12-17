@@ -35,7 +35,7 @@ export function buildLlmsTxt(options: LlmsTxtOptions): string {
     "",
     "> Free online calculators, converters, and developer tools, plus practical PC hardware guides.",
     "",
-    "AppKitX is an independent site. Every tool runs in your browser; inputs are not uploaded or stored. English is the default language and Spanish pages live under `/es/`.",
+    "AppKitX is an independent site. Every tool runs in your browser; inputs are not uploaded or stored. English is the default language; Spanish, French, Chinese (Simplified), Hindi, Arabic, and Urdu pages live under `/es/`, `/fr/`, `/zh/`, `/hi/`, `/ar/`, and `/ur/`.",
     "",
     "## Tools",
     "",

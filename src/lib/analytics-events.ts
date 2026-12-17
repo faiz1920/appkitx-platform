@@ -11,6 +11,7 @@
  */
 
 import { CONSENT_STORAGE_KEY, parseConsent } from "./analytics";
+import type { LocaleCode } from "../i18n/config";
 
 export const TOOL_EVENT_NAMES = [
   "tool_view",
@@ -23,7 +24,25 @@ export const TOOL_EVENT_NAMES = [
 
 export type ToolEventName = (typeof TOOL_EVENT_NAMES)[number];
 
-export type ToolEventLocale = "en" | "es";
+export const TOOL_EVENT_LOCALES = [
+  "en",
+  "es",
+  "fr",
+  "zh",
+  "hi",
+  "ar",
+  "ur",
+] as const satisfies readonly LocaleCode[];
+
+export type ToolEventLocale = (typeof TOOL_EVENT_LOCALES)[number];
+
+export function isToolEventLocale(value: string): value is ToolEventLocale {
+  return (TOOL_EVENT_LOCALES as readonly string[]).includes(value);
+}
+
+const NON_DEFAULT_LOCALE_PREFIX = new RegExp(
+  `^/(?:${TOOL_EVENT_LOCALES.filter((code) => code !== "en").join("|")})(?=/|$)`,
+);
 
 export interface ToolEventContext {
   toolSlug: string;
@@ -83,7 +102,7 @@ export function readAnalyticsConsent(
 }
 
 export function toolSlugFromPath(pathname: string): string | null {
-  const withoutLocale = pathname.replace(/^\/es(?=\/|$)/, "");
+  const withoutLocale = pathname.replace(NON_DEFAULT_LOCALE_PREFIX, "");
   const slug = withoutLocale.replace(/^\/+|\/+$/g, "");
   return SLUG_PATTERN.test(slug) ? slug : null;
 }
@@ -103,7 +122,7 @@ export function buildToolEventParams(
   ) {
     return null;
   }
-  if (context.locale !== "en" && context.locale !== "es") return null;
+  if (!isToolEventLocale(context.locale)) return null;
 
   const params: Record<string, string> = {
     tool_slug: context.toolSlug,

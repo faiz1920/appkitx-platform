@@ -1,6 +1,7 @@
 ---
 import InfoPageLayout from "../../layouts/InfoPageLayout.astro";
 import { defaultLocale, type LocaleCode } from "../../i18n/config";
+import { INFO_CONTENT } from "../../i18n/info-content";
 import {
   COMPANY_LAST_UPDATED,
   CONTACT_EMAIL,
@@ -15,6 +16,7 @@ interface Props {
 const { locale = defaultLocale } = Astro.props;
 const copy = INFO_COPY[locale];
 const isEs = locale === "es";
+const generated = INFO_CONTENT[locale]?.pages.contact;
 ---
 
 <InfoPageLayout
@@ -23,7 +25,8 @@ const isEs = locale === "es";
   description={
     isEs
       ? "Cómo contactar con AppKitX para correcciones, accesibilidad, privacidad o comentarios generales."
-      : "How to contact AppKitX about corrections, accessibility, privacy, or general feedback."
+      : (generated?.description ??
+        "How to contact AppKitX about corrections, accessibility, privacy, or general feedback.")
   }
   current="contact"
   lastUpdated={COMPANY_LAST_UPDATED}
@@ -100,6 +103,8 @@ const isEs = locale === "es";
         </li>
       </ul>
     </>
+  ) : generated ? (
+    <Fragment set:html={generated.bodyHtml} />
   ) : (
     <>
       <p>

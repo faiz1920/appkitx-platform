@@ -112,7 +112,11 @@ const documents = organizationJsonLd ? [organizationJsonLd, ...jsonLd] : jsonLd;
 ---
 
 <!doctype html>
-<html lang={localeMeta.code} dir={localeMeta.dir} data-locale={localeMeta.code}>
+<html
+  lang={localeMeta.hreflang}
+  dir={localeMeta.dir}
+  data-locale={localeMeta.code}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,7 +1,13 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { locales } from "./i18n/config";
 import { EDITORIAL_NAME, GUIDE_CATEGORIES, GUIDE_SLUGS } from "./lib/editorial";
+
+const LOCALE_CODES = Object.keys(locales) as [
+  keyof typeof locales,
+  ...(keyof typeof locales)[],
+];
 
 /*
  * Bilingual editorial collection (M10.15.1). Markdown is the source format:
@@ -22,11 +28,11 @@ const guides = defineCollection({
   }),
   schema: z.object({
     slug: z.enum(GUIDE_SLUGS),
-    lang: z.enum(["en", "es"]),
-    title: z.string().min(10).max(100),
+    lang: z.enum(LOCALE_CODES),
+    title: z.string().min(2).max(100),
     /** Optional shorter <title>; falls back to "<title> — AppKitX Guides". */
-    seoTitle: z.string().min(10).max(70).optional(),
-    description: z.string().min(50).max(200),
+    seoTitle: z.string().min(2).max(70).optional(),
+    description: z.string().min(20).max(200),
     category: z.enum(GUIDE_CATEGORIES),
     tags: z.array(z.string().min(2)).min(1).max(8),
     published: z.coerce.date(),

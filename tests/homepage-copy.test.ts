@@ -32,6 +32,41 @@ const FAMILY_TERMS: Record<
     date: /fecha y hora/i,
     text: /herramientas de texto/i,
   },
+  fr: {
+    calculator: /calculatrices?/i,
+    converter: /convertisseurs?/i,
+    developer: /développement|développeur/i,
+    date: /date et d'heure/i,
+    text: /outils de texte/i,
+  },
+  zh: {
+    calculator: /计算器/,
+    converter: /转换器/,
+    developer: /开发/,
+    date: /日期和时间/,
+    text: /文本工具|文本/,
+  },
+  hi: {
+    calculator: /कैलकुलेटर/,
+    converter: /कन्वर्टर्स|कन्वर्टर/,
+    developer: /डेवलपर/,
+    date: /दिनांक और समय|तिथि और समय/,
+    text: /टेक्स्ट टूल/,
+  },
+  ar: {
+    calculator: /الآلات الحاسبة|حاسبات?/,
+    converter: /محولات|محول/,
+    developer: /المطورين|للمطورين/,
+    date: /التاريخ والوقت/,
+    text: /أدوات النص|النص/,
+  },
+  ur: {
+    calculator: /کیلکولیٹر/,
+    converter: /کنورٹر|تبدیل/,
+    developer: /ڈویلپر/,
+    date: /ڈیٹ اینڈ ٹائم|تاریخ اور وقت/,
+    text: /ٹیکسٹ ٹول/,
+  },
 };
 
 describe("homepage copy", () => {
@@ -79,8 +114,17 @@ describe("homepage copy", () => {
     for (const [code, dictionary] of Object.entries(dictionaries)) {
       expect(dictionary.home.heroSubline.trim()).not.toBe("");
       expect(dictionary.home.heroPrivacy.trim()).not.toBe("");
+      const privacyTerms: Record<string, RegExp> = {
+        en: /browser/i,
+        es: /navegador/i,
+        fr: /navigateur/i,
+        zh: /浏览器/,
+        hi: /ब्राउज़र/,
+        ar: /متصفحك|المتصفح/,
+        ur: /براؤزر/,
+      };
       expect(dictionary.home.heroPrivacy, `${code} privacy line`).toMatch(
-        code === "es" ? /navegador/i : /browser/i,
+        privacyTerms[code] ?? /./,
       );
       expect(dictionary.layout.defaultDescription.trim()).not.toBe("");
       expect(dictionary.layout.socialImageAlt.trim()).not.toBe("");

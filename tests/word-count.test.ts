@@ -212,7 +212,9 @@ describe("Word Counter documentation", () => {
       expect(prose, code).toContain("`！`");
       expect(prose, code).toContain("`？`");
       expect(prose, code).toContain("`Intl.Segmenter`");
-      expect(prose, code).toMatch(/hangul/i);
+      expect(prose, code).toMatch(
+        /hangul|हंगुल|ہنگول|هانغول|هانجول|谚文|韩文/i,
+      );
     });
   }
 });

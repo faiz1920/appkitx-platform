@@ -170,7 +170,7 @@ test("social preview image is served at the published metadata path", async ({
   expect(response.headers()["content-type"]).toContain("image/png");
 });
 
-test("indexable titles and descriptions are unique and non-empty", () => {
+test("indexable titles and descriptions are unique per locale and non-empty", () => {
   const entries = actualRoutes.map((route) => {
     const builtPath =
       route === "/" ? "index.html" : `${route.slice(1)}index.html`;
@@ -179,19 +179,26 @@ test("indexable titles and descriptions are unique and non-empty", () => {
     const description = (
       html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ""
     ).trim();
-    return { route, title, description };
+    const { locale } = stripLocalePrefix(route);
+    return { route, locale, title, description };
   });
 
   for (const entry of entries) {
     expect(entry.title, `${entry.route} title`).not.toBe("");
     expect(entry.description, `${entry.route} description`).not.toBe("");
   }
-  expect(new Set(entries.map((entry) => entry.title)).size).toBe(
-    entries.length,
-  );
-  expect(new Set(entries.map((entry) => entry.description)).size).toBe(
-    entries.length,
-  );
+  for (const locale of Object.keys(locales)) {
+    const localized = entries.filter((entry) => entry.locale === locale);
+    expect(localized.length, `${locale} route count`).toBeGreaterThan(0);
+    expect(
+      new Set(localized.map((entry) => entry.title)).size,
+      `${locale} unique titles`,
+    ).toBe(localized.length);
+    expect(
+      new Set(localized.map((entry) => entry.description)).size,
+      `${locale} unique descriptions`,
+    ).toBe(localized.length);
+  }
 });
 
 for (const route of actualRoutes) {
@@ -236,14 +243,15 @@ for (const route of actualRoutes) {
       localeMeta.ogLocale,
     );
 
-    const alternateLocale = Object.values(locales).find(
-      (meta) => meta.code !== localeMeta.code,
+    expect(
+      [...head.og.alternateLocale].sort(),
+      `${route} og:locale:alternate`,
+    ).toEqual(
+      Object.values(locales)
+        .filter((meta) => meta.code !== localeMeta.code)
+        .map((meta) => meta.ogLocale)
+        .sort(),
     );
-    if (alternateLocale !== undefined) {
-      expect(
-        single(head.og.alternateLocale, `${route} og:locale:alternate`),
-      ).toBe(alternateLocale.ogLocale);
-    }
 
     expect(single(head.canonical, `${route} canonical`)).toBe(canonical);
 
@@ -277,14 +285,10 @@ for (const route of actualRoutes) {
 
     expect(head.robots, `${route} must stay indexable`).toHaveLength(0);
     expect(head.hreflang, `${route} hreflang alternates`).toEqual([
-      {
-        hreflang: "en",
-        href: `${ORIGIN}${localizedHref(path, "en")}`,
-      },
-      {
-        hreflang: "es",
-        href: `${ORIGIN}${localizedHref(path, "es")}`,
-      },
+      ...Object.values(locales).map((meta) => ({
+        hreflang: meta.hreflang,
+        href: `${ORIGIN}${localizedHref(path, meta.code)}`,
+      })),
       {
         hreflang: "x-default",
         href: `${ORIGIN}${localizedHref(path, "en")}`,

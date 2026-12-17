@@ -210,39 +210,55 @@ describe("locale path helpers", () => {
 });
 
 describe("alternateLinks", () => {
+  const allLocales = [
+    { hreflang: "en", prefix: "" },
+    { hreflang: "es", prefix: "/es" },
+    { hreflang: "fr", prefix: "/fr" },
+    { hreflang: "zh-Hans", prefix: "/zh" },
+    { hreflang: "hi", prefix: "/hi" },
+    { hreflang: "ar", prefix: "/ar" },
+    { hreflang: "ur", prefix: "/ur" },
+  ] as const;
+
+  const expectedAlternates = (path: string) => [
+    ...allLocales.map(({ hreflang, prefix }) => ({
+      hreflang,
+      path: `${prefix}${path}`,
+    })),
+    { hreflang: "x-default", path },
+  ];
+
   it("lists every locale plus x-default for the English homepage", () => {
-    expect(alternateLinks("/")).toEqual([
-      { hreflang: "en", path: "/" },
-      { hreflang: "es", path: "/es/" },
-      { hreflang: "x-default", path: "/" },
-    ]);
+    expect(alternateLinks("/")).toEqual(expectedAlternates("/"));
   });
 
   it("is reciprocal from a localized page", () => {
-    expect(alternateLinks("/es/percentage-calculator/")).toEqual([
-      { hreflang: "en", path: "/percentage-calculator" },
-      { hreflang: "es", path: "/es/percentage-calculator" },
-      { hreflang: "x-default", path: "/percentage-calculator" },
-    ]);
+    expect(alternateLinks("/es/percentage-calculator/")).toEqual(
+      expectedAlternates("/percentage-calculator"),
+    );
+    expect(alternateLinks("/ar/percentage-calculator/")).toEqual(
+      expectedAlternates("/percentage-calculator"),
+    );
   });
 
   it("pairs category landing pages across locales", () => {
-    expect(alternateLinks("/calculators/")).toEqual([
-      { hreflang: "en", path: "/calculators" },
-      { hreflang: "es", path: "/es/calculators" },
-      { hreflang: "x-default", path: "/calculators" },
-    ]);
-    expect(alternateLinks("/es/calculators/")).toEqual([
-      { hreflang: "en", path: "/calculators" },
-      { hreflang: "es", path: "/es/calculators" },
-      { hreflang: "x-default", path: "/calculators" },
-    ]);
+    expect(alternateLinks("/calculators/")).toEqual(
+      expectedAlternates("/calculators"),
+    );
+    expect(alternateLinks("/es/calculators/")).toEqual(
+      expectedAlternates("/calculators"),
+    );
   });
 
   it("points x-default at the unprefixed English URL from every page", () => {
     for (const pathname of [
       "/",
       "/es/",
+      "/fr/",
+      "/zh/",
+      "/hi/",
+      "/ar/",
+      "/ur/",
       "/percentage-calculator/",
       "/es/discount-calculator/",
       "/calculators/",
@@ -252,20 +268,24 @@ describe("alternateLinks", () => {
         (link) => link.hreflang === "x-default",
       );
       expect(xDefault?.path.startsWith("/es")).toBe(false);
+      expect(xDefault?.path.startsWith("/fr")).toBe(false);
+      expect(xDefault?.path.startsWith("/zh")).toBe(false);
+      expect(xDefault?.path.startsWith("/hi")).toBe(false);
+      expect(xDefault?.path.startsWith("/ar")).toBe(false);
+      expect(xDefault?.path.startsWith("/ur")).toBe(false);
     }
   });
 
   it("pairs guide and information pages across locales", () => {
-    expect(alternateLinks("/guides/how-to-choose-a-cpu/")).toEqual([
-      { hreflang: "en", path: "/guides/how-to-choose-a-cpu" },
-      { hreflang: "es", path: "/es/guides/how-to-choose-a-cpu" },
-      { hreflang: "x-default", path: "/guides/how-to-choose-a-cpu" },
-    ]);
-    expect(alternateLinks("/es/privacy/")).toEqual([
-      { hreflang: "en", path: "/privacy" },
-      { hreflang: "es", path: "/es/privacy" },
-      { hreflang: "x-default", path: "/privacy" },
-    ]);
+    expect(alternateLinks("/guides/how-to-choose-a-cpu/")).toEqual(
+      expectedAlternates("/guides/how-to-choose-a-cpu"),
+    );
+    expect(alternateLinks("/es/privacy/")).toEqual(
+      expectedAlternates("/privacy"),
+    );
+    expect(alternateLinks("/ur/privacy/")).toEqual(
+      expectedAlternates("/privacy"),
+    );
   });
 
   it("emits no alternates for pages outside the translated set", () => {

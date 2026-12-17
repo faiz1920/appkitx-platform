@@ -29,53 +29,6 @@ const CHROME_PATHS = new Set([
   ),
 ]);
 
-const NAV_LABELS: Record<
-  string,
-  { tools: string; categories: string; guides: string; about: string }
-> = {
-  en: {
-    tools: "Tools",
-    categories: "Categories",
-    guides: "Guides",
-    about: "About",
-  },
-  es: {
-    tools: "Herramientas",
-    categories: "Categorías",
-    guides: "Guías",
-    about: "Acerca de",
-  },
-};
-
-const FOOTER_LABELS: Record<
-  string,
-  {
-    about: string;
-    contact: string;
-    privacy: string;
-    terms: string;
-    affiliateDisclosure: string;
-    guides: string;
-  }
-> = {
-  en: {
-    about: "About",
-    contact: "Contact",
-    privacy: "Privacy",
-    terms: "Terms",
-    affiliateDisclosure: "Affiliate disclosure",
-    guides: "PC hardware guides",
-  },
-  es: {
-    about: "Acerca de",
-    contact: "Contacto",
-    privacy: "Privacidad",
-    terms: "Términos",
-    affiliateDisclosure: "Divulgación de afiliados",
-    guides: "Guías de hardware",
-  },
-};
-
 const isExternal = (href: string): boolean =>
   /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(href) ||
   href.startsWith("mailto:") ||
@@ -87,9 +40,9 @@ test("all indexable routes keep canonical internal links and working chrome", as
   page,
   request,
 }) => {
-  /* 80 routes with per-page assertions exceed the default 30s on Firefox. */
-  test.setTimeout(90_000);
-  expect(INDEXABLE_ROUTES).toHaveLength(102);
+  /* 357 routes with per-page assertions exceed the default 30s on Firefox. */
+  test.setTimeout(600_000);
+  expect(INDEXABLE_ROUTES).toHaveLength(357);
 
   const internalPaths = new Set<string>();
 
@@ -98,21 +51,22 @@ test("all indexable routes keep canonical internal links and working chrome", as
     expect(response?.status(), `${route} must return 200`).toBe(200);
 
     const { locale } = stripLocalePrefix(route);
-    const labels = NAV_LABELS[locale];
+    const dictionary = getDictionary(locale);
+    const labels = dictionary.nav;
     const home = localizedHref("/", locale);
     const nav = page.getByRole("banner");
     const footer = page.getByRole("contentinfo");
 
     await expect(
-      nav.getByRole("link", { name: labels.tools }).first(),
+      nav.getByRole("link", { name: labels.tools, exact: true }).first(),
       `${route} Tools navigation`,
     ).toHaveAttribute("href", `${home}#tools`);
     await expect(
-      nav.getByRole("link", { name: labels.categories }).first(),
+      nav.getByRole("link", { name: labels.categories, exact: true }).first(),
       `${route} Categories navigation`,
     ).toHaveAttribute("href", `${home}#categories`);
     await expect(
-      nav.getByRole("link", { name: labels.guides }),
+      nav.getByRole("link", { name: labels.guides, exact: true }),
       `${route} Guides navigation`,
     ).toHaveAttribute("href", localizedHref(GUIDES_PATH, locale));
     await expect(
@@ -122,7 +76,14 @@ test("all indexable routes keep canonical internal links and working chrome", as
 
     await expect(footer.locator('a[href="#"]')).toHaveCount(0);
 
-    const footerLinks = FOOTER_LABELS[locale];
+    const footerLinks = {
+      about: dictionary.footer.columns.company.about,
+      contact: dictionary.footer.columns.company.contact,
+      privacy: dictionary.footer.columns.legal.privacy,
+      terms: dictionary.footer.columns.legal.terms,
+      affiliateDisclosure: dictionary.footer.columns.legal.affiliateDisclosure,
+      guides: dictionary.footer.guides,
+    };
     for (const [key, label] of [
       ["about", footerLinks.about],
       ["contact", footerLinks.contact],
@@ -131,12 +92,12 @@ test("all indexable routes keep canonical internal links and working chrome", as
       ["affiliateDisclosure", footerLinks.affiliateDisclosure],
     ] as const) {
       await expect(
-        footer.getByRole("link", { name: label }),
+        footer.getByRole("link", { name: label, exact: true }),
         `${route} must render a ${label} footer link`,
       ).toHaveAttribute("href", localizedHref(INFO_PAGE_PATHS[key], locale));
     }
     await expect(
-      footer.getByRole("link", { name: footerLinks.guides }),
+      footer.getByRole("link", { name: footerLinks.guides, exact: true }),
       `${route} must link the localized guides index`,
     ).toHaveAttribute("href", localizedHref(GUIDES_PATH, locale));
 
@@ -230,7 +191,7 @@ test("footer lists every registered tool and published category", async ({
   }
 });
 
-test("both guide indexes link every localized guide", async ({ page }) => {
+test("every localized guide index links every guide", async ({ page }) => {
   for (const locale of LOCALE_CODES) {
     await page.goto(localizedHref(GUIDES_PATH, locale));
     for (const slug of GUIDE_SLUGS) {
@@ -243,7 +204,7 @@ test("both guide indexes link every localized guide", async ({ page }) => {
     }
   }
 
-  expect(GUIDE_ROUTES).toHaveLength(20);
+  expect(GUIDE_ROUTES).toHaveLength(70);
 });
 
 test("Categories navigation clears the sticky header from a non-home page", async ({
