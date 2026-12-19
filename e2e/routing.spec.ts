@@ -40,9 +40,9 @@ const UNSUPPORTED_PREFIXES = [
   "/en",
   "/en/",
   "/en/percentage-calculator",
-  "/fr",
-  "/fr/",
   "/de",
+  "/de/",
+  "/ja",
 ];
 
 const ALTERNATE_EXPECTATIONS: Record<
@@ -67,15 +67,21 @@ const ALTERNATE_EXPECTATIONS: Record<
   }),
 );
 
-test("English URLs stay unprefixed and Spanish keeps its prefix", async () => {
-  expect(NON_DEFAULT_LOCALES).toContain("es");
+test("English URLs stay unprefixed and every added locale keeps its prefix", async () => {
+  expect(NON_DEFAULT_LOCALES).toEqual(
+    expect.arrayContaining(["es", "fr", "zh", "hi", "ar", "ur"]),
+  );
   expect(pageUrl("/percentage-calculator", defaultLocale)).toBe(
     "https://appkitx.com/percentage-calculator/",
   );
   expect(pageUrl("/percentage-calculator", "es")).toBe(
     "https://appkitx.com/es/percentage-calculator/",
   );
-  expect(pageUrl("/", "es")).toBe("https://appkitx.com/es/");
+  expect(pageUrl("/percentage-calculator", "fr")).toBe(
+    "https://appkitx.com/fr/percentage-calculator/",
+  );
+  expect(pageUrl("/", "ar")).toBe("https://appkitx.com/ar/");
+  expect(pageUrl("/", "ur")).toBe("https://appkitx.com/ur/");
   expect(TRANSLATED_PATHS).toEqual(
     expect.arrayContaining([
       "/",
@@ -138,8 +144,8 @@ test("a locale-prefixed URL outside the supported set renders the noindex 404 pa
 test("every indexable page advertises reciprocal alternates and x-default", async ({
   page,
 }) => {
-  /* 160 locale-page visits exceed the default 30s under parallel browsers. */
-  test.setTimeout(120_000);
+  /* 357 locale-page visits exceed the default 30s under parallel browsers. */
+  test.setTimeout(600_000);
   for (const [path, links] of Object.entries(ALTERNATE_EXPECTATIONS)) {
     await page.goto(path);
     await expect(

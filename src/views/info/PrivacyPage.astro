@@ -1,6 +1,7 @@
 ---
 import InfoPageLayout from "../../layouts/InfoPageLayout.astro";
 import { defaultLocale, type LocaleCode } from "../../i18n/config";
+import { INFO_CONTENT } from "../../i18n/info-content";
 import {
   CONTACT_EMAIL,
   GOVERNING_JURISDICTION,
@@ -16,10 +17,11 @@ interface Props {
 const { locale = defaultLocale } = Astro.props;
 const copy = INFO_COPY[locale];
 const isEs = locale === "es";
+const generated = INFO_CONTENT[locale]?.pages.privacy;
 
 const translationNote = isEs
   ? "Traducción al español provisional. La versión inglesa es la versión de referencia y prevalece en caso de discrepancia."
-  : undefined;
+  : INFO_CONTENT[locale]?.note;
 ---
 
 <InfoPageLayout
@@ -28,7 +30,8 @@ const translationNote = isEs
   description={
     isEs
       ? "Cómo trata AppKitX los datos: herramientas en el navegador, preferencia de idioma, alojamiento y analítica de Cloudflare, Google Analytics con consentimiento, informes CSP y contacto."
-      : "How AppKitX handles data: browser-only tools, language preference storage, Cloudflare hosting, Google Analytics with consent, CSP reports, and contact messages."
+      : (generated?.description ??
+        "How AppKitX handles data: browser-only tools, language preference storage, Cloudflare hosting, Google Analytics with consent, CSP reports, and contact messages.")
   }
   current="privacy"
   lastUpdated={PRIVACY_LAST_UPDATED}
@@ -402,6 +405,8 @@ const translationNote = isEs
         .
       </p>
     </>
+  ) : generated ? (
+    <Fragment set:html={generated.bodyHtml} />
   ) : (
     <>
       <p>

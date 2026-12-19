@@ -6,12 +6,17 @@ Automated tests prove completeness, placeholder parity, and code-span parity. Th
 
 ## Status ledger
 
-| Locale         | URL     | Status      | Reviewer | Reviewed at | Scope | Verdict | Notes                                                                                                                                                                 |
-| -------------- | ------- | ----------- | -------- | ----------- | ----- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| English (`en`) | `/`     | Source      | —        | —           | —     | —       | Source language; no translation review applies.                                                                                                                       |
-| Spanish (`es`) | `/es/…` | Provisional | —        | —           | —     | —       | Copy was compared against the English source using an online translation service. Native-speaker review has not been recorded; no native-speaker approval is claimed. |
+| Locale         | URL     | Status      | Reviewer | Reviewed at | Scope | Verdict | Notes                                                                                                                                                                                                             |
+| -------------- | ------- | ----------- | -------- | ----------- | ----- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| English (`en`) | `/`     | Source      | —        | —           | —     | —       | Source language; no translation review applies.                                                                                                                                                                   |
+| Spanish (`es`) | `/es/…` | Provisional | —        | —           | —     | —       | Copy was compared against the English source using an online translation service. Native-speaker review has not been recorded; no native-speaker approval is claimed.                                             |
+| French (`fr`)  | `/fr/…` | Provisional | —        | —           | —     | —       | Copy was translated from the English source with an online translation service, including the dictionary, guides, and information pages. Native-speaker review has not been recorded.                             |
+| Chinese (`zh`) | `/zh/…` | Provisional | —        | —           | —     | —       | Simplified Chinese copy was translated from the English source with an online translation service, including the dictionary, guides, and information pages. Native-speaker review has not been recorded.          |
+| Hindi (`hi`)   | `/hi/…` | Provisional | —        | —           | —     | —       | Copy was translated from the English source with an online translation service, including the dictionary, guides, and information pages. Native-speaker review has not been recorded.                             |
+| Arabic (`ar`)  | `/ar/…` | Provisional | —        | —           | —     | —       | Copy was translated from the English source with an online translation service, including the dictionary, guides, and information pages. Native-speaker review has not been recorded; pages render right-to-left. |
+| Urdu (`ur`)    | `/ur/…` | Provisional | —        | —           | —     | —       | Copy was translated from the English source with an online translation service, including the dictionary, guides, and information pages. Native-speaker review has not been recorded; pages render right-to-left. |
 
-`es` is the only locale in the explicit `PROVISIONAL_LOCALES` allowlist. A new locale must not be added to that allowlist without a documented product decision; the normal path is a complete review before registration.
+`es`, `fr`, `zh`, `hi`, `ar`, and `ur` are the locales in the explicit `PROVISIONAL_LOCALES` allowlist. They were added on the owner's 2026-12-17 request as provisional machine translations; a new locale must not be added to that allowlist without a documented product decision, and the normal path remains a complete review before registration.
 
 ## What a review record contains
 
@@ -60,7 +65,7 @@ Record only what was verified. Only `reviewerType: "native-speaker"` permits the
 
 ## Current review scope
 
-At the time of this ledger update, the Spanish review covers the complete dictionary (`src/i18n/dictionaries/es.ts`), both tool pages, the calculators category page, homepage placeholders, navigation/footer, validation and error strings, metadata titles/descriptions, and search keywords.
+The Spanish provisional copy covers the complete dictionary (`src/i18n/dictionaries/es.ts`), category pages, homepage placeholders, navigation/footer, validation and error strings, metadata titles/descriptions, and search keywords. The added provisional locales (French, Simplified Chinese, Hindi, Arabic, and Urdu) cover the complete dictionaries (`src/i18n/dictionaries/<code>.ts`), localized guide collection (`src/content/guides/<code>/`), and information-page bodies (`src/i18n/info-content/<code>.ts`); all await native-speaker review.
 
 ## Release gate
 
@@ -73,4 +78,4 @@ A locale may be advertised as supported only when:
 5. Screenshots and keyboard/320px checks are recorded.
 6. No open translation defects remain.
 
-Spanish remains provisional until a review record above replaces this row. Do not mark it reviewed, remove the caveat, or claim native approval without that evidence.
+Spanish and the five added locales remain provisional until a review record above replaces their rows. Do not mark them reviewed, remove the caveat, or claim native approval without that evidence.

@@ -31,11 +31,11 @@ Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (
 | Word Counter                 | Text tools      | `/word-counter`                 | `/es/word-counter`                 |
 | Case Converter               | Text tools      | `/case-converter`               | `/es/case-converter`               |
 
-Category landing pages are live in both locales for [Calculators](/calculators), [Converters](/converters), [Developer tools](/developer-tools), [Date & time](/date-time), and [Text tools](/text-tools).
+Category landing pages are live in every registered locale for [Calculators](/calculators), [Converters](/converters), [Developer tools](/developer-tools), [Date & time](/date-time), and [Text tools](/text-tools).
 
-The M10.15 / M10.15.1 public-site release adds a bilingual PC-hardware editorial library: ten source-based guides in English (`/guides/`) and Spanish (`/es/guides/`), plus About, Contact, Privacy Policy, Terms of Use, and Affiliate Disclosure pages in both locales. The legal pages are deployed as visible drafts with review notices and must not be presented as final or compliant until the owner inputs in [PC-BUILDER-M10-15-OWNER-INPUTS.md](./doc/PC-BUILDER-M10-15-OWNER-INPUTS.md) are resolved. The guides are research-based and do not claim hands-on testing, benchmarks, or product ownership. The public contact address is `appkitx@gmail.com`. The PC Builder remains development-only and has no public route, navigation entry, or sitemap entry.
+The M10.15 / M10.15.1 public-site editorial library is available in every registered locale: ten source-based PC-hardware guides per locale (starting at `/guides/` and `/es/guides/`), plus About, Contact, Privacy Policy, Terms of Use, and Affiliate Disclosure pages. The legal pages are deployed as visible drafts with review notices and must not be presented as final or compliant until the owner inputs in [PC-BUILDER-M10-15-OWNER-INPUTS.md](./doc/PC-BUILDER-M10-15-OWNER-INPUTS.md) are resolved. The guides are research-based and do not claim hands-on testing, benchmarks, or product ownership. The public contact address is `appkitx@gmail.com`. The PC Builder remains development-only and has no public route, navigation entry, or sitemap entry.
 
-Global search (⌘K / Ctrl+K palette, hero search, nav trigger) searches the typed tool registry, localized per page. English is the source locale and Spanish (`/es/…`) is shipped as a provisional translation (see [Translation status](#translation-status)).
+Global search (⌘K / Ctrl+K palette, hero search, nav trigger) searches the typed tool registry, localized per page. English is the source locale; Spanish (`/es/…`), French (`/fr/…`), Simplified Chinese (`/zh/…`), Hindi (`/hi/…`), Arabic (`/ar/…`), and Urdu (`/ur/…`) are shipped as provisional translations (see [Translation status](#translation-status)).
 
 ### Unit Converter
 
@@ -63,18 +63,23 @@ Production pages load Google Analytics 4 (measurement ID `G-YF9V8GSC89`) with Go
 
 ## Languages
 
-Locale support is registry-driven: `src/i18n/config.ts` is the single source of truth, and the Astro i18n routing, the sitemap `i18n` option, the hreflang alternates, and the language switcher all derive from it. English is the default locale and stays unprefixed; every other locale is served under its prefix (for example `/es/`).
+Locale support is registry-driven: `src/i18n/config.ts` is the single source of truth, and the Astro i18n routing, the sitemap `i18n` option, the hreflang alternates, and the language switcher all derive from it. English is the default locale and stays unprefixed; every other locale is served under its prefix: Spanish `/es/`, French `/fr/`, Simplified Chinese `/zh/`, Hindi `/hi/`, Arabic `/ar/`, and Urdu `/ur/`. Arabic and Urdu render right-to-left (`dir="rtl"`).
 
 ### Translation status
 
 Each locale carries machine-readable provenance in `src/i18n/config.ts`: `source` (the language the copy is written in), `provisional` (served, but no human review recorded), or `reviewed` (a complete review record exists). Automated tests prove structural completeness and token parity; they never prove linguistic quality.
 
-| Locale  | URL     | Status      | Review                                                                                                                                                               |
-| ------- | ------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| English | `/`     | Source      | —                                                                                                                                                                    |
-| Spanish | `/es/…` | Provisional | Copy compared against the English source using an online translation service. No native-speaker review has been recorded, and no native-speaker approval is claimed. |
+| Locale               | URL     | Status      | Review                                                                                                                                                                                       |
+| -------------------- | ------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| English              | `/`     | Source      | —                                                                                                                                                                                            |
+| Spanish              | `/es/…` | Provisional | Copy compared against the English source using an online translation service. No native-speaker review has been recorded, and no native-speaker approval is claimed.                         |
+| French               | `/fr/…` | Provisional | Copy translated from the English source with an online translation service, including guides and information-page bodies. No native-speaker review has been recorded.                        |
+| Chinese (Simplified) | `/zh/…` | Provisional | Copy translated from the English source with an online translation service, including guides and information-page bodies. No native-speaker review has been recorded.                        |
+| Hindi                | `/hi/…` | Provisional | Copy translated from the English source with an online translation service, including guides and information-page bodies. No native-speaker review has been recorded.                        |
+| Arabic               | `/ar/…` | Provisional | Copy translated from the English source with an online translation service, including guides and information-page bodies. No native-speaker review has been recorded; renders right-to-left. |
+| Urdu                 | `/ur/…` | Provisional | Copy translated from the English source with an online translation service, including guides and information-page bodies. No native-speaker review has been recorded; renders right-to-left. |
 
-Spanish is the only entry in the explicit `PROVISIONAL_LOCALES` allowlist. The outstanding review, record template, and review checklist live in [TRANSLATION-REVIEWS.md](./doc/TRANSLATION-REVIEWS.md). While Spanish remains provisional, the language switcher shows a “Traducción provisional” caption.
+All six non-default locales are entries in the explicit `PROVISIONAL_LOCALES` allowlist. The outstanding review, record template, and review checklist live in [TRANSLATION-REVIEWS.md](./doc/TRANSLATION-REVIEWS.md). While a locale remains provisional, the language switcher shows a localized provisional-translation caption. English remains the reference version for the translated legal pages and guides; each added locale keeps its own translated copy pending native-speaker review.
 
 ### Adding a language
 
@@ -96,8 +101,8 @@ Do not register a language or expose it in the switcher until its translations a
 
 - Every indexable page carries a self-referencing canonical and reciprocal `hreflang` alternates for every supported locale, with `x-default` pointing at the unprefixed English URL — in the HTML head only. This includes the guide index, every guide, and the information pages.
 - Every indexable page also shares one 1200×630 PNG social preview image at `/images/appkitx-og.png`, with localized alt text, explicit dimensions, and `summary_large_image` Twitter metadata. Guide articles use `og:type=article` with publication and modification timestamps.
-- The sitemap pairs each translated page with its `en`/`es` alternates (emitted by `@astrojs/sitemap` from the registry via `sitemapI18n()`); it never contains `x-default` — the plugin has no support for it — and never lists `/en` URLs.
-- **404 limitation**: static output has a single `404.html`, so unknown paths — including `/es/…` paths — serve the English noindex 404 page. Localized 404s are a future enhancement.
+- The sitemap pairs each translated page with its alternates for every registered locale (emitted by `@astrojs/sitemap` from the registry via `sitemapI18n()`); it never contains `x-default` — the plugin has no support for it — and never lists `/en` URLs.
+- **404 limitation**: static output has a single `404.html`, so unknown paths — including locale-prefixed paths — serve the English noindex 404 page. Localized 404s are a future enhancement.
 
 ## Tools
 
@@ -114,7 +119,7 @@ Category landing pages are registry-driven. `src/lib/categories.ts` owns the tax
 - **Publication rule**: a category page ships when the category has at least `CATEGORY_PAGE_MIN_TOOLS` (2) registered tools. One-tool categories stay unpublished — a single-card page adds crawl surface without discovery value — and their URLs 404. `/calculators/` (English) and `/es/calculators/` (Spanish) are live.
 - **Adding a category page**: add localized `categories.<Category>.page` copy to every dictionary — title, metaDescription, toolsHeading, and genuinely category-specific intro paragraphs (no repeated SEO templates, no claims the tools do not support) — then add the thin route wrappers `src/pages/<slug>.astro` and `src/pages/[locale]/<slug>.astro` for the shared `CategoryView` and run the standard validation. The dictionary-parity test fails until every locale has the page copy, and `CategoryView` fails the build if the category is under the two-tool threshold or missing copy.
 - **Linking**: homepage chips and the footer Categories column activate automatically for published categories; each tool page links its category from the Related tools section ("See all"). Unpublished categories keep their in-page anchor on the homepage and render as plain text in the footer — never as links.
-- **SEO**: category pages are indexable and carry a self-canonical, reciprocal `hreflang` alternates plus `x-default`, `BreadcrumbList` and `CollectionPage` JSON-LD, and the standard en/es sitemap pairing. Unpublished categories are never built, listed, or linked.
+- **SEO**: category pages are indexable and carry a self-canonical, reciprocal `hreflang` alternates plus `x-default`, `BreadcrumbList` and `CollectionPage` JSON-LD, and the standard sitemap pairing across every registered locale. Unpublished categories are never built, listed, or linked.
 
 ## Analytics and real user measurements
 
@@ -162,7 +167,7 @@ No Google account or Search Console setting is accessed or modified by this repo
 
 ### Automated checks (this repository)
 
-- `npm run build` emits `dist/sitemap-index.xml` (referenced from `robots.txt`) and `dist/sitemap-0.xml` via `@astrojs/sitemap`, with the en/es alternates derived from the locale registry, no `/en` URLs, no `x-default`, and no 404.
+- `npm run build` emits `dist/sitemap-index.xml` (referenced from `robots.txt`) and `dist/sitemap-0.xml` via `@astrojs/sitemap`, with alternates for every registered locale derived from the registry, no `/en` URLs, no `x-default`, and no 404.
 - `npm run build` also emits `dist/llms.txt`, generated from the tool registry and the English guide collection, so AI crawlers get the same tool and guide index without a second hand-maintained list.
 - Every indexable page emits one site-wide `Organization` node with the `https://appkitx.com/#organization` `@id`; `WebSite`, `WebApplication`, and `Article` publisher fields reference that id. `sameAs` lists only the owned, verified `https://dev.to/appkitx` profile.
 - `npm test` asserts that the sitemap i18n configuration follows the locale registry (`tests/routing.test.ts`) and that canonical URL forms and the JSON-LD builders are consistent for every shipped page (`tests/seo.test.ts`).

@@ -64,7 +64,7 @@ const options = Object.values(locales).map((meta) => ({
 
   <nav
     aria-label={t.language.ariaLabel}
-    class="absolute top-full right-0 z-50 mt-2 w-56 rounded-md border border-border-subtle bg-surface p-2 shadow-md"
+    class="absolute end-0 top-full z-50 mt-2 max-h-[70vh] w-56 overflow-y-auto rounded-md border border-border-subtle bg-surface p-2 shadow-md"
   >
     <ul class="flex flex-col">
       {options.map((option) => (

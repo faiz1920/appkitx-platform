@@ -27,18 +27,27 @@ describe("shipped translation registry", () => {
     expect(english.translation.review).toBeUndefined();
   });
 
-  it("keeps Spanish provisional without a review record", () => {
-    const spanish = getLocale("es");
-    expect(spanish.translation.status).toBe("provisional");
-    expect(spanish.translation.review).toBeUndefined();
+  it("keeps every non-default locale provisional without a review record", () => {
+    for (const code of ["es", "fr", "zh", "hi", "ar", "ur"] as const) {
+      const meta = getLocale(code);
+      expect(meta.translation.status, code).toBe("provisional");
+      expect(meta.translation.review, code).toBeUndefined();
+    }
   });
 
-  it("allowlists Spanish as the only provisional locale", () => {
-    expect(Object.keys(PROVISIONAL_LOCALES)).toEqual(["es"]);
-    expect(PROVISIONAL_LOCALES.es.reason).toMatch(
-      /online translation service/i,
-    );
-    expect(PROVISIONAL_LOCALES.es.reason).toMatch(/native-speaker review/i);
+  it("documents why each provisional locale is allowlisted", () => {
+    expect(Object.keys(PROVISIONAL_LOCALES)).toEqual([
+      "es",
+      "fr",
+      "zh",
+      "hi",
+      "ar",
+      "ur",
+    ]);
+    for (const [code, entry] of Object.entries(PROVISIONAL_LOCALES)) {
+      expect(entry.reason, code).toMatch(/online translation service/i);
+      expect(entry.reason, code).toMatch(/native-speaker review/i);
+    }
   });
 
   it("keeps the allowlist in sync with the registry", () => {

@@ -2,6 +2,7 @@
 import InfoPageLayout from "../../layouts/InfoPageLayout.astro";
 import AffiliateDisclosure from "../../components/AffiliateDisclosure.astro";
 import { defaultLocale, type LocaleCode } from "../../i18n/config";
+import { INFO_CONTENT } from "../../i18n/info-content";
 import {
   CONTACT_EMAIL,
   INFO_COPY,
@@ -16,10 +17,11 @@ interface Props {
 const { locale = defaultLocale } = Astro.props;
 const copy = INFO_COPY[locale];
 const isEs = locale === "es";
+const generated = INFO_CONTENT[locale]?.pages.affiliateDisclosure;
 
 const translationNote = isEs
   ? "Traducción al español provisional. La versión inglesa es la versión de referencia y prevalece en caso de discrepancia."
-  : undefined;
+  : INFO_CONTENT[locale]?.note;
 ---
 
 <InfoPageLayout
@@ -28,7 +30,8 @@ const translationNote = isEs
   description={
     isEs
       ? "Divulgación de afiliados de AppKitX: hoy no hay ningún programa de afiliados activo y cualquier enlace con comisión se divulgará claramente."
-      : "AppKitX's affiliate disclosure: no affiliate program is active today, and any future commission link will be disclosed clearly."
+      : (generated?.description ??
+        "AppKitX's affiliate disclosure: no affiliate program is active today, and any future commission link will be disclosed clearly.")
   }
   current="affiliateDisclosure"
   lastUpdated={LEGAL_LAST_UPDATED}
@@ -126,6 +129,8 @@ const translationNote = isEs
         </li>
       </ul>
     </>
+  ) : generated ? (
+    <Fragment set:html={generated.bodyHtml} />
   ) : (
     <>
       <h2>Current status</h2>

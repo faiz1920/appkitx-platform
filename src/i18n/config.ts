@@ -1,6 +1,11 @@
 import type { Dictionary } from "./dictionary";
 import { en } from "./dictionaries/en";
 import { es } from "./dictionaries/es";
+import { fr } from "./dictionaries/fr";
+import { zh } from "./dictionaries/zh";
+import { hi } from "./dictionaries/hi";
+import { ar } from "./dictionaries/ar";
+import { ur } from "./dictionaries/ur";
 
 /** Text direction for a locale. */
 export type TextDirection = "ltr" | "rtl";
@@ -96,6 +101,61 @@ export const locales = {
     status: "supported",
     translation: { status: "provisional" },
   },
+  fr: {
+    code: "fr",
+    nativeName: "Français",
+    englishName: "French",
+    hreflang: "fr",
+    ogLocale: "fr_FR",
+    dir: "ltr",
+    intlLocale: "fr-FR",
+    status: "supported",
+    translation: { status: "provisional" },
+  },
+  zh: {
+    code: "zh",
+    nativeName: "简体中文",
+    englishName: "Chinese (Simplified)",
+    hreflang: "zh-Hans",
+    ogLocale: "zh_CN",
+    dir: "ltr",
+    intlLocale: "zh-CN",
+    status: "supported",
+    translation: { status: "provisional" },
+  },
+  hi: {
+    code: "hi",
+    nativeName: "हिन्दी",
+    englishName: "Hindi",
+    hreflang: "hi",
+    ogLocale: "hi_IN",
+    dir: "ltr",
+    intlLocale: "hi-IN",
+    status: "supported",
+    translation: { status: "provisional" },
+  },
+  ar: {
+    code: "ar",
+    nativeName: "العربية",
+    englishName: "Arabic",
+    hreflang: "ar",
+    ogLocale: "ar_AR",
+    dir: "rtl",
+    intlLocale: "ar",
+    status: "supported",
+    translation: { status: "provisional" },
+  },
+  ur: {
+    code: "ur",
+    nativeName: "اردو",
+    englishName: "Urdu",
+    hreflang: "ur",
+    ogLocale: "ur_PK",
+    dir: "rtl",
+    intlLocale: "ur-PK",
+    status: "supported",
+    translation: { status: "provisional" },
+  },
 } as const satisfies Record<string, LocaleMeta>;
 
 export type LocaleCode = keyof typeof locales;
@@ -113,6 +173,26 @@ export const PROVISIONAL_LOCALES = {
     reason:
       "Spanish copy was compared against the English source with an online translation service; native-speaker review has not been recorded.",
   },
+  fr: {
+    reason:
+      "French copy was generated from the English source with an online translation service; native-speaker review has not been recorded.",
+  },
+  zh: {
+    reason:
+      "Simplified Chinese copy was generated from the English source with an online translation service; native-speaker review has not been recorded.",
+  },
+  hi: {
+    reason:
+      "Hindi copy was generated from the English source with an online translation service; native-speaker review has not been recorded.",
+  },
+  ar: {
+    reason:
+      "Arabic copy was generated from the English source with an online translation service; native-speaker review has not been recorded.",
+  },
+  ur: {
+    reason:
+      "Urdu copy was generated from the English source with an online translation service; native-speaker review has not been recorded.",
+  },
 } as const satisfies Partial<Record<LocaleCode, { reason: string }>>;
 
 /*
@@ -121,7 +201,15 @@ export const PROVISIONAL_LOCALES = {
  * compile-time error: a locale can never be registered without one, and a
  * dictionary can never be partially typed with fallback entries.
  */
-export const dictionaries: Record<LocaleCode, Dictionary> = { en, es };
+export const dictionaries: Record<LocaleCode, Dictionary> = {
+  en,
+  es,
+  fr,
+  zh,
+  hi,
+  ar,
+  ur,
+};
 
 export function getLocale(locale: LocaleCode = defaultLocale): LocaleMeta {
   return locales[locale];

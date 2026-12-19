@@ -7,6 +7,7 @@ import {
   locales,
 } from "../src/i18n/config";
 import { en } from "../src/i18n/dictionaries/en";
+import { AFFILIATE_DISCLOSURE_COPY } from "../src/i18n/affiliate-copy";
 import type { Dictionary } from "../src/i18n/dictionary";
 import { interpolate } from "../src/i18n/interpolate";
 
@@ -92,9 +93,59 @@ describe("locale registry", () => {
     expect(meta.dir).toBe("ltr");
   });
 
+  it("registers French, Chinese, Hindi, Arabic, and Urdu with RTL for Arabic and Urdu", () => {
+    expect(getLocale("fr")).toMatchObject({
+      nativeName: "Français",
+      hreflang: "fr",
+      ogLocale: "fr_FR",
+      dir: "ltr",
+      intlLocale: "fr-FR",
+    });
+    expect(getLocale("zh")).toMatchObject({
+      nativeName: "简体中文",
+      hreflang: "zh-Hans",
+      ogLocale: "zh_CN",
+      dir: "ltr",
+      intlLocale: "zh-CN",
+    });
+    expect(getLocale("hi")).toMatchObject({
+      nativeName: "हिन्दी",
+      hreflang: "hi",
+      ogLocale: "hi_IN",
+      dir: "ltr",
+      intlLocale: "hi-IN",
+    });
+    expect(getLocale("ar")).toMatchObject({
+      nativeName: "العربية",
+      hreflang: "ar",
+      ogLocale: "ar_AR",
+      dir: "rtl",
+    });
+    expect(getLocale("ur")).toMatchObject({
+      nativeName: "اردو",
+      hreflang: "ur",
+      ogLocale: "ur_PK",
+      dir: "rtl",
+      intlLocale: "ur-PK",
+    });
+  });
+
   it("never falls back to another locale's dictionary", () => {
     expect(dictionaries.en).toBe(en);
     expect(getDictionary(defaultLocale)).toBe(en);
+  });
+
+  it("localizes the affiliate disclosure for every registered locale", () => {
+    expect(Object.keys(AFFILIATE_DISCLOSURE_COPY).sort()).toEqual(
+      Object.keys(locales).sort(),
+    );
+    for (const [code, copy] of Object.entries(AFFILIATE_DISCLOSURE_COPY)) {
+      for (const value of [copy.ariaLabel, copy.label, copy.body, copy.link]) {
+        expect(value.trim(), `${code} affiliate copy`).not.toBe("");
+      }
+    }
+    expect(AFFILIATE_DISCLOSURE_COPY.es.label).toBe("Divulgación de afiliados");
+    expect(AFFILIATE_DISCLOSURE_COPY.en.label).toBe("Affiliate disclosure");
   });
 });
 

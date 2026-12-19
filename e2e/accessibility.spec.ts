@@ -47,7 +47,15 @@ const REPRESENTATIVE_ROUTES = [
   { path: guideHref("how-to-choose-a-cpu", "es"), lang: "es" },
   { path: infoPageHref("privacy", "en"), lang: "en" },
   { path: infoPageHref("privacy", "es"), lang: "es" },
+  { path: infoPageHref("privacy", "ar"), lang: "ar" },
+  { path: infoPageHref("privacy", "zh"), lang: "zh-Hans" },
   { path: infoPageHref("contact", "en"), lang: "en" },
+  { path: "/fr/", lang: "fr" },
+  { path: "/fr/percentage-calculator/", lang: "fr" },
+  { path: "/hi/percentage-calculator/", lang: "hi" },
+  { path: "/ur/percentage-calculator/", lang: "ur" },
+  { path: guideIndexHref("ar"), lang: "ar" },
+  { path: guideHref("how-to-choose-a-cpu", "ur"), lang: "ur" },
   { path: "/this-page-does-not-exist/", lang: "en", notFound: true },
 ] as const;
 
@@ -143,8 +151,8 @@ test("article and information layouts expose accessible names and current-langua
 test("visible links, buttons, and form controls have accessible names", async ({
   page,
 }) => {
-  /* 24 representative routes with per-control assertions exceed 30s on Firefox. */
-  test.setTimeout(90_000);
+  /* Representative routes with per-control assertions exceed 30s on Firefox. */
+  test.setTimeout(120_000);
 
   for (const route of REPRESENTATIVE_ROUTES) {
     await page.goto(route.path);

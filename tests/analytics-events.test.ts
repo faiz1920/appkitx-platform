@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { locales } from "../src/i18n/config";
 import {
+  TOOL_EVENT_LOCALES,
   TOOL_EVENT_NAMES,
   buildToolEventParams,
+  isToolEventLocale,
   readAnalyticsConsent,
   sendToolEvent,
   toolSlugFromPath,
@@ -80,6 +83,29 @@ describe("tool analytics event schema", () => {
     expect(params).not.toHaveProperty("destination_tool");
   });
 
+  it("accepts every registered locale and rejects unknown codes", () => {
+    expect([...TOOL_EVENT_LOCALES].sort()).toEqual(Object.keys(locales).sort());
+    for (const locale of TOOL_EVENT_LOCALES) {
+      expect(isToolEventLocale(locale), locale).toBe(true);
+      expect(
+        buildToolEventParams("tool_view", {
+          toolSlug: "age-calculator",
+          toolCategory: "calculators",
+          locale,
+        }),
+        locale,
+      ).toMatchObject({ locale });
+    }
+    expect(isToolEventLocale("de")).toBe(false);
+    expect(isToolEventLocale("")).toBe(false);
+  });
+
+  it("already has every registered locale on the client-facing list", () => {
+    for (const code of Object.keys(locales)) {
+      expect(TOOL_EVENT_LOCALES).toContain(code);
+    }
+  });
+
   it("rejects values outside the schema", () => {
     expect(
       buildToolEventParams("tool_view", {
@@ -99,7 +125,7 @@ describe("tool analytics event schema", () => {
       buildToolEventParams("tool_view", {
         toolSlug: "age-calculator",
         toolCategory: "calculators",
-        locale: "fr" as "en",
+        locale: "de" as "en",
       }),
     ).toBeNull();
     expect(
@@ -311,15 +337,21 @@ describe("tool category mapping", () => {
 });
 
 describe("tool slug derivation", () => {
-  it("normalises English and Spanish tool paths", () => {
+  it("normalises every locale's tool paths", () => {
     expect(toolSlugFromPath("/age-calculator/")).toBe("age-calculator");
-    expect(toolSlugFromPath("/es/age-calculator/")).toBe("age-calculator");
     expect(toolSlugFromPath("/age-calculator")).toBe("age-calculator");
+    for (const locale of TOOL_EVENT_LOCALES) {
+      const prefix = locale === "en" ? "" : `/${locale}`;
+      expect(toolSlugFromPath(`${prefix}/age-calculator/`), locale).toBe(
+        "age-calculator",
+      );
+    }
   });
 
   it("rejects empty, category and malformed paths", () => {
     expect(toolSlugFromPath("/")).toBeNull();
     expect(toolSlugFromPath("/es/")).toBeNull();
+    expect(toolSlugFromPath("/ar/")).toBeNull();
     expect(toolSlugFromPath("/Age Calculator/")).toBeNull();
     expect(toolSlugFromPath("/age_calculator/")).toBeNull();
   });
