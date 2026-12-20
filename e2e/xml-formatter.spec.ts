@@ -589,7 +589,7 @@ test("exposes canonical, alternates, structured data, and sitemap entries", asyn
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  expect(urls).toHaveLength(357);
+  expect(urls).toHaveLength(364);
   expect(urls).toContain("https://appkitx.com/xml-formatter/");
   expect(urls).toContain("https://appkitx.com/es/xml-formatter/");
   expect(sitemap).not.toContain("pc-builder");

@@ -2043,6 +2043,144 @@ export const fr: Dictionary = {
         },
       ],
     },
+    sgpaCalculator: {
+      title: "Calculateur SGPA — AppKitX",
+      metaDescription:
+        "Calculatrice SGPA gratuite : saisissez les crédits de cours semestriels et les notes sur une échelle de 10 points ou personnalisée, et obtenez votre SGPA pondéré en crédits, le total des crédits et le nombre de cours. Aucun compte requis.",
+      name: "Calculateur SGPA",
+      description:
+        "Calculez un SGPA pondéré en crédits pour votre semestre à partir des notes de cours et des crédits, avec une échelle de notation modifiable en 10 points.",
+      cardDescription:
+        "Calculez le semestre SGPA à partir des crédits de cours et des notes.",
+      keywords: [
+        "sgpa",
+        "calculateur sgpa",
+        "semestre gpa",
+        "moyenne pondérée semestrielle",
+        "comment calculer le sgpa",
+        "sgpa pondéré en fonction du crédit",
+        "Échelle de notation sur 10 points",
+        "collège sgpa",
+        "université sgpa",
+        "calculateur de résultats semestriels",
+      ],
+      coursesHeading: "Cours semestriels",
+      courseLimit: "Jusqu'à 30 cours.",
+      emptyRowsHint:
+        "Les lignes complètement vides sont ignorées ; toute ligne avec un nom, des crédits ou une note doit être complète.",
+      addCourse: "Ajouter un cours",
+      removeCourse: "Supprimer un cours {index}",
+      courseNameLabel: "Nom du cours {index} (facultatif)",
+      courseNamePlaceholder: "par ex. Structures de données",
+      creditsLabel: "Crédits {index}",
+      creditsPlaceholder: "3",
+      gradeLabel: "Note {index}",
+      gradePlaceholder: "Sélectionner la note",
+      gradePoints: "{points} points",
+      calculate: "Calculer SGPA",
+      reset: "Réinitialiser",
+      activeScaleLabel: "Échelle de notation active",
+      activeScaleDisplay: "{name} · maximum {max}",
+      defaultScaleName: "Exemple d'échelle de 10 points",
+      defaultScaleNote:
+        "Exemple de cartographie courant : vérifiez la politique de votre institution.",
+      scaleEditorSummary: "Personnaliser l'échelle de notation",
+      scaleNameLabel: "Nom de l'échelle",
+      scaleNamePlaceholder: "par ex. Échelle universitaire en 10 points",
+      scaleMaxLabel: "Maximum de l'échelle",
+      scaleMaxHint:
+        "Utilisez le maximum de points attribués par votre établissement. L'exemple par défaut est 10.0.",
+      scaleGradesLabel: "Cartographies de notes",
+      scaleGradeLabel: "Note {index}",
+      scalePointsLabel: "Points {index}",
+      addGrade: "Ajouter une note",
+      removeGrade: "Supprimer une note {index}",
+      applyScale: "Appliquer l'échelle",
+      resetScale: "Réinitialiser la valeur par défaut",
+      scaleApplied: "Échelle de notation appliquée.",
+      scaleAppliedInvalidated:
+        "Échelle de notation appliquée. Resélectionnez les notes marquées ci-dessous.",
+      scaleReset: "Échelle 10,0 par défaut restaurée.",
+      scaleResetInvalidated:
+        "Échelle 10,0 par défaut restaurée. Resélectionnez les notes marquées ci-dessous.",
+      resultLabel: "Résultat",
+      gpaUnit: "SGPA",
+      totalCreditsLabel: "Crédits totaux",
+      coursesIncludedLabel: "Cours inclus",
+      scaleUsedLabel: "Échelle de notation",
+      courseCountOne: "{count} cours",
+      courseCountMany: "{count} cours",
+      emptyTitle: "Non SGPA pour l'instant",
+      emptyHint: "Ajoutez des cours et sélectionnez Calculer SGPA.",
+      privacyTitle: "Calculé localement",
+      privacyBody:
+        "Les noms des cours, les crédits, les notes et les SGPA restent dans ce navigateur. Rien n'est téléchargé ou stocké.",
+      errors: {
+        noCourses: "Ajoutez au moins un cours avec des crédits et une note.",
+        creditsRequired: "Entrez les heures de crédit.",
+        creditsInvalid: "Entrez les heures de crédit valides.",
+        creditsRange: "Entrez les heures de crédit entre 0,1 et 30.",
+        gradeRequired: "Sélectionnez une note.",
+        gradeUnknown: "Choisissez une note dans l'échelle active.",
+        gradeInvalidated:
+          "Cette note n'est plus dans l'échelle active. Sélectionnez à nouveau une note.",
+        scaleNameRequired: "Entrez un nom de balance.",
+        scaleMaxInvalid: "Entrez un maximum d'échelle valide.",
+        scaleMaxRange: "Entrez une échelle maximale de 100 ou moins.",
+        noGrades: "Ajoutez au moins une note valide.",
+        scaleGradeRequired: "Saisissez une étiquette de note.",
+        scaleGradeDuplicate: "Les étiquettes de note doivent être uniques.",
+        scalePointsInvalid: "Saisissez des notes valides.",
+        scalePointsRange:
+          "Les notes ne peuvent pas dépasser le maximum de l'échelle de {max}.",
+      },
+      sections: [
+        {
+          heading: "Comment SGPA est calculé",
+          paragraphs: [
+            "SGPA est une moyenne pondérée en crédits des notes obtenues au cours d'un semestre : multipliez les notes de chaque cours par ses crédits, additionnez les résultats et divisez par le total des crédits.",
+            "La formule est `SGPA = Σ(credits × grade points) / Σ(credits)`. Le calcul conserve une précision totale et arrondit uniquement le SGPA affiché à deux décimales.",
+          ],
+        },
+        {
+          heading: "Crédits, cours et échelle de notation",
+          paragraphs: [
+            "Entrez 0,1 à 30 heures de crédit par cours. Les noms de cours sont facultatifs. Les lignes complètement vides sont ignorées, mais toute ligne comportant un nom, des crédits ou une note doit être complète. Jusqu'à 30 cours peuvent être inclus dans un calcul, et un SGPA partiel n'est jamais affiché.",
+            "L'échelle par défaut de 10 points est un exemple courant et non une norme universelle. Les universités diffèrent par les lettres de notes, les valeurs de points, les maxima et les règles de pondération. Utilisez l'éditeur d'échelle en fonction de votre institution ; la modification de l'échelle conserve les sélections valides et marque les notes qui doivent être à nouveau sélectionnées.",
+          ],
+        },
+        {
+          heading: "SGPA contre CGPA et GPA",
+          paragraphs: [
+            "SGPA couvre un semestre ; CGPA est généralement la moyenne pondérée en crédits de vos notes semestrielles pour l'ensemble du programme. Cette page calcule uniquement la valeur du semestre et n'applique pas les règles d'arrondi, de multiplicateurs de crédits ou de CGPA de votre université.",
+            "Pour une moyenne de cours de 4,0 ou sur une échelle personnalisée, utilisez la calculatrice [GPA](/gpa-calculator) ; pour convertir un CGPA en pourcentage à l'aide du multiplicateur officiel de votre université, utilisez la calculatrice [CGPA](/cgpa-calculator).",
+          ],
+        },
+        {
+          heading: "Exemples",
+          paragraphs: [
+            "Quatre cours : 4 crédits à O (10), 3 crédits à A (9), 3 crédits à B (8) et 2 crédits à P (4) donnent `(40 + 27 + 24 + 8) ÷ 12 = 8.25 SGPA`.",
+            "Une note zéro reste au dénominateur : 3 crédits à O (10) et 3 crédits à F (0) donnent `30 ÷ 6 = 5.00 SGPA`.",
+            "Les crédits décimaux fonctionnent de la même manière : 1,5 crédits en O (10) et 2,5 crédits en A (9) donnent `(15 + 22.5) ÷ 4 = 9.375`, affiché sous la forme 9,38.",
+          ],
+        },
+        {
+          heading: "Politique académique et limites",
+          items: [
+            "La calculatrice rapporte le SGPA pondéré à partir des valeurs que vous saisissez. Il n'applique pas de règles spécifiques à l'établissement telles que les cours répétés, la gestion des réussites/échecs, le transfert de crédits, les notes de grâce, le remplacement des notes, la notation relative ou les politiques d'arrondi.",
+            "Vérifiez la politique officielle et la carte de notes de votre établissement avant d'utiliser le résultat pour des décisions académiques.",
+            "Les crédits invalides négatifs, nuls ou fractionnaires et les notes inconnues sont rejetés plutôt que supprimés silencieusement.",
+            "Le maximum de l'échelle est plafonné à 100 ; Les notes ne peuvent pas être négatives, non finies ou supérieures au maximum de l'échelle, et les étiquettes de note doivent être uniques, en ignorant la casse.",
+          ],
+        },
+        {
+          heading: "Confidentialité",
+          paragraphs: [
+            "Les noms de cours, les crédits, les notes et les SGPA calculés sont traités dans ce navigateur. Ils ne sont jamais téléchargés, stockés dans le stockage du navigateur ou inclus dans un événement d'analyse.",
+          ],
+        },
+      ],
+    },
     unitConverter: {
       title: "Convertisseur d'unités — AppKitX",
       metaDescription:

@@ -1,0 +1,66 @@
+---
+import ToolLayout from "../layouts/ToolLayout.astro";
+import GpaCalculator from "../components/GpaCalculator.astro";
+import ProseText from "../components/ProseText.astro";
+import { getDictionary, type LocaleCode } from "../i18n/config";
+import { resolveLocalizedTools } from "../i18n/tool-catalog";
+import { localizedHref } from "../i18n/routing";
+import {
+  categoryPath,
+  isCategoryPublished,
+  toolCategory,
+} from "../lib/categories";
+import calculatorIcon from "lucide-static/icons/calculator.svg?raw";
+import graduationCapIcon from "lucide-static/icons/graduation-cap.svg?raw";
+import percentIcon from "lucide-static/icons/percent.svg?raw";
+import calendarCheckIcon from "lucide-static/icons/calendar-check.svg?raw";
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.sgpaCalculator;
+
+const category = toolCategory("/sgpa-calculator");
+const relatedHref = isCategoryPublished(category)
+  ? localizedHref(categoryPath(category), locale)
+  : undefined;
+
+const toolIcons: Record<string, string> = {
+  calculator: calculatorIcon,
+  "graduation-cap": graduationCapIcon,
+  percent: percentIcon,
+  "calendar-check": calendarCheckIcon,
+};
+const relatedTools = resolveLocalizedTools(locale, [
+  "/gpa-calculator",
+  "/cgpa-calculator",
+  "/percentage-calculator",
+  "/attendance-calculator",
+]).map((related) => ({
+  title: related.title,
+  description: related.description,
+  href: localizedHref(related.href, locale),
+  icon: toolIcons[related.icon] ?? "",
+}));
+---
+
+<ToolLayout
+  title={tool.title}
+  description={tool.metaDescription}
+  toolName={tool.name}
+  toolDescription={tool.description}
+  locale={locale}
+  breadcrumb={[
+    { label: t.toolLayout.breadcrumbHome, href: localizedHref("/", locale) },
+    { label: tool.name },
+  ]}
+  relatedTools={relatedTools}
+  relatedHref={relatedHref}
+>
+  <GpaCalculator slot="tool" locale={locale} toolKey="sgpaCalculator" />
+
+  <ProseText sections={tool.sections} locale={locale} />
+</ToolLayout>
