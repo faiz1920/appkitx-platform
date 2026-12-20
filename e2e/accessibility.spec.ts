@@ -56,6 +56,8 @@ const REPRESENTATIVE_ROUTES = [
   { path: "/ur/percentage-calculator/", lang: "ur" },
   { path: guideIndexHref("ar"), lang: "ar" },
   { path: guideHref("how-to-choose-a-cpu", "ur"), lang: "ur" },
+  { path: "/sgpa-calculator/", lang: "en" },
+  { path: "/es/sgpa-calculator/", lang: "es" },
   { path: "/this-page-does-not-exist/", lang: "en", notFound: true },
 ] as const;
 

@@ -63,6 +63,29 @@ describe("student calculator content depth", () => {
     }
   });
 
+  it("ships SGPA coursework and scale guidance in every locale", () => {
+    for (const locale of Object.keys(dictionaries) as LocaleCode[]) {
+      const tool = dictionaries[locale].tools.sgpaCalculator;
+      expect(
+        tool.sections.length,
+        `${locale} sgpaCalculator section count`,
+      ).toBeGreaterThanOrEqual(5);
+      const prose = tool.sections
+        .flatMap((section) => [
+          ...(section.paragraphs ?? []),
+          ...(section.items ?? []),
+        ])
+        .join(" ");
+      expect(prose, `${locale} SGPA prose`).toContain("SGPA");
+      expect(prose, `${locale} SGPA formula guidance`).toMatch(
+        /credits|créditos|crédits|学分|क्रेडिट|اعتمادات|کریڈٹ/i,
+      );
+      expect(tool.activeScaleDisplay).toContain("{name}");
+      expect(tool.activeScaleDisplay).toContain("{max}");
+      expect(tool.gpaUnit).toBe("SGPA");
+    }
+  });
+
   it("keeps the CBSE, VTU, KTU, Anna, JNTU and Delhi rules documented", () => {
     for (const locale of ["en", "es"] as const) {
       const sections = dictionaries[locale].tools.cgpaCalculator.sections;

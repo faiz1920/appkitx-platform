@@ -34,7 +34,7 @@ test("the English category page lists the registered calculators", async ({
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Open tool" });
-  await expect(cards).toHaveCount(14);
+  await expect(cards).toHaveCount(15);
   await expect(cards.nth(0)).toContainText("Percentage Calculator");
   await expect(cards.nth(0)).toHaveAttribute("href", "/percentage-calculator/");
   await expect(cards.nth(1)).toContainText("Discount Calculator");
@@ -72,6 +72,8 @@ test("the English category page lists the registered calculators", async ({
   await expect(cards.nth(12)).toHaveAttribute("href", "/marks-calculator/");
   await expect(cards.nth(13)).toContainText("Tip Calculator");
   await expect(cards.nth(13)).toHaveAttribute("href", "/tip-calculator/");
+  await expect(cards.nth(14)).toContainText("SGPA Calculator");
+  await expect(cards.nth(14)).toHaveAttribute("href", "/sgpa-calculator/");
 
   /* The converters belong to another category. */
   await expect(page.getByRole("main").getByText("Unit Converter")).toHaveCount(
@@ -113,7 +115,7 @@ test("the Spanish category page is fully localized", async ({ page }) => {
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Abrir herramienta" });
-  await expect(cards).toHaveCount(14);
+  await expect(cards).toHaveCount(15);
   await expect(cards.nth(0)).toContainText("Calculadora de porcentajes");
   await expect(cards.nth(0)).toHaveAttribute(
     "href",
@@ -167,6 +169,8 @@ test("the Spanish category page is fully localized", async ({ page }) => {
   await expect(cards.nth(12)).toHaveAttribute("href", "/es/marks-calculator/");
   await expect(cards.nth(13)).toContainText("Calculadora de propinas");
   await expect(cards.nth(13)).toHaveAttribute("href", "/es/tip-calculator/");
+  await expect(cards.nth(14)).toContainText("Calculadora de SGPA");
+  await expect(cards.nth(14)).toHaveAttribute("href", "/es/sgpa-calculator/");
 
   await page.screenshot({
     path: "test-results/category-calculators-es.png",

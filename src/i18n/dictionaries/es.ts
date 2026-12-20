@@ -1935,6 +1935,144 @@ export const es: Dictionary = {
         },
       ],
     },
+    sgpaCalculator: {
+      title: "Calculadora de SGPA — AppKitX",
+      metaDescription:
+        "Calculadora SGPA gratuita: ingrese los créditos de los cursos semestrales y los puntos de calificación en una escala personalizada o de 10 puntos, y obtenga su SGPA ponderado por créditos, el total de créditos y el recuento de cursos. No se necesita cuenta.",
+      name: "Calculadora de SGPA",
+      description:
+        "Calcule un SGPA ponderado por créditos para su semestre a partir de las calificaciones y los créditos del curso, con una escala de calificación editable de 10 puntos.",
+      cardDescription:
+        "Calcule el semestre SGPA a partir de los créditos y las calificaciones del curso.",
+      keywords: [
+        "sgpa",
+        "calculadora sgpa",
+        "GPA del semestre",
+        "promedio de calificaciones del semestre",
+        "cómo calcular sgpa",
+        "sgpa ponderado por crédito",
+        "escala de calificación de 10 puntos",
+        "universidad sgpa",
+        "universidad sgpa",
+        "calculadora de resultados del semestre",
+      ],
+      coursesHeading: "cursos semestrales",
+      courseLimit: "Hasta 30 cursos.",
+      emptyRowsHint:
+        "Se ignoran las filas completamente vacías; cualquier fila con nombre, créditos o calificación debe estar completa.",
+      addCourse: "Agregar curso",
+      removeCourse: "Eliminar curso {index}",
+      courseNameLabel: "Nombre del curso {index} (opcional)",
+      courseNamePlaceholder: "por ej. Estructuras de datos",
+      creditsLabel: "Créditos {index}",
+      creditsPlaceholder: "3",
+      gradeLabel: "Grado {index}",
+      gradePlaceholder: "Seleccionar grado",
+      gradePoints: "{points} puntos",
+      calculate: "Calcular SGPA",
+      reset: "Reiniciar",
+      activeScaleLabel: "Escala de calificación activa",
+      activeScaleDisplay: "{name} · máximo {max}",
+      defaultScaleName: "Escala de ejemplo de 10 puntos",
+      defaultScaleNote:
+        "Mapeo de ejemplos comunes: consulte la política de su institución.",
+      scaleEditorSummary: "Personalizar la escala de calificaciones",
+      scaleNameLabel: "Nombre de la escala",
+      scaleNamePlaceholder: "por ej. escala universitaria de 10 puntos",
+      scaleMaxLabel: "Escala máxima",
+      scaleMaxHint:
+        "Utilice los puntos máximos que otorga su institución. El ejemplo predeterminado es 10.0.",
+      scaleGradesLabel: "Asignaciones de calificaciones",
+      scaleGradeLabel: "Grado {index}",
+      scalePointsLabel: "Puntos {index}",
+      addGrade: "Agregar calificación",
+      removeGrade: "Quitar calificación {index}",
+      applyScale: "Aplicar escala",
+      resetScale: "Restablecer los valores predeterminados",
+      scaleApplied: "Escala de calificación aplicada.",
+      scaleAppliedInvalidated:
+        "Escala de calificación aplicada. Vuelva a seleccionar las calificaciones marcadas a continuación.",
+      scaleReset: "Se restableció la escala predeterminada 10.0.",
+      scaleResetInvalidated:
+        "Se restableció la escala predeterminada 10.0. Vuelva a seleccionar las calificaciones marcadas a continuación.",
+      resultLabel: "Resultado",
+      gpaUnit: "SGPA",
+      totalCreditsLabel: "Créditos totales",
+      coursesIncludedLabel: "Cursos incluidos",
+      scaleUsedLabel: "escala de calificaciones",
+      courseCountOne: "{count} curso",
+      courseCountMany: "{count} cursos",
+      emptyTitle: "No hay SGPA todavía",
+      emptyHint: "Agregue cursos y seleccione Calcular SGPA.",
+      privacyTitle: "Calculado localmente",
+      privacyBody:
+        "Los nombres de los cursos, los créditos, las calificaciones y el SGPA permanecen en este navegador. No se carga ni almacena nada.",
+      errors: {
+        noCourses: "Agrega al menos un curso con créditos y una calificación.",
+        creditsRequired: "Ingrese las horas de crédito.",
+        creditsInvalid: "Ingrese horas de crédito válidas.",
+        creditsRange: "Introduzca horas de crédito entre 0,1 y 30.",
+        gradeRequired: "Seleccione un grado.",
+        gradeUnknown: "Elija una calificación de la escala activa.",
+        gradeInvalidated:
+          "Este grado ya no se encuentra en la escala activa. Seleccione una calificación nuevamente.",
+        scaleNameRequired: "Introduzca un nombre de escala.",
+        scaleMaxInvalid: "Introduzca un máximo de escala válido.",
+        scaleMaxRange: "Ingrese una escala máxima de 100 o menos.",
+        noGrades: "Agregue al menos una calificación válida.",
+        scaleGradeRequired: "Introduzca una etiqueta de calificación.",
+        scaleGradeDuplicate: "Las etiquetas de calificación deben ser únicas.",
+        scalePointsInvalid: "Ingrese puntos de calificación válidos.",
+        scalePointsRange:
+          "Los puntos de calificación no pueden exceder el máximo de la escala de {max}.",
+      },
+      sections: [
+        {
+          heading: "Cómo se calcula SGPA",
+          paragraphs: [
+            "SGPA es un promedio ponderado por créditos de las calificaciones obtenidas en un semestre: multiplique las calificaciones de cada curso por sus créditos, sume los resultados y divida por el total de créditos.",
+            "La fórmula es `SGPA = Σ(credits × grade points) / Σ(credits)`. El cálculo mantiene total precisión y redondea solo el SGPA mostrado a dos decimales.",
+          ],
+        },
+        {
+          heading: "Créditos, cursos y escala de calificaciones",
+          paragraphs: [
+            "Ingrese entre 0,1 y 30 horas de crédito por curso. Los nombres de los cursos son opcionales. Las filas completamente vacías se ignoran, pero cualquier fila con nombre, créditos o calificación debe estar completa. Se pueden incluir hasta 30 cursos en un cálculo y nunca se muestra un SGPA parcial.",
+            "La escala predeterminada de 10 puntos es un ejemplo común, no un estándar universal. Las universidades se diferencian en letras de calificaciones, valores de puntos, máximos y reglas de ponderación. Utilice el editor de escala que se ajuste a su institución; cambiar la escala mantiene las selecciones válidas y marca las calificaciones que deben seleccionarse nuevamente.",
+          ],
+        },
+        {
+          heading: "SGPA frente a CGPA y GPA",
+          paragraphs: [
+            "SGPA cubre un semestre; CGPA suele ser el promedio ponderado por créditos de las calificaciones del semestre en todo el programa. Esta página calcula el valor del semestre únicamente y no aplica las reglas de redondeo, multiplicadores de créditos o CGPA de su universidad.",
+            "Para obtener un promedio de curso de 4.0 o de escala personalizada, use la [GPA calculadora](/gpa-calculator); para convertir un CGPA a un porcentaje usando el multiplicador oficial de tu universidad, usa la calculadora [CGPA](/cgpa-calculator).",
+          ],
+        },
+        {
+          heading: "Ejemplos",
+          paragraphs: [
+            "Cuatro cursos: 4 créditos en O (10), 3 créditos en A (9), 3 créditos en B (8) y 2 créditos en P (4) dan `(40 + 27 + 24 + 8) ÷ 12 = 8.25 SGPA`.",
+            "Una calificación de cero puntos permanece en el denominador: 3 créditos en O (10) y 3 créditos en F (0) dan `30 ÷ 6 = 5.00 SGPA`.",
+            "Los créditos decimales funcionan de la misma manera: 1,5 créditos en O (10) y 2,5 créditos en A (9) dan `(15 + 22.5) ÷ 4 = 9.375`, que se muestra como 9,38.",
+          ],
+        },
+        {
+          heading: "Política académica y límites",
+          items: [
+            "La calculadora informa el SGPA ponderado de los valores que ingresa. No aplica reglas específicas de la institución, como cursos repetidos, manejo de aprobado/reprobado, transferencia de crédito, calificaciones de gracia, reemplazo de calificaciones, calificaciones relativas o políticas de redondeo.",
+            "Consulte la política oficial de su institución y la tarjeta de calificaciones antes de utilizar el resultado para decisiones académicas.",
+            "Los créditos negativos, cero o fracciones inválidas y las calificaciones desconocidas se rechazan en lugar de descartarse silenciosamente.",
+            "El máximo de la escala tiene un límite de 100; Los puntos de calificación no pueden ser negativos, no finitos o superiores al máximo de la escala, y las etiquetas de calificación deben ser únicas ignorando el caso.",
+          ],
+        },
+        {
+          heading: "Privacidad",
+          paragraphs: [
+            "Los nombres de los cursos, los créditos, las calificaciones y el SGPA calculado se procesan en este navegador. Nunca se cargan, almacenan en el almacenamiento del navegador ni se incluyen en un evento de análisis.",
+          ],
+        },
+      ],
+    },
     unitConverter: {
       title: "Conversor de unidades — AppKitX",
       metaDescription:

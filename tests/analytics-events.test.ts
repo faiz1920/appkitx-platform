@@ -294,6 +294,7 @@ describe("tool category mapping", () => {
     "/scientific-calculator": "calculators",
     "/bmi-calculator": "calculators",
     "/gpa-calculator": "calculators",
+    "/sgpa-calculator": "calculators",
     "/cgpa-calculator": "calculators",
     "/attendance-calculator": "calculators",
     "/marks-calculator": "calculators",
@@ -316,7 +317,7 @@ describe("tool category mapping", () => {
   };
 
   it("maps every registered tool to its exact registry category", () => {
-    expect(tools).toHaveLength(29);
+    expect(tools).toHaveLength(30);
     const actual = Object.fromEntries(
       tools.map((tool) => [tool.href, CATEGORY_SLUGS[tool.category]]),
     );

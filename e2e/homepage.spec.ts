@@ -130,7 +130,7 @@ test("every shipped tool is an interactive card and footer link", async ({
   await page.goto("/");
 
   const grid = page.locator("#tools");
-  await expect(grid.getByText("Open tool")).toHaveCount(29);
+  await expect(grid.getByText("Open tool")).toHaveCount(30);
   await expect(grid.getByText("Coming soon")).toHaveCount(0);
 
   const footer = page.getByRole("contentinfo");
@@ -142,6 +142,7 @@ test("every shipped tool is an interactive card and footer link", async ({
     ["Hash Generator", "/hash-generator/"],
     ["BMI Calculator", "/bmi-calculator/"],
     ["GPA Calculator", "/gpa-calculator/"],
+    ["SGPA Calculator", "/sgpa-calculator/"],
     ["Loan Calculator", "/loan-calculator/"],
     ["EMI Calculator", "/emi-calculator/"],
     ["Compound Interest Calculator", "/compound-interest-calculator/"],
@@ -152,19 +153,17 @@ test("every shipped tool is an interactive card and footer link", async ({
     ["Word Counter", "/word-counter/"],
     ["Case Converter", "/case-converter/"],
   ] as const) {
-    await expect(grid.getByRole("link", { name })).toHaveAttribute(
-      "href",
-      href,
-    );
-    await expect(footer.getByRole("link", { name })).toHaveAttribute(
-      "href",
-      href,
-    );
+    await expect(
+      grid.getByRole("link", { name: new RegExp(`^${name}`) }),
+    ).toHaveAttribute("href", href);
+    await expect(
+      footer.getByRole("link", { name: new RegExp(`^${name}$`) }),
+    ).toHaveAttribute("href", href);
   }
 
   await page.goto("/es/");
   const gridEs = page.locator("#tools");
-  await expect(gridEs.getByText("Abrir herramienta")).toHaveCount(29);
+  await expect(gridEs.getByText("Abrir herramienta")).toHaveCount(30);
   await expect(gridEs.getByText("Próximamente")).toHaveCount(0);
   await expect(
     gridEs.getByRole("link", { name: "Conversor de unidades" }),
@@ -202,6 +201,9 @@ test("every shipped tool is an interactive card and footer link", async ({
   await expect(
     gridEs.getByRole("link", { name: "Calculadora de GPA" }),
   ).toHaveAttribute("href", "/es/gpa-calculator/");
+  await expect(
+    gridEs.getByRole("link", { name: "Calculadora de SGPA" }),
+  ).toHaveAttribute("href", "/es/sgpa-calculator/");
   await expect(
     gridEs.getByRole("link", { name: "Contador de palabras" }),
   ).toHaveAttribute("href", "/es/word-counter/");

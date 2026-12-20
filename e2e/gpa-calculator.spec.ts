@@ -506,7 +506,7 @@ test("exposes canonical, alternates, structured data, and sitemap entries", asyn
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  expect(urls).toHaveLength(357);
+  expect(urls).toHaveLength(364);
   expect(urls).toContain("https://appkitx.com/gpa-calculator/");
   expect(urls).toContain("https://appkitx.com/es/gpa-calculator/");
   expect(sitemap).not.toContain("pc-builder");
@@ -520,17 +520,17 @@ test("is discoverable from the Calculators category, homepage, search, and relat
 }) => {
   await page.goto("/calculators/");
   await expect(
-    page.getByRole("main").getByRole("link", { name: /GPA Calculator/ }),
+    page.getByRole("main").getByRole("link", { name: /^GPA Calculator/ }),
   ).toHaveAttribute("href", "/gpa-calculator/");
 
   await page.goto("/es/calculators/");
   await expect(
-    page.getByRole("main").getByRole("link", { name: /Calculadora de GPA/ }),
+    page.getByRole("main").getByRole("link", { name: /^Calculadora de GPA/ }),
   ).toHaveAttribute("href", "/es/gpa-calculator/");
 
   await page.goto("/");
   await expect(
-    page.locator("#tools").getByRole("link", { name: "GPA Calculator" }),
+    page.locator("#tools").getByRole("link", { name: /^GPA Calculator/ }),
   ).toHaveAttribute("href", "/gpa-calculator/");
 
   await page.waitForLoadState("load");

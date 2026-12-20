@@ -590,6 +590,9 @@ export interface GpaCalculatorToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** SGPA Calculator page labels and interface strings (same shape as GPA). */
+export type SgpaCalculatorToolStrings = GpaCalculatorToolStrings;
+
 /** Percentage Calculator page labels and interface strings. */
 export interface PercentageToolStrings {
   title: string;
@@ -1897,6 +1900,7 @@ export interface ToolsStrings {
   marksCalculator: MarksCalculatorToolStrings;
   cgpaCalculator: CgpaCalculatorToolStrings;
   gpaCalculator: GpaCalculatorToolStrings;
+  sgpaCalculator: SgpaCalculatorToolStrings;
   base64: Base64ToolStrings;
   json: JsonFormatterToolStrings;
   xmlFormatter: XmlFormatterToolStrings;

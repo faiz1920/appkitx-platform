@@ -1903,6 +1903,144 @@ export const en: Dictionary = {
         },
       ],
     },
+    sgpaCalculator: {
+      title: "SGPA Calculator — AppKitX",
+      metaDescription:
+        "Free SGPA calculator: enter semester course credits and grade points on a 10-point or custom scale, and get your credit-weighted SGPA, total credits and course count. No account needed.",
+      name: "SGPA Calculator",
+      description:
+        "Calculate a credit-weighted SGPA for your semester from course grades and credits, with an editable 10-point grading scale.",
+      cardDescription:
+        "Calculate semester SGPA from course credits and grades.",
+      keywords: [
+        "sgpa",
+        "sgpa calculator",
+        "semester gpa",
+        "semester grade point average",
+        "how to calculate sgpa",
+        "credit weighted sgpa",
+        "10 point grading scale",
+        "college sgpa",
+        "university sgpa",
+        "semester result calculator",
+      ],
+      coursesHeading: "Semester courses",
+      courseLimit: "Up to 30 courses.",
+      emptyRowsHint:
+        "Completely empty rows are ignored; any row with a name, credits or grade must be complete.",
+      addCourse: "Add course",
+      removeCourse: "Remove course {index}",
+      courseNameLabel: "Course {index} name (optional)",
+      courseNamePlaceholder: "e.g. Data Structures",
+      creditsLabel: "Credits {index}",
+      creditsPlaceholder: "3",
+      gradeLabel: "Grade {index}",
+      gradePlaceholder: "Select grade",
+      gradePoints: "{points} points",
+      calculate: "Calculate SGPA",
+      reset: "Reset",
+      activeScaleLabel: "Active grading scale",
+      activeScaleDisplay: "{name} · maximum {max}",
+      defaultScaleName: "10-point example scale",
+      defaultScaleNote:
+        "Common example mapping — check your institution's policy.",
+      scaleEditorSummary: "Customize grading scale",
+      scaleNameLabel: "Scale name",
+      scaleNamePlaceholder: "e.g. 10-point university scale",
+      scaleMaxLabel: "Scale maximum",
+      scaleMaxHint:
+        "Use the maximum grade points your institution awards. The default example is 10.0.",
+      scaleGradesLabel: "Grade mappings",
+      scaleGradeLabel: "Grade {index}",
+      scalePointsLabel: "Points {index}",
+      addGrade: "Add grade",
+      removeGrade: "Remove grade {index}",
+      applyScale: "Apply scale",
+      resetScale: "Reset to default",
+      scaleApplied: "Grading scale applied.",
+      scaleAppliedInvalidated:
+        "Grading scale applied. Re-select the grades marked below.",
+      scaleReset: "Default 10.0 scale restored.",
+      scaleResetInvalidated:
+        "Default 10.0 scale restored. Re-select the grades marked below.",
+      resultLabel: "Result",
+      gpaUnit: "SGPA",
+      totalCreditsLabel: "Total credits",
+      coursesIncludedLabel: "Courses included",
+      scaleUsedLabel: "Grading scale",
+      courseCountOne: "{count} course",
+      courseCountMany: "{count} courses",
+      emptyTitle: "No SGPA yet",
+      emptyHint: "Add courses and select Calculate SGPA.",
+      privacyTitle: "Calculated locally",
+      privacyBody:
+        "Course names, credits, grades and the SGPA stay in this browser. Nothing is uploaded or stored.",
+      errors: {
+        noCourses: "Add at least one course with credits and a grade.",
+        creditsRequired: "Enter credit hours.",
+        creditsInvalid: "Enter valid credit hours.",
+        creditsRange: "Enter credit hours between 0.1 and 30.",
+        gradeRequired: "Select a grade.",
+        gradeUnknown: "Choose a grade from the active scale.",
+        gradeInvalidated:
+          "This grade is no longer in the active scale. Select a grade again.",
+        scaleNameRequired: "Enter a scale name.",
+        scaleMaxInvalid: "Enter a valid scale maximum.",
+        scaleMaxRange: "Enter a scale maximum of 100 or less.",
+        noGrades: "Add at least one valid grade.",
+        scaleGradeRequired: "Enter a grade label.",
+        scaleGradeDuplicate: "Grade labels must be unique.",
+        scalePointsInvalid: "Enter valid grade points.",
+        scalePointsRange:
+          "Grade points cannot exceed the scale maximum of {max}.",
+      },
+      sections: [
+        {
+          heading: "How SGPA is calculated",
+          paragraphs: [
+            "SGPA is a credit-weighted average of the grade points earned in one semester: multiply each course's grade points by its credits, add the results, and divide by the total credits.",
+            "The formula is `SGPA = Σ(credits × grade points) / Σ(credits)`. The calculation keeps full precision and rounds only the displayed SGPA to two decimal places.",
+          ],
+        },
+        {
+          heading: "Credits, courses and grading scale",
+          paragraphs: [
+            "Enter 0.1–30 credit hours per course. Course names are optional. Completely empty rows are ignored, but any row with a name, credits or grade must be complete. Up to 30 courses can be included in one calculation, and a partial SGPA is never shown.",
+            "The default 10-point scale is a common example, not a universal standard. Universities differ in grade letters, point values, maxima and weighting rules. Use the scale editor to match your institution; changing the scale keeps valid selections and marks grades that must be selected again.",
+          ],
+        },
+        {
+          heading: "SGPA vs CGPA and GPA",
+          paragraphs: [
+            "SGPA covers one semester; CGPA is usually the credit-weighted average of your semester grade points across the programme. This page calculates the semester value only and does not apply your university's own rounding, credit multipliers or CGPA rules.",
+            "For a 4.0 or custom-scale course average, use the [GPA calculator](/gpa-calculator); to convert a CGPA to a percentage using your university's official multiplier, use the [CGPA calculator](/cgpa-calculator).",
+          ],
+        },
+        {
+          heading: "Examples",
+          paragraphs: [
+            "Four courses: 4 credits at O (10), 3 credits at A (9), 3 credits at B (8) and 2 credits at P (4) give `(40 + 27 + 24 + 8) ÷ 12 = 8.25 SGPA`.",
+            "A zero-point grade stays in the denominator: 3 credits at O (10) and 3 credits at F (0) give `30 ÷ 6 = 5.00 SGPA`.",
+            "Decimal credits work the same way: 1.5 credits at O (10) and 2.5 credits at A (9) give `(15 + 22.5) ÷ 4 = 9.375`, displayed as 9.38.",
+          ],
+        },
+        {
+          heading: "Academic policy and limits",
+          items: [
+            "The calculator reports the weighted SGPA from the values you enter. It does not apply institution-specific rules such as repeated courses, pass/fail handling, transfer credit, grace marks, grade replacement, relative grading or rounding policies.",
+            "Check your institution's official policy and grade card before using the result for academic decisions.",
+            "Negative, zero or fractional invalid credits and unknown grades are rejected rather than silently dropped.",
+            "The scale maximum is capped at 100; grade points cannot be negative, non-finite or above the scale maximum, and grade labels must be unique ignoring case.",
+          ],
+        },
+        {
+          heading: "Privacy",
+          paragraphs: [
+            "Course names, credits, grades and the calculated SGPA are processed in this browser. They are never uploaded, stored in browser storage or included in an analytics event.",
+          ],
+        },
+      ],
+    },
     unitConverter: {
       title: "Unit Converter — AppKitX",
       metaDescription:

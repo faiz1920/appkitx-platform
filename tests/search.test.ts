@@ -127,7 +127,7 @@ describe("searchTools", () => {
     expect(
       searchTools("developer tools", fixture).map((tool) => tool.title),
     ).toEqual(["Beta Utility"]);
-    expect(searchTools("calculators", tools)).toHaveLength(14);
+    expect(searchTools("calculators", tools)).toHaveLength(15);
   });
 
   it("matches by description", () => {
@@ -182,6 +182,7 @@ describe("searchTools", () => {
       "/attendance-calculator",
       "/marks-calculator",
       "/tip-calculator",
+      "/sgpa-calculator",
       "/date-calculator",
       "/age-calculator",
       "/time-zone-converter",
@@ -348,6 +349,7 @@ describe("searchTools", () => {
     expect(searchTools("gpa", tools).map((tool) => tool.href)).toEqual([
       "/gpa-calculator",
       "/cgpa-calculator",
+      "/sgpa-calculator",
     ]);
     expect(
       searchTools("developer tools", tools).map((tool) => tool.href),
@@ -444,6 +446,7 @@ describe("localized search catalogs", () => {
       "/attendance-calculator",
       "/marks-calculator",
       "/tip-calculator",
+      "/sgpa-calculator",
     ]);
   });
 

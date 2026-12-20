@@ -15,31 +15,50 @@ import {
   DEFAULT_GPA_GRADES,
   DEFAULT_GPA_MAX,
   formatGradePoints,
+  type GpaScale,
 } from "../lib/gpa";
+import { DEFAULT_SGPA_MAX, defaultSgpaGrades } from "../lib/sgpa";
 import { interpolate } from "../i18n/interpolate";
 
 interface Props {
   locale?: LocaleCode;
+  toolKey?: "gpaCalculator" | "sgpaCalculator";
 }
 
-const { locale = defaultLocale } = Astro.props;
+const { locale = defaultLocale, toolKey = "gpaCalculator" } = Astro.props;
 const t = getDictionary(locale);
-const tool = t.tools.gpaCalculator;
+const tool = t.tools[toolKey];
 const localeMeta = getLocale(locale);
+
+const initialScale: GpaScale =
+  toolKey === "sgpaCalculator"
+    ? {
+        name: tool.defaultScaleName,
+        max: DEFAULT_SGPA_MAX,
+        grades: defaultSgpaGrades(),
+      }
+    : {
+        name: tool.defaultScaleName,
+        max: DEFAULT_GPA_MAX,
+        grades: DEFAULT_GPA_GRADES.map((grade) => ({ ...grade })),
+      };
 
 const scriptStrings = {
   tool,
   intlLocale: localeMeta.intlLocale,
+  scalePreset: initialScale,
 };
 
 const initialScaleDisplay = interpolate(tool.activeScaleDisplay, {
-  name: tool.defaultScaleName,
-  max: formatGradePoints(DEFAULT_GPA_MAX, localeMeta.intlLocale),
+  name: initialScale.name,
+  max: formatGradePoints(initialScale.max, localeMeta.intlLocale),
 });
-const initialScaleMap = DEFAULT_GPA_GRADES.map(
-  (grade) =>
-    `${grade.label} ${formatGradePoints(grade.points, localeMeta.intlLocale)}`,
-).join(" · ");
+const initialScaleMap = initialScale.grades
+  .map(
+    (grade) =>
+      `${grade.label} ${formatGradePoints(grade.points, localeMeta.intlLocale)}`,
+  )
+  .join(" · ");
 
 /*
  * The first three course rows are server-rendered so the list never grows
@@ -55,7 +74,7 @@ const initialCourses = [1, 2, 3].map((index) => ({
 }));
 const initialGradeOptions = [
   { value: "", label: tool.gradePlaceholder },
-  ...DEFAULT_GPA_GRADES.map((grade) => ({
+  ...initialScale.grades.map((grade) => ({
     value: grade.label,
     label: `${grade.label} (${formatGradePoints(grade.points, localeMeta.intlLocale)})`,
   })),
@@ -526,8 +545,6 @@ const initialGradeOptions = [
   import type { GpaCalculatorToolStrings } from "../i18n/dictionary";
   import {
     calculateGpa,
-    DEFAULT_GPA_MAX,
-    defaultGpaGrades,
     formatCredits,
     formatGpa,
     formatGradePoints,
@@ -542,6 +559,7 @@ const initialGradeOptions = [
   interface ScriptStrings {
     tool: GpaCalculatorToolStrings;
     intlLocale: string;
+    scalePreset: GpaScale;
   }
 
   const root = document.querySelector<HTMLElement>("[data-gpa-calculator]");
@@ -609,9 +627,9 @@ const initialGradeOptions = [
 
     function defaultScale(): GpaScale {
       return {
-        name: tool.defaultScaleName,
-        max: DEFAULT_GPA_MAX,
-        grades: defaultGpaGrades(),
+        name: i18n.scalePreset.name,
+        max: i18n.scalePreset.max,
+        grades: i18n.scalePreset.grades.map((grade) => ({ ...grade })),
       };
     }
 
