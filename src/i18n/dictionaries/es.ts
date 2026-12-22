@@ -172,6 +172,19 @@ export const es: Dictionary = {
         ],
       },
     },
+    "Color & Accessibility": {
+      name: "Color y accesibilidad",
+      page: {
+        title: "Herramientas de color y accesibilidad — AppKitX",
+        metaDescription:
+          "Herramientas gratuitas para color y accesibilidad en el navegador: comprueba el contraste WCAG 2.2, convierte colores HEX, RGB y HSL y simula diferencias de visión cromática.",
+        toolsHeading: "Herramientas gratis de color y accesibilidad",
+        intro: [
+          "Las herramientas de color y accesibilidad cubren comprobaciones prácticas para cualquiera que elija o revise colores: medir la relación de contraste WCAG 2.2 entre primer plano y fondo para texto normal, texto grande y componentes de interfaz; convertir colores entre HEX, RGB y HSL con alfa; y previsualizar una paleta con simulaciones habituales de visión cromática.",
+          "Todo se ejecuta en tu navegador sin subir archivos ni crear cuentas. Los resultados se muestran con claridad, se pueden copiar cuando resulta útil y van acompañados de las fórmulas y los límites de cada comprobación.",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "Ruta de navegación",
@@ -3626,6 +3639,227 @@ export const es: Dictionary = {
           },
         ],
       },
+    },
+    colorContrastChecker: {
+      title: "Comprobador de contraste de color — AppKitX",
+      metaDescription:
+        "Comprobador gratuito de contraste de color WCAG 2.2: evalúa colores de primer plano y fondo para texto normal, texto grande y componentes de interfaz. Funciona en tu navegador.",
+      name: "Comprobador de contraste de color",
+      description:
+        "Comprueba si una pareja de colores de primer plano y fondo cumple los umbrales de contraste WCAG 2.2 AA y AAA para texto normal, texto grande y componentes de interfaz.",
+      cardDescription:
+        "Comprueba el contraste WCAG 2.2 para texto, texto grande y colores de interfaz.",
+      keywords: [
+        "comprobador de contraste de color",
+        "relación de contraste",
+        "contraste wcag",
+        "wcag 2.2",
+        "accesibilidad",
+        "accesibilidad web",
+        "contraste aa",
+        "contraste aaa",
+        "contraste primer plano fondo",
+        "contraste de color ui",
+      ],
+      foregroundLabel: "Color de primer plano",
+      foregroundHint: "Texto, iconos o gráficos que quieres comprobar.",
+      foregroundPickerLabel: "Elegir color de primer plano",
+      backgroundLabel: "Color de fondo",
+      backgroundHint: "El color sólido detrás del primer plano.",
+      backgroundPickerLabel: "Elegir color de fondo",
+      swapLabel: "Intercambiar colores",
+      previewLabel: "Vista previa",
+      previewNormal: "Muestra de texto normal",
+      previewLarge: "Muestra de texto grande",
+      previewUi: "Muestra de componente de interfaz",
+      ratioCaption: "Primer plano sobre fondo",
+      thresholdsHeading: "Umbrales WCAG 2.2",
+      normalTextLabel: "Texto normal",
+      largeTextLabel: "Texto grande",
+      nonTextLabel: "Componentes de interfaz y gráficos",
+      aaLabel: "AA",
+      aaaLabel: "AAA",
+      passLabel: "Cumple",
+      failLabel: "No cumple",
+      privacyTitle: "Comprobado localmente",
+      privacyBody:
+        "Ambos colores permanecen en este navegador. No se envían a ningún servidor ni se almacenan.",
+      errors: {
+        foregroundRequired: "Introduce un color hexadecimal de primer plano.",
+        foregroundInvalid:
+          "Usa un color hexadecimal de 3 o 6 dígitos, por ejemplo #0f766e.",
+        backgroundRequired: "Introduce un color hexadecimal de fondo.",
+        backgroundInvalid:
+          "Usa un color hexadecimal de 3 o 6 dígitos, por ejemplo #0f766e.",
+      },
+      sections: [
+        {
+          heading: "Cómo se calcula el contraste",
+          paragraphs: [
+            "El comprobador calcula la luminancia relativa WCAG 2.2 de cada color sRGB y devuelve la relación `(lighter + 0.05) / (darker + 0.05)`. Una relación de 1:1 significa igual luminancia; 21:1 corresponde a negro sobre blanco.",
+            "La relación es simétrica, así que intercambiar los colores da el mismo número. La vista previa mantiene visible el papel del primer plano en texto normal, texto grande y un componente de interfaz de muestra.",
+          ],
+        },
+        {
+          heading: "Umbrales WCAG 2.2",
+          paragraphs: [
+            "El texto normal necesita al menos 4,5:1 para AA y 7:1 para AAA. El texto grande —18 pt (unos 24 px) normal o 14 pt (unos 18,7 px) en negrita— necesita al menos 3:1 para AA y 4,5:1 para AAA.",
+            "Los componentes de interfaz y objetos gráficos necesitan al menos 3:1 para AA según el criterio de éxito 1.4.11. Son umbrales mínimos; la herramienta no audita tu HTML, fuentes, imágenes ni degradados.",
+          ],
+        },
+        {
+          heading: "Límites y herramientas relacionadas",
+          paragraphs: [
+            "Esta herramienta comprueba una pareja opaca de primer plano y fondo cada vez y solo acepta valores hexadecimales de 3 o 6 dígitos; no mezcla transparencia ni toma píxeles de una imagen.",
+            "El suavizado de bordes, el tamaño y grosor de la fuente y las condiciones reales de la pantalla también afectan a la legibilidad. Usa el [conversor de color](/color-converter) para cambiar de formato y el [simulador de daltonismo](/color-blindness-simulator) para comparar cómo se ven los colores con diferencias de visión cromática.",
+          ],
+        },
+      ],
+    },
+    colorConverter: {
+      title: "Conversor de color — AppKitX",
+      metaDescription:
+        "Conversor de color gratuito: cambia valores HEX, RGB y HSL con vista previa en vivo. Admite rgb(), rgba(), hsl(), hsla() y hexadecimal de 8 dígitos en tu navegador.",
+      name: "Conversor de color",
+      description:
+        "Convierte un color entre HEX, RGB y HSL, incluida la transparencia alfa, con una vista previa en vivo y valores CSS listos para copiar.",
+      cardDescription:
+        "Convierte colores entre HEX, RGB y HSL con una vista previa en vivo.",
+      keywords: [
+        "conversor de color",
+        "hex a rgb",
+        "rgb a hex",
+        "hex a hsl",
+        "hsl a hex",
+        "rgb a hsl",
+        "conversor rgba",
+        "conversor de color css",
+        "código de color",
+        "color hexadecimal",
+      ],
+      inputLabel: "Valor de color",
+      inputPlaceholder: "#0f766e o rgb(15, 118, 110)",
+      inputHint: "Pega un color hexadecimal, rgb(), rgba(), hsl() o hsla().",
+      pickerLabel: "Elegir color",
+      previewLabel: "Vista previa",
+      outputsHeading: "Formatos convertidos",
+      hexLabel: "HEX",
+      rgbLabel: "RGB",
+      hslLabel: "HSL",
+      copyLabel: "Copiar {format}",
+      privacyTitle: "Convertido localmente",
+      privacyBody:
+        "El valor de color permanece en este navegador. No se envía a ningún servidor ni se almacena.",
+      errors: {
+        required: "Introduce un valor de color.",
+        invalid:
+          "Usa un valor hexadecimal como #0f766e, rgb(15, 118, 110) o hsl(175, 77%, 26%).",
+        range:
+          "Los canales, la saturación, la luminosidad o el alfa están fuera del rango válido.",
+      },
+      sections: [
+        {
+          heading: "Cómo funciona la conversión",
+          paragraphs: [
+            "Introduce un color en hexadecimal, `rgb()`/`rgba()` o `hsl()`/`hsla()`, o elígelo con el selector. Los canales RGB se redondean a 0–255, el tono gira alrededor de la rueda cromática y la saturación y la luminosidad usan 0–100 %.",
+            "HEX, RGB y HSL describen el mismo color sRGB en distintas formas. La vista previa y los tres valores se actualizan mientras escribes.",
+          ],
+        },
+        {
+          heading: "Formatos y alfa",
+          paragraphs: [
+            "El hexadecimal admite `#rgb`, `#rgba`, `#rrggbb` y `#rrggbbaa`; el `#` inicial es opcional. Un color con alfa inferior a 1 se muestra como hexadecimal de 8 dígitos, `rgba(...)` y `hsla(...)`.",
+            "Los números HSL se redondean a dos decimales como máximo para mostrarlos. Convertir de nuevo un valor HSL redondeado puede cambiar un canal en 1, así que conserva el valor hexadecimal o RGB cuando necesites un color exacto de 8 bits.",
+          ],
+        },
+        {
+          heading: "Límites y herramientas relacionadas",
+          paragraphs: [
+            "Solo se convierten colores sRGB en los formatos hexadecimal, RGB y HSL indicados; no se admiten colores con nombre, `hwb()`, `lab()` ni otros espacios de color.",
+            "Para comprobar el contraste WCAG 2.2, usa el [comprobador de contraste de color](/color-contrast-checker). Para ver cómo se perciben los colores con diferencias de visión cromática, usa el [simulador de daltonismo](/color-blindness-simulator).",
+          ],
+        },
+      ],
+    },
+    colorBlindnessSimulator: {
+      title: "Simulador de daltonismo — AppKitX",
+      metaDescription:
+        "Simulador de daltonismo gratuito: previsualiza una paleta de colores con simulaciones de protanopía, deuteranopía, tritanopía y acromatopsia en tu navegador.",
+      name: "Simulador de daltonismo",
+      description:
+        "Previsualiza una paleta de cuatro colores con simulaciones de protanopía, deuteranopía, tritanopía y acromatopsia, con valores hexadecimales simulados y una muestra de texto.",
+      cardDescription:
+        "Previsualiza una paleta con cuatro simulaciones de visión cromática.",
+      keywords: [
+        "simulador de daltonismo",
+        "simulador de ceguera al color",
+        "deficiencia de visión cromática",
+        "simulador de visión cromática",
+        "protanopía",
+        "deuteranopía",
+        "tritanopía",
+        "acromatopsia",
+        "paleta accesible",
+        "daltonismo",
+      ],
+      paletteHeading: "Tu paleta",
+      paletteHint: "Edita los cuatro colores para verlos con cada simulación.",
+      slots: {
+        primary: "Primario",
+        secondary: "Secundario",
+        text: "Texto",
+        background: "Fondo",
+      },
+      pickerLabel: "Elegir {name}",
+      originalHeading: "Colores originales",
+      sampleText: "Texto de muestra sobre este fondo",
+      updatedStatus: "Paleta actualizada.",
+      conditions: {
+        protanopia: {
+          name: "Protanopía",
+          description:
+            "Simula la ausencia de conos sensibles al rojo en funcionamiento.",
+        },
+        deuteranopia: {
+          name: "Deuteranopía",
+          description:
+            "Simula la ausencia de conos sensibles al verde en funcionamiento.",
+        },
+        tritanopia: {
+          name: "Tritanopía",
+          description:
+            "Simula la ausencia de conos sensibles al azul en funcionamiento.",
+        },
+        achromatopsia: {
+          name: "Acromatopsia",
+          description:
+            "Simula la ceguera total al color como una vista en escala de grises.",
+        },
+      },
+      privacyTitle: "Simulado localmente",
+      privacyBody:
+        "Los colores de la paleta permanecen en este navegador. No se envían a ningún servidor ni se almacenan.",
+      errors: {
+        required: "Introduce un color hexadecimal.",
+        invalid:
+          "Usa un color hexadecimal de 3 o 6 dígitos, por ejemplo #0f766e.",
+      },
+      sections: [
+        {
+          heading: "Qué muestra la simulación",
+          paragraphs: [
+            "Cada color de la paleta pasa por matrices de deficiencia de visión cromática de severidad completa de Machado et al. (2009) en sRGB lineal. La acromatopsia usa luminancia lineal y devuelve valores en escala de grises.",
+            "Las cuatro vistas son aproximaciones para comprobaciones de diseño: protanopía, deuteranopía, tritanopía y acromatopsia. La visión cromática real varía y no se muestran formas parciales o anómalas.",
+          ],
+        },
+        {
+          heading: "Cómo leer la vista previa",
+          paragraphs: [
+            "Las muestras de primario, secundario, texto y fondo se muestran tal como se introducen y con cada simulación, junto a los valores hexadecimales simulados. El texto de muestra usa los colores simulados de texto y fondo para comparar mejor la legibilidad.",
+            "No es una prueba médica, un diagnóstico ni una garantía de accesibilidad. Usa el [comprobador de contraste de color](/color-contrast-checker) para comprobaciones numéricas de contraste y el [conversor de color](/color-converter) para pasar de un formato a otro.",
+          ],
+        },
+      ],
     },
   },
 };

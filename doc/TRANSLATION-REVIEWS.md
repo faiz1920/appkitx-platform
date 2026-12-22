@@ -67,6 +67,8 @@ Record only what was verified. Only `reviewerType: "native-speaker"` permits the
 
 The Spanish provisional copy covers the complete dictionary (`src/i18n/dictionaries/es.ts`), category pages, homepage placeholders, navigation/footer, validation and error strings, metadata titles/descriptions, and search keywords. The added provisional locales (French, Simplified Chinese, Hindi, Arabic, and Urdu) cover the complete dictionaries (`src/i18n/dictionaries/<code>.ts`), localized guide collection (`src/content/guides/<code>/`), and information-page bodies (`src/i18n/info-content/<code>.ts`); all await native-speaker review.
 
+On 2026-12-23, the Color & Accessibility category copy and the three new tools (Color Contrast Checker, Color Converter, Color Blindness Simulator) were added to all six provisional dictionaries as AI-drafted provisional translations. They were not reviewed by a native speaker, professional translator, or independent online translation service, and they await human review along with the rest of each provisional locale.
+
 ## Release gate
 
 A locale may be advertised as supported only when:

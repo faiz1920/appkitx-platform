@@ -5,7 +5,8 @@ export type ToolCategory =
   | "Converters"
   | "Developer tools"
   | "Date & time"
-  | "Text tools";
+  | "Text tools"
+  | "Color & Accessibility";
 
 export interface Tool {
   title: string;
@@ -624,6 +625,65 @@ export const tools: readonly Tool[] = [
     ],
     icon: "text-cursor-input",
     dictionaryKey: "characterCounter",
+  },
+  {
+    title: "Color Contrast Checker",
+    href: "/color-contrast-checker",
+    description: "Check WCAG 2.2 contrast for text, large text, and UI colors.",
+    category: "Color & Accessibility",
+    keywords: [
+      "color contrast checker",
+      "contrast ratio",
+      "wcag",
+      "wcag 2.2",
+      "accessibility",
+      "web accessibility",
+      "color contrast",
+      "aa",
+      "aaa",
+      "foreground background contrast",
+    ],
+    icon: "contrast",
+    dictionaryKey: "colorContrastChecker",
+  },
+  {
+    title: "Color Converter",
+    href: "/color-converter",
+    description:
+      "Convert between HEX, RGB, and HSL colors with a live preview.",
+    category: "Color & Accessibility",
+    keywords: [
+      "color converter",
+      "hex to rgb",
+      "rgb to hex",
+      "hex to hsl",
+      "hsl to hex",
+      "rgb to hsl",
+      "color code converter",
+      "css color",
+      "hex color",
+    ],
+    icon: "pipette",
+    dictionaryKey: "colorConverter",
+  },
+  {
+    title: "Color Blindness Simulator",
+    href: "/color-blindness-simulator",
+    description: "Preview a palette with four color-vision simulations.",
+    category: "Color & Accessibility",
+    keywords: [
+      "color blindness simulator",
+      "color blind simulator",
+      "color vision deficiency",
+      "protanopia",
+      "deuteranopia",
+      "tritanopia",
+      "achromatopsia",
+      "colorblind test",
+      "accessible palette",
+    ],
+    icon: "eye",
+    dictionaryKey: "colorBlindnessSimulator",
   },
 ];
 

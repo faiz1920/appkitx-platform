@@ -34,6 +34,7 @@ import type {
   ScientificFunctionKey,
   ScientificIssue,
 } from "../lib/scientific";
+import type { ColorPaletteSlot, ColorVisionType } from "../lib/color";
 
 /*
  * Shared dictionary contract for every registered locale (audit M1, extended
@@ -1882,6 +1883,118 @@ export interface TimeZoneConverterToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** Color Contrast Checker page labels and interface strings. */
+export interface ColorContrastCheckerToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  foregroundLabel: string;
+  foregroundHint: string;
+  foregroundPickerLabel: string;
+  backgroundLabel: string;
+  backgroundHint: string;
+  backgroundPickerLabel: string;
+  swapLabel: string;
+  previewLabel: string;
+  previewNormal: string;
+  previewLarge: string;
+  previewUi: string;
+  ratioCaption: string;
+  thresholdsHeading: string;
+  normalTextLabel: string;
+  largeTextLabel: string;
+  nonTextLabel: string;
+  aaLabel: string;
+  aaaLabel: string;
+  passLabel: string;
+  failLabel: string;
+  privacyTitle: string;
+  privacyBody: string;
+  errors: {
+    foregroundRequired: string;
+    foregroundInvalid: string;
+    backgroundRequired: string;
+    backgroundInvalid: string;
+  };
+  /** Explanation sections rendered by ProseText below the tool. */
+  sections: readonly ProseSectionStrings[];
+}
+
+/** Color Converter page labels and interface strings. */
+export interface ColorConverterToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  inputLabel: string;
+  inputPlaceholder: string;
+  inputHint: string;
+  pickerLabel: string;
+  previewLabel: string;
+  outputsHeading: string;
+  hexLabel: string;
+  rgbLabel: string;
+  hslLabel: string;
+  /** Template for each copy button; token: {format}. */
+  copyLabel: string;
+  privacyTitle: string;
+  privacyBody: string;
+  errors: {
+    required: string;
+    invalid: string;
+    range: string;
+  };
+  /** Explanation sections rendered by ProseText below the tool. */
+  sections: readonly ProseSectionStrings[];
+}
+
+/** Color Blindness Simulator page labels and interface strings. */
+export interface ColorBlindnessSimulatorToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  paletteHeading: string;
+  paletteHint: string;
+  /** Names of the four editable palette slots. */
+  slots: Record<ColorPaletteSlot, string>;
+  /** Picker accessible name; token: {name}. */
+  pickerLabel: string;
+  originalHeading: string;
+  /** Visible sample text rendered with simulated text and background colors. */
+  sampleText: string;
+  /** Shared screen-reader status after a palette update. */
+  updatedStatus: string;
+  conditions: Record<ColorVisionType, { name: string; description: string }>;
+  privacyTitle: string;
+  privacyBody: string;
+  errors: {
+    required: string;
+    invalid: string;
+  };
+  /** Explanation sections rendered by ProseText below the tool. */
+  sections: readonly ProseSectionStrings[];
+}
+
 /** Per-tool dictionaries, keyed by tool. */
 export interface ToolsStrings {
   percentage: PercentageToolStrings;
@@ -1911,6 +2024,9 @@ export interface ToolsStrings {
   wordCounter: WordCounterToolStrings;
   characterCounter: CharacterCounterToolStrings;
   caseConverter: CaseConverterToolStrings;
+  colorContrastChecker: ColorContrastCheckerToolStrings;
+  colorConverter: ColorConverterToolStrings;
+  colorBlindnessSimulator: ColorBlindnessSimulatorToolStrings;
   dateCalculator: DateCalculatorToolStrings;
   timeZoneConverter: TimeZoneConverterToolStrings;
   ageCalculator: AgeCalculatorToolStrings;

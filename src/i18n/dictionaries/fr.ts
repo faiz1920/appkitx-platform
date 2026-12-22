@@ -155,6 +155,19 @@ export const fr: Dictionary = {
         ],
       },
     },
+    "Color & Accessibility": {
+      name: "Couleur et accessibilité",
+      page: {
+        title: "Outils couleur et accessibilité — AppKitX",
+        metaDescription:
+          "Outils gratuits de couleur et d’accessibilité dans le navigateur : vérifiez le contraste WCAG 2.2, convertissez les couleurs HEX, RGB et HSL et simulez les différences de vision des couleurs.",
+        toolsHeading: "Outils gratuits de couleur et d’accessibilité",
+        intro: [
+          "Les outils de couleur et d’accessibilité couvrent des contrôles pratiques pour toute personne qui choisit ou révise des couleurs : mesurer le rapport de contraste WCAG 2.2 entre l’avant-plan et l’arrière-plan pour le texte normal, le grand texte et les composants d’interface ; convertir les couleurs entre HEX, RGB et HSL avec prise en charge de l’alpha ; et prévisualiser une palette avec des simulations courantes de la vision des couleurs.",
+          "Tout fonctionne dans votre navigateur, sans téléversement ni compte. Les résultats sont présentés simplement, peuvent être copiés lorsque c’est utile et sont accompagnés des formules et des limites de chaque contrôle.",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "Fil d'Ariane",
@@ -3742,6 +3755,230 @@ export const fr: Dictionary = {
           },
         ],
       },
+    },
+    colorContrastChecker: {
+      title: "Vérificateur de contraste des couleurs — AppKitX",
+      metaDescription:
+        "Vérificateur gratuit de contraste des couleurs WCAG 2.2 : testez les couleurs d’avant-plan et d’arrière-plan pour le texte normal, le grand texte et les composants d’interface. Fonctionne dans votre navigateur.",
+      name: "Vérificateur de contraste des couleurs",
+      description:
+        "Vérifiez si une paire de couleurs d’avant-plan et d’arrière-plan respecte les seuils de contraste WCAG 2.2 AA et AAA pour le texte normal, le grand texte et les composants d’interface.",
+      cardDescription:
+        "Vérifiez le contraste WCAG 2.2 pour le texte, le grand texte et les couleurs d’interface.",
+      keywords: [
+        "vérificateur de contraste",
+        "ratio de contraste",
+        "contraste wcag",
+        "wcag 2.2",
+        "accessibilité",
+        "accessibilité web",
+        "contraste aa",
+        "contraste aaa",
+        "contraste avant-plan arrière-plan",
+        "contraste interface",
+      ],
+      foregroundLabel: "Couleur d’avant-plan",
+      foregroundHint: "Texte, icônes ou graphiques à vérifier.",
+      foregroundPickerLabel: "Choisir la couleur d’avant-plan",
+      backgroundLabel: "Couleur d’arrière-plan",
+      backgroundHint: "La couleur unie derrière l’avant-plan.",
+      backgroundPickerLabel: "Choisir la couleur d’arrière-plan",
+      swapLabel: "Inverser les couleurs",
+      previewLabel: "Aperçu",
+      previewNormal: "Exemple de texte normal",
+      previewLarge: "Exemple de grand texte",
+      previewUi: "Exemple de composant d’interface",
+      ratioCaption: "Avant-plan sur arrière-plan",
+      thresholdsHeading: "Seuils WCAG 2.2",
+      normalTextLabel: "Texte normal",
+      largeTextLabel: "Grand texte",
+      nonTextLabel: "Composants d’interface et graphiques",
+      aaLabel: "AA",
+      aaaLabel: "AAA",
+      passLabel: "Conforme",
+      failLabel: "Non conforme",
+      privacyTitle: "Vérifié localement",
+      privacyBody:
+        "Les deux couleurs restent dans ce navigateur. Rien n’est envoyé à un serveur ni enregistré.",
+      errors: {
+        foregroundRequired: "Saisissez une couleur hexadécimale d’avant-plan.",
+        foregroundInvalid:
+          "Utilisez une couleur hexadécimale de 3 ou 6 chiffres, par exemple #0f766e.",
+        backgroundRequired:
+          "Saisissez une couleur hexadécimale d’arrière-plan.",
+        backgroundInvalid:
+          "Utilisez une couleur hexadécimale de 3 ou 6 chiffres, par exemple #0f766e.",
+      },
+      sections: [
+        {
+          heading: "Calcul du contraste",
+          paragraphs: [
+            "Le vérificateur calcule la luminance relative WCAG 2.2 de chaque couleur sRGB, puis renvoie le rapport `(lighter + 0.05) / (darker + 0.05)`. Un rapport de 1:1 correspond à une luminance égale ; 21:1 correspond au noir sur blanc.",
+            "Le rapport est symétrique : inverser les deux couleurs donne le même nombre. L’aperçu conserve le rôle de l’avant-plan pour le texte normal, le grand texte et un exemple de composant d’interface.",
+          ],
+        },
+        {
+          heading: "Seuils WCAG 2.2",
+          paragraphs: [
+            "Le texte normal exige au moins 4,5:1 pour AA et 7:1 pour AAA. Le grand texte — 18 pt (environ 24 px) normal ou 14 pt (environ 18,7 px) gras — exige au moins 3:1 pour AA et 4,5:1 pour AAA.",
+            "Les composants d’interface et objets graphiques exigent au moins 3:1 pour AA selon le critère de réussite 1.4.11. Ce sont des minimums ; l’outil n’audite pas votre HTML, vos polices, vos images ni vos dégradés.",
+          ],
+        },
+        {
+          heading: "Limites et outils associés",
+          paragraphs: [
+            "Cet outil vérifie une seule paire opaque avant-plan/arrière-plan à la fois et n’accepte que des valeurs hexadécimales de 3 ou 6 chiffres ; il ne mélange pas la transparence et n’échantillonne pas les pixels d’une image.",
+            "Le lissage des caractères, la taille et la graisse de police et les conditions réelles de l’écran influent aussi sur la lisibilité. Utilisez le [convertisseur de couleurs](/color-converter) pour changer de format et le [simulateur de daltonisme](/color-blindness-simulator) pour comparer les couleurs selon différentes visions chromatiques.",
+          ],
+        },
+      ],
+    },
+    colorConverter: {
+      title: "Convertisseur de couleurs — AppKitX",
+      metaDescription:
+        "Convertisseur de couleurs gratuit : convertissez les valeurs HEX, RGB et HSL avec un aperçu en direct. Prend en charge rgb(), rgba(), hsl(), hsla() et le hexadécimal à 8 chiffres dans votre navigateur.",
+      name: "Convertisseur de couleurs",
+      description:
+        "Convertissez une couleur entre HEX, RGB et HSL, y compris la transparence alpha, avec un aperçu en direct et des valeurs CSS copiables.",
+      cardDescription:
+        "Convertissez les couleurs entre HEX, RGB et HSL avec un aperçu en direct.",
+      keywords: [
+        "convertisseur de couleurs",
+        "hex vers rgb",
+        "rgb vers hex",
+        "hex vers hsl",
+        "hsl vers hex",
+        "rgb vers hsl",
+        "convertisseur rgba",
+        "convertisseur couleur css",
+        "code couleur",
+        "couleur hexadécimale",
+      ],
+      inputLabel: "Valeur de couleur",
+      inputPlaceholder: "#0f766e ou rgb(15, 118, 110)",
+      inputHint:
+        "Collez une couleur hexadécimale, rgb(), rgba(), hsl() ou hsla().",
+      pickerLabel: "Choisir une couleur",
+      previewLabel: "Aperçu",
+      outputsHeading: "Formats convertis",
+      hexLabel: "HEX",
+      rgbLabel: "RGB",
+      hslLabel: "HSL",
+      copyLabel: "Copier {format}",
+      privacyTitle: "Converti localement",
+      privacyBody:
+        "La valeur de couleur reste dans ce navigateur. Rien n’est envoyé à un serveur ni enregistré.",
+      errors: {
+        required: "Saisissez une valeur de couleur.",
+        invalid:
+          "Utilisez une valeur hexadécimale comme #0f766e, rgb(15, 118, 110) ou hsl(175, 77%, 26%).",
+        range:
+          "Les canaux, la saturation, la luminosité ou l’alpha sortent de la plage valide.",
+      },
+      sections: [
+        {
+          heading: "Fonctionnement de la conversion",
+          paragraphs: [
+            "Saisissez une couleur en hexadécimal, `rgb()`/`rgba()` ou `hsl()`/`hsla()`, ou choisissez-la avec le sélecteur. Les canaux RGB sont arrondis entre 0 et 255, la teinte boucle sur le cercle chromatique et la saturation et la luminosité vont de 0 à 100 %.",
+            "HEX, RGB et HSL décrivent la même couleur sRGB sous des formes différentes. L’aperçu et les trois valeurs se mettent à jour pendant la saisie.",
+          ],
+        },
+        {
+          heading: "Formats et alpha",
+          paragraphs: [
+            "Le hexadécimal accepte `#rgb`, `#rgba`, `#rrggbb` et `#rrggbbaa` ; le `#` initial est facultatif. Une couleur dont l’alpha est inférieur à 1 s’affiche en hexadécimal à 8 chiffres, `rgba(...)` et `hsla(...)`.",
+            "Les nombres HSL sont arrondis à deux décimales maximum à l’affichage. Reconvertir une valeur HSL arrondie peut modifier un canal de 1 ; conservez la valeur hexadécimale ou RGB pour une couleur 8 bits exacte.",
+          ],
+        },
+        {
+          heading: "Limites et outils associés",
+          paragraphs: [
+            "Seules les couleurs sRGB dans les formats hexadécimal, RGB et HSL indiqués sont converties ; les couleurs nommées, `hwb()`, `lab()` et les autres espaces colorimétriques ne sont pas pris en charge.",
+            "Pour vérifier le contraste WCAG 2.2, utilisez le [vérificateur de contraste des couleurs](/color-contrast-checker). Pour voir les couleurs selon différentes visions chromatiques, utilisez le [simulateur de daltonisme](/color-blindness-simulator).",
+          ],
+        },
+      ],
+    },
+    colorBlindnessSimulator: {
+      title: "Simulateur de daltonisme — AppKitX",
+      metaDescription:
+        "Simulateur de daltonisme gratuit : prévisualisez une palette de couleurs avec les simulations de protanopie, deutéranopie, tritanopie et achromatopsie dans votre navigateur.",
+      name: "Simulateur de daltonisme",
+      description:
+        "Prévisualisez une palette de quatre couleurs sous des simulations de protanopie, deutéranopie, tritanopie et achromatopsie, avec les valeurs hexadécimales simulées et un exemple de texte.",
+      cardDescription:
+        "Prévisualisez une palette avec quatre simulations de vision des couleurs.",
+      keywords: [
+        "simulateur de daltonisme",
+        "simulateur de cécité des couleurs",
+        "déficience de la vision des couleurs",
+        "simulateur de vision chromatique",
+        "protanopie",
+        "deutéranopie",
+        "tritanopie",
+        "achromatopsie",
+        "palette accessible",
+        "daltonisme",
+      ],
+      paletteHeading: "Votre palette",
+      paletteHint:
+        "Modifiez les quatre couleurs pour les voir dans chaque simulation.",
+      slots: {
+        primary: "Primaire",
+        secondary: "Secondaire",
+        text: "Texte",
+        background: "Arrière-plan",
+      },
+      pickerLabel: "Choisir {name}",
+      originalHeading: "Couleurs d’origine",
+      sampleText: "Exemple de texte sur cet arrière-plan",
+      updatedStatus: "Palette mise à jour.",
+      conditions: {
+        protanopia: {
+          name: "Protanopie",
+          description:
+            "Simule l’absence de fonctionnement des cônes sensibles au rouge.",
+        },
+        deuteranopia: {
+          name: "Deutéranopie",
+          description:
+            "Simule l’absence de fonctionnement des cônes sensibles au vert.",
+        },
+        tritanopia: {
+          name: "Tritanopie",
+          description:
+            "Simule l’absence de fonctionnement des cônes sensibles au bleu.",
+        },
+        achromatopsia: {
+          name: "Achromatopsie",
+          description:
+            "Simule la cécité complète des couleurs par une vue en niveaux de gris.",
+        },
+      },
+      privacyTitle: "Simulé localement",
+      privacyBody:
+        "Les couleurs de la palette restent dans ce navigateur. Rien n’est envoyé à un serveur ni enregistré.",
+      errors: {
+        required: "Saisissez une couleur hexadécimale.",
+        invalid:
+          "Utilisez une couleur hexadécimale de 3 ou 6 chiffres, par exemple #0f766e.",
+      },
+      sections: [
+        {
+          heading: "Ce que montre la simulation",
+          paragraphs: [
+            "Chaque couleur de la palette passe par les matrices de déficience de la vision des couleurs à sévérité complète de Machado et al. (2009) en sRGB linéaire. L’achromatopsie utilise la luminance linéaire et renvoie des valeurs en niveaux de gris.",
+            "Les quatre vues sont des approximations pour les contrôles de conception : protanopie, deutéranopie, tritanopie et achromatopsie. La vision réelle varie et les formes partielles ou anormales ne sont pas représentées.",
+          ],
+        },
+        {
+          heading: "Lire l’aperçu",
+          paragraphs: [
+            "Les échantillons primaire, secondaire, texte et arrière-plan sont affichés tels que saisis et dans chaque simulation, avec les valeurs hexadécimales simulées. L’exemple de texte utilise les couleurs simulées du texte et de l’arrière-plan pour comparer plus facilement la lisibilité.",
+            "Ce n’est pas un test médical, un diagnostic ni une garantie d’accessibilité. Utilisez le [vérificateur de contraste des couleurs](/color-contrast-checker) pour les contrôles numériques et le [convertisseur de couleurs](/color-converter) pour passer d’un format à l’autre.",
+          ],
+        },
+      ],
     },
   },
 };

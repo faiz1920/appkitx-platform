@@ -152,6 +152,19 @@ export const zh: Dictionary = {
         ],
       },
     },
+    "Color & Accessibility": {
+      name: "颜色与无障碍",
+      page: {
+        title: "颜色与无障碍工具 — AppKitX",
+        metaDescription:
+          "免费的浏览器颜色与无障碍工具：检查 WCAG 2.2 对比度、转换 HEX、RGB 和 HSL 颜色，并模拟色觉差异。",
+        toolsHeading: "免费颜色与无障碍工具",
+        intro: [
+          "颜色与无障碍工具提供选择或审查颜色时的实用检查：测量前景色与背景色在正文、大号文字和界面组件中的 WCAG 2.2 对比度；在 HEX、RGB 和 HSL 之间转换颜色并支持透明度；以及预览调色板在常见色觉模拟下的效果。",
+          "所有功能都在浏览器中运行，无需上传或注册。结果清晰展示，可在需要时复制，并附有每项检查的公式与限制说明。",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "痕迹导航",
@@ -3545,6 +3558,213 @@ export const zh: Dictionary = {
           },
         ],
       },
+    },
+    colorContrastChecker: {
+      title: "颜色对比度检查器 — AppKitX",
+      metaDescription:
+        "免费的 WCAG 2.2 颜色对比度检查器：测试前景色与背景色在正文、大号文字和界面组件中的对比度。直接在浏览器中运行。",
+      name: "颜色对比度检查器",
+      description:
+        "检查一组前景色和背景色是否达到 WCAG 2.2 AA 和 AAA 对比度标准，适用于正文、大号文字和界面组件。",
+      cardDescription: "检查文字、大号文字和界面颜色的 WCAG 2.2 对比度。",
+      keywords: [
+        "颜色对比度检查器",
+        "对比度计算",
+        "wcag 对比度",
+        "wcag 2.2",
+        "无障碍检查",
+        "网页无障碍",
+        "aa 对比度",
+        "aaa 对比度",
+        "前景背景对比度",
+        "界面颜色对比度",
+      ],
+      foregroundLabel: "前景色",
+      foregroundHint: "要检查的文字、图标或图形颜色。",
+      foregroundPickerLabel: "选择前景色",
+      backgroundLabel: "背景色",
+      backgroundHint: "前景色后面的纯色。",
+      backgroundPickerLabel: "选择背景色",
+      swapLabel: "交换颜色",
+      previewLabel: "预览",
+      previewNormal: "正文示例",
+      previewLarge: "大号文字示例",
+      previewUi: "界面组件示例",
+      ratioCaption: "前景色与背景色",
+      thresholdsHeading: "WCAG 2.2 标准",
+      normalTextLabel: "正文",
+      largeTextLabel: "大号文字",
+      nonTextLabel: "界面组件与图形",
+      aaLabel: "AA",
+      aaaLabel: "AAA",
+      passLabel: "通过",
+      failLabel: "未通过",
+      privacyTitle: "本地检查",
+      privacyBody: "两种颜色都保留在此浏览器中，不会发送到服务器，也不会保存。",
+      errors: {
+        foregroundRequired: "请输入前景色十六进制值。",
+        foregroundInvalid: "请使用 3 位或 6 位十六进制颜色，例如 #0f766e。",
+        backgroundRequired: "请输入背景色十六进制值。",
+        backgroundInvalid: "请使用 3 位或 6 位十六进制颜色，例如 #0f766e。",
+      },
+      sections: [
+        {
+          heading: "对比度如何计算",
+          paragraphs: [
+            "检查器按 WCAG 2.2 计算每个 sRGB 颜色的相对亮度，再返回比值 `(lighter + 0.05) / (darker + 0.05)`。1:1 表示亮度相同；21:1 是黑色与白色。",
+            "比值是对称的，交换两种颜色会得到相同数字。预览会保留前景色在正文、大号文字和界面组件示例中的角色。",
+          ],
+        },
+        {
+          heading: "WCAG 2.2 标准",
+          paragraphs: [
+            "正文至少需要 4.5:1 才能达到 AA，7:1 才能达到 AAA。大号文字——18pt（约 24px）常规或 14pt（约 18.7px）粗体——至少需要 3:1 达到 AA，4.5:1 达到 AAA。",
+            "根据成功准则 1.4.11，界面组件和图形对象至少需要 3:1 才能达到 AA。这些是最低标准；本工具不会审核你的 HTML、字体、图片或渐变。",
+          ],
+        },
+        {
+          heading: "限制与相关工具",
+          paragraphs: [
+            "本工具一次只检查一组不透明的前景色/背景色，并且只接受 3 位或 6 位十六进制值；不会混合透明度，也不会从图片中取色。",
+            "抗锯齿、字号、字重和真实屏幕环境仍会影响可读性。使用[颜色转换器](/color-converter)切换颜色格式，使用[色盲模拟器](/color-blindness-simulator)比较颜色在色觉差异下的外观。",
+          ],
+        },
+      ],
+    },
+    colorConverter: {
+      title: "颜色转换器 — AppKitX",
+      metaDescription:
+        "免费颜色转换器：实时预览并转换 HEX、RGB 和 HSL 颜色值。支持 rgb()、rgba()、hsl()、hsla() 和 8 位十六进制颜色，在浏览器中运行。",
+      name: "颜色转换器",
+      description:
+        "在 HEX、RGB 和 HSL 之间转换颜色，支持 Alpha 透明度、实时预览和可复制的 CSS 值。",
+      cardDescription: "在 HEX、RGB 和 HSL 颜色之间转换，并提供实时预览。",
+      keywords: [
+        "颜色转换器",
+        "hex 转 rgb",
+        "rgb 转 hex",
+        "hex 转 hsl",
+        "hsl 转 hex",
+        "rgb 转 hsl",
+        "rgba 转换",
+        "css 颜色转换",
+        "颜色代码转换",
+        "十六进制颜色",
+      ],
+      inputLabel: "颜色值",
+      inputPlaceholder: "#0f766e 或 rgb(15, 118, 110)",
+      inputHint: "粘贴十六进制、rgb()、rgba()、hsl() 或 hsla() 颜色。",
+      pickerLabel: "选择颜色",
+      previewLabel: "预览",
+      outputsHeading: "转换结果",
+      hexLabel: "HEX",
+      rgbLabel: "RGB",
+      hslLabel: "HSL",
+      copyLabel: "复制 {format}",
+      privacyTitle: "本地转换",
+      privacyBody: "颜色值保留在此浏览器中，不会发送到服务器，也不会保存。",
+      errors: {
+        required: "请输入颜色值。",
+        invalid:
+          "请使用十六进制值如 #0f766e、rgb(15, 118, 110) 或 hsl(175, 77%, 26%)。",
+        range: "颜色通道、饱和度、亮度或 Alpha 超出有效范围。",
+      },
+      sections: [
+        {
+          heading: "转换原理",
+          paragraphs: [
+            "输入十六进制、`rgb()`/`rgba()` 或 `hsl()`/`hsla()` 颜色，也可以用颜色选择器选取。RGB 通道会四舍五入到 0–255，色相在色环上循环，饱和度和亮度范围为 0–100%。",
+            "HEX、RGB 和 HSL 用不同形式描述同一种 sRGB 颜色。输入时预览和三个值会同步更新。",
+          ],
+        },
+        {
+          heading: "格式与透明度",
+          paragraphs: [
+            "十六进制支持 `#rgb`、`#rgba`、`#rrggbb` 和 `#rrggbbaa`；开头的 `#` 可以省略。Alpha 小于 1 的颜色会显示为 8 位十六进制、`rgba(...)` 和 `hsla(...)`。",
+            "HSL 数值显示时最多保留两位小数。将四舍五入后的 HSL 再转换回去可能让某个通道相差 1，因此需要精确 8 位颜色时请保留十六进制或 RGB 值。",
+          ],
+        },
+        {
+          heading: "限制与相关工具",
+          paragraphs: [
+            "仅支持上述十六进制、RGB 和 HSL 格式的 sRGB 颜色；不支持颜色名称、`hwb()`、`lab()` 及其他色彩空间。",
+            "进行 WCAG 2.2 对比度检查请使用[颜色对比度检查器](/color-contrast-checker)。想查看颜色在色觉差异下的外观，请使用[色盲模拟器](/color-blindness-simulator)。",
+          ],
+        },
+      ],
+    },
+    colorBlindnessSimulator: {
+      title: "色盲模拟器 — AppKitX",
+      metaDescription:
+        "免费色盲模拟器：在浏览器中预览调色板在红色盲、绿色盲、蓝色盲和全色盲模拟下的效果，并显示模拟后的十六进制颜色。",
+      name: "色盲模拟器",
+      description:
+        "预览四色调色板在红色盲、绿色盲、蓝色盲和全色盲模拟下的效果，包含模拟十六进制值和示例文字。",
+      cardDescription: "预览调色板在四种色觉模拟下的效果。",
+      keywords: [
+        "色盲模拟器",
+        "色觉缺陷模拟",
+        "色盲测试",
+        "红色盲",
+        "绿色盲",
+        "蓝色盲",
+        "全色盲",
+        "无障碍配色",
+        "色觉模拟",
+        "色弱模拟",
+      ],
+      paletteHeading: "你的调色板",
+      paletteHint: "修改这四种颜色，查看它们在每种模拟下的效果。",
+      slots: {
+        primary: "主色",
+        secondary: "辅助色",
+        text: "文字",
+        background: "背景",
+      },
+      pickerLabel: "选择{name}",
+      originalHeading: "原始颜色",
+      sampleText: "此背景上的示例文字",
+      updatedStatus: "调色板已更新。",
+      conditions: {
+        protanopia: {
+          name: "红色盲",
+          description: "模拟对红色敏感的视锥细胞无法正常工作。",
+        },
+        deuteranopia: {
+          name: "绿色盲",
+          description: "模拟对绿色敏感的视锥细胞无法正常工作。",
+        },
+        tritanopia: {
+          name: "蓝色盲",
+          description: "模拟对蓝色敏感的视锥细胞无法正常工作。",
+        },
+        achromatopsia: {
+          name: "全色盲",
+          description: "以灰度视图模拟完全色盲。",
+        },
+      },
+      privacyTitle: "本地模拟",
+      privacyBody: "调色板颜色保留在此浏览器中，不会发送到服务器，也不会保存。",
+      errors: {
+        required: "请输入十六进制颜色。",
+        invalid: "请使用 3 位或 6 位十六进制颜色，例如 #0f766e。",
+      },
+      sections: [
+        {
+          heading: "模拟显示的内容",
+          paragraphs: [
+            "调色板中的每种颜色都会在线性 sRGB 中应用 Machado 等人（2009）的完全严重程度色觉缺陷矩阵。全色盲使用线性亮度并返回灰度值。",
+            "这四种视图是用于设计检查的近似结果：红色盲、绿色盲、蓝色盲和全色盲。真实色觉各不相同，未展示部分色弱或异常类型。",
+          ],
+        },
+        {
+          heading: "如何阅读预览",
+          paragraphs: [
+            "主色、辅助色、文字和背景色块会同时显示原始值和每种模拟后的结果，并列出模拟十六进制值。示例文字使用模拟后的文字色和背景色，便于比较可读性。",
+            "这不是医学检测、诊断或无障碍保证。数值对比度检查请使用[颜色对比度检查器](/color-contrast-checker)，格式转换请使用[颜色转换器](/color-converter)。",
+          ],
+        },
+      ],
     },
   },
 };

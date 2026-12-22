@@ -1,0 +1,671 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import arrowLeftRightIcon from "lucide-static/icons/arrow-left-right.svg?raw";
+import checkIcon from "lucide-static/icons/check.svg?raw";
+import copyIcon from "lucide-static/icons/copy.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+import {
+  CONTRAST_DEFAULT_BACKGROUND,
+  CONTRAST_DEFAULT_FOREGROUND,
+  evaluateContrast,
+  formatContrastRatio,
+  formatHex,
+  parseHexColor,
+} from "../lib/color";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.colorContrastChecker;
+const localeMeta = getLocale(locale);
+
+/*
+ * Strings for the client script — JSON-safe slice of the dictionary plus
+ * the locale's Intl formatting locale (calculation stays locale-free).
+ */
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+  intlLocale: localeMeta.intlLocale,
+};
+
+const initialReport = evaluateContrast(
+  CONTRAST_DEFAULT_FOREGROUND,
+  CONTRAST_DEFAULT_BACKGROUND,
+);
+const initialRatio = initialReport
+  ? formatContrastRatio(initialReport.ratio, localeMeta.intlLocale)
+  : "—";
+const initialForegroundFill = formatHex({
+  ...parseHexColor(CONTRAST_DEFAULT_FOREGROUND)!,
+  a: 1,
+});
+const initialBackgroundFill = formatHex({
+  ...parseHexColor(CONTRAST_DEFAULT_BACKGROUND)!,
+  a: 1,
+});
+
+const badgeClass = (pass: boolean): string =>
+  pass
+    ? "inline-flex min-h-7 items-center rounded-sm bg-success-subtle px-2 text-caption font-medium text-success"
+    : "inline-flex min-h-7 items-center rounded-sm bg-error-subtle px-2 text-caption font-medium text-error";
+
+const statusText = (level: string, pass: boolean): string =>
+  `${level} ${pass ? tool.passLabel : tool.failLabel}`;
+---
+
+<div data-color-contrast-checker data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-contrast-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <div class="space-y-5">
+        <div>
+          <label for="contrast-foreground" class="text-label text-text-primary">
+            {tool.foregroundLabel}
+          </label>
+          <div class="mt-2 flex items-start gap-2">
+            <input
+              id="contrast-foreground-picker"
+              type="color"
+              value={CONTRAST_DEFAULT_FOREGROUND}
+              class="focus-ring h-11 w-14 shrink-0 cursor-pointer rounded-md border border-border-control bg-surface p-1"
+              aria-label={tool.foregroundPickerLabel}
+              data-foreground-picker
+            />
+            <input
+              id="contrast-foreground"
+              name="foreground"
+              type="text"
+              value={CONTRAST_DEFAULT_FOREGROUND}
+              autocomplete="off"
+              spellcheck="false"
+              class="input min-w-0 flex-1 font-mono uppercase"
+              aria-describedby="contrast-foreground-hint contrast-foreground-error"
+              data-foreground
+            />
+          </div>
+          <p
+            id="contrast-foreground-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.foregroundHint}
+          </p>
+          <p
+            id="contrast-foreground-error"
+            class="field-error mt-1"
+            hidden
+            data-error-foreground
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-foreground></span>
+          </p>
+        </div>
+
+        <div>
+          <label for="contrast-background" class="text-label text-text-primary">
+            {tool.backgroundLabel}
+          </label>
+          <div class="mt-2 flex items-start gap-2">
+            <input
+              id="contrast-background-picker"
+              type="color"
+              value={CONTRAST_DEFAULT_BACKGROUND}
+              class="focus-ring h-11 w-14 shrink-0 cursor-pointer rounded-md border border-border-control bg-surface p-1"
+              aria-label={tool.backgroundPickerLabel}
+              data-background-picker
+            />
+            <input
+              id="contrast-background"
+              name="background"
+              type="text"
+              value={CONTRAST_DEFAULT_BACKGROUND}
+              autocomplete="off"
+              spellcheck="false"
+              class="input min-w-0 flex-1 font-mono uppercase"
+              aria-describedby="contrast-background-hint contrast-background-error"
+              data-background
+            />
+          </div>
+          <p
+            id="contrast-background-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.backgroundHint}
+          </p>
+          <p
+            id="contrast-background-error"
+            class="field-error mt-1"
+            hidden
+            data-error-background
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-background></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <button type="button" class="btn btn-secondary w-full" data-swap>
+          <span
+            class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+            aria-hidden="true"
+            set:html={arrowLeftRightIcon}
+          />
+          {tool.swapLabel}
+        </button>
+        <button type="button" class="btn btn-secondary w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="mt-6 rounded-lg border border-border-subtle bg-surface p-(--layout-card-padding)">
+    <p class="text-label text-text-primary">{tool.previewLabel}</p>
+    <svg
+      class="mt-3 block h-40 w-full overflow-hidden rounded-md border border-border-control"
+      role="img"
+      aria-label={`${tool.previewLabel}: ${initialForegroundFill} / ${initialBackgroundFill}`}
+      data-preview-surface
+    >
+      <rect
+        width="100%"
+        height="100%"
+        fill={initialBackgroundFill}
+        data-preview-bg
+      ></rect>
+      <text
+        x="16"
+        y="36"
+        class="font-sans"
+        font-size="16"
+        fill={initialForegroundFill}
+        data-preview-text="normal"
+      >
+        {tool.previewNormal}
+      </text>
+      <text
+        x="16"
+        y="76"
+        class="font-sans"
+        font-size="24"
+        font-weight="600"
+        fill={initialForegroundFill}
+        data-preview-text="large"
+      >
+        {tool.previewLarge}
+      </text>
+      <rect
+        x="16"
+        y="96"
+        width="86%"
+        height="40"
+        rx="8"
+        fill="none"
+        stroke={initialForegroundFill}
+        stroke-width="2"
+        data-preview-ui-border
+      ></rect>
+      <text
+        x="32"
+        y="121"
+        class="font-sans"
+        font-size="14"
+        font-weight="500"
+        fill={initialForegroundFill}
+        data-preview-text="ui"
+      >
+        {tool.previewUi}
+      </text>
+    </svg>
+  </div>
+
+  <div
+    class="relative mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase">
+      {t.calculator.resultLabel}
+    </p>
+    <p
+      class="mt-2 pr-14 font-mono text-mono-result tabular-nums text-text-primary"
+      data-contrast-ratio
+    >
+      {initialRatio}
+    </p>
+    <p class="mt-1 text-caption text-text-secondary" data-ratio-caption>
+      {tool.ratioCaption}
+    </p>
+
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-success"
+      role="status"
+      hidden
+      data-copy-status-success
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={checkIcon}
+      />
+      {t.calculator.copied}
+    </p>
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-error"
+      role="alert"
+      hidden
+      data-copy-status-error
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={alertIcon}
+      />
+      {t.calculator.copyFailed}
+    </p>
+
+    <button
+      type="button"
+      class="btn btn-ghost absolute top-3 right-3 w-11 px-0"
+      aria-label={t.calculator.copyResult}
+      data-copy
+    >
+      <span
+        class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        data-copy-idle
+        set:html={copyIcon}
+      />
+      <span
+        class="h-5 w-5 text-success [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        hidden
+        data-copy-done
+        set:html={checkIcon}
+      />
+    </button>
+
+    <div class="mt-5 border-t border-accent-subtle-border pt-4">
+      <h2 class="text-label text-text-primary">{tool.thresholdsHeading}</h2>
+      <ul class="mt-3 space-y-3">
+        <li class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-small text-text-secondary">
+            {tool.normalTextLabel}
+          </span>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class={badgeClass(initialReport?.normalTextAA ?? false)}
+              data-check-normal-aa
+            >
+              {statusText(tool.aaLabel, initialReport?.normalTextAA ?? false)}
+            </span>
+            <span
+              class={badgeClass(initialReport?.normalTextAAA ?? false)}
+              data-check-normal-aaa
+            >
+              {statusText(tool.aaaLabel, initialReport?.normalTextAAA ?? false)}
+            </span>
+          </div>
+        </li>
+        <li class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-small text-text-secondary">
+            {tool.largeTextLabel}
+          </span>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class={badgeClass(initialReport?.largeTextAA ?? false)}
+              data-check-large-aa
+            >
+              {statusText(tool.aaLabel, initialReport?.largeTextAA ?? false)}
+            </span>
+            <span
+              class={badgeClass(initialReport?.largeTextAAA ?? false)}
+              data-check-large-aaa
+            >
+              {statusText(tool.aaaLabel, initialReport?.largeTextAAA ?? false)}
+            </span>
+          </div>
+        </li>
+        <li class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-small text-text-secondary">
+            {tool.nonTextLabel}
+          </span>
+          <div class="flex flex-wrap gap-2">
+            <span
+              class={badgeClass(initialReport?.nonTextAA ?? false)}
+              data-check-non-text-aa
+            >
+              {statusText(tool.aaLabel, initialReport?.nonTextAA ?? false)}
+            </span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-4 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    CONTRAST_DEFAULT_BACKGROUND,
+    CONTRAST_DEFAULT_FOREGROUND,
+    evaluateContrast,
+    formatContrastRatio,
+    formatHex,
+    parseHexColor,
+  } from "../lib/color";
+  import type {
+    CalculatorStrings,
+    ColorContrastCheckerToolStrings,
+  } from "../i18n/dictionary";
+
+  const root = document.querySelector<HTMLElement>(
+    "[data-color-contrast-checker]",
+  );
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: ColorContrastCheckerToolStrings;
+      intlLocale: string;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Color contrast checker: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-contrast-form]");
+    const foregroundInput = requireEl<HTMLInputElement>("[data-foreground]");
+    const backgroundInput = requireEl<HTMLInputElement>("[data-background]");
+    const foregroundPicker = requireEl<HTMLInputElement>(
+      "[data-foreground-picker]",
+    );
+    const backgroundPicker = requireEl<HTMLInputElement>(
+      "[data-background-picker]",
+    );
+    const foregroundError = requireEl<HTMLElement>("[data-error-foreground]");
+    const foregroundErrorText = requireEl<HTMLElement>(
+      "[data-error-text-foreground]",
+    );
+    const backgroundError = requireEl<HTMLElement>("[data-error-background]");
+    const backgroundErrorText = requireEl<HTMLElement>(
+      "[data-error-text-background]",
+    );
+    const previewSurface = requireEl<SVGElement>("[data-preview-surface]");
+    const previewBg = requireEl<SVGRectElement>("[data-preview-bg]");
+    const previewTexts = Array.from(
+      root.querySelectorAll<SVGTextElement>("[data-preview-text]"),
+    );
+    const previewUiBorder = requireEl<SVGRectElement>(
+      "[data-preview-ui-border]",
+    );
+    const ratioEl = requireEl<HTMLElement>("[data-contrast-ratio]");
+    const ratioCaption = requireEl<HTMLElement>("[data-ratio-caption]");
+    const swapButton = requireEl<HTMLButtonElement>("[data-swap]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+    const copyButton = requireEl<HTMLButtonElement>("[data-copy]");
+    const copyIdle = requireEl<HTMLElement>("[data-copy-idle]");
+    const copyDone = requireEl<HTMLElement>("[data-copy-done]");
+    const copySuccess = requireEl<HTMLElement>("[data-copy-status-success]");
+    const copyError = requireEl<HTMLElement>("[data-copy-status-error]");
+
+    const tool = i18n.tool;
+    const neutralBadgeClass =
+      "inline-flex min-h-7 items-center rounded-sm bg-surface-muted px-2 text-caption font-medium text-text-muted";
+    const passBadgeClass =
+      "inline-flex min-h-7 items-center rounded-sm bg-success-subtle px-2 text-caption font-medium text-success";
+    const failBadgeClass =
+      "inline-flex min-h-7 items-center rounded-sm bg-error-subtle px-2 text-caption font-medium text-error";
+
+    const checkElements = {
+      normalAA: requireEl<HTMLElement>("[data-check-normal-aa]"),
+      normalAAA: requireEl<HTMLElement>("[data-check-normal-aaa]"),
+      largeAA: requireEl<HTMLElement>("[data-check-large-aa]"),
+      largeAAA: requireEl<HTMLElement>("[data-check-large-aaa]"),
+      nonTextAA: requireEl<HTMLElement>("[data-check-non-text-aa]"),
+    };
+
+    let feedbackTimer: number | undefined;
+
+    const clearCopyFeedback = (): void => {
+      window.clearTimeout(feedbackTimer);
+      copySuccess.hidden = true;
+      copyError.hidden = true;
+      copyIdle.hidden = false;
+      copyDone.hidden = true;
+    };
+
+    const showCopyFeedback = (message: HTMLElement): void => {
+      window.clearTimeout(feedbackTimer);
+      copySuccess.hidden = true;
+      copyError.hidden = true;
+      message.hidden = false;
+      if (message === copySuccess) {
+        copyIdle.hidden = true;
+        copyDone.hidden = false;
+      }
+      feedbackTimer = window.setTimeout(() => {
+        message.hidden = true;
+        clearCopyFeedback();
+      }, 3000);
+    };
+
+    type FieldName = "foreground" | "background";
+
+    const fieldRefs = {
+      foreground: {
+        input: foregroundInput,
+        picker: foregroundPicker,
+        error: foregroundError,
+        errorText: foregroundErrorText,
+        required: tool.errors.foregroundRequired,
+        invalid: tool.errors.foregroundInvalid,
+      },
+      background: {
+        input: backgroundInput,
+        picker: backgroundPicker,
+        error: backgroundError,
+        errorText: backgroundErrorText,
+        required: tool.errors.backgroundRequired,
+        invalid: tool.errors.backgroundInvalid,
+      },
+    } as const;
+
+    const clearFieldError = (name: FieldName): void => {
+      const refs = fieldRefs[name];
+      refs.error.hidden = true;
+      refs.errorText.textContent = "";
+      refs.input.removeAttribute("aria-invalid");
+    };
+
+    const showFieldError = (name: FieldName, message: string): void => {
+      const refs = fieldRefs[name];
+      refs.error.hidden = false;
+      refs.errorText.textContent = message;
+      refs.input.setAttribute("aria-invalid", "true");
+    };
+
+    const setBadge = (
+      el: HTMLElement,
+      level: string,
+      passes: boolean,
+    ): void => {
+      el.textContent = `${level} ${passes ? tool.passLabel : tool.failLabel}`;
+      el.className = passes ? passBadgeClass : failBadgeClass;
+    };
+
+    const setNeutralBadges = (): void => {
+      for (const el of Object.values(checkElements)) {
+        el.textContent = "—";
+        el.className = neutralBadgeClass;
+      }
+    };
+
+    const clearResult = (): void => {
+      ratioEl.textContent = "—";
+      ratioEl.classList.replace("text-text-primary", "text-text-disabled");
+      ratioCaption.textContent = tool.ratioCaption;
+      setNeutralBadges();
+      copyButton.disabled = true;
+      clearCopyFeedback();
+    };
+
+    const updatePreview = (foreground: string, background: string): void => {
+      previewBg.setAttribute("fill", background);
+      for (const text of previewTexts) text.setAttribute("fill", foreground);
+      previewUiBorder.setAttribute("stroke", foreground);
+      previewSurface.setAttribute(
+        "aria-label",
+        `${tool.previewLabel}: ${foreground} / ${background}`,
+      );
+    };
+
+    const syncPicker = (name: FieldName): void => {
+      const parsed = parseHexColor(fieldRefs[name].input.value);
+      if (parsed) {
+        fieldRefs[name].picker.value = formatHex({ ...parsed, a: 1 });
+      }
+    };
+
+    const render = (dispatch: boolean, showErrors: boolean): boolean => {
+      let fg: string | null = null;
+      let bg: string | null = null;
+
+      for (const name of ["foreground", "background"] as FieldName[]) {
+        const refs = fieldRefs[name];
+        const raw = refs.input.value.trim();
+        if (raw === "") {
+          if (showErrors) showFieldError(name, refs.required);
+          else clearFieldError(name);
+          continue;
+        }
+        const parsed = parseHexColor(raw);
+        if (!parsed) {
+          if (showErrors) showFieldError(name, refs.invalid);
+          else clearFieldError(name);
+          continue;
+        }
+        clearFieldError(name);
+        if (name === "foreground") fg = formatHex({ ...parsed, a: 1 });
+        else bg = formatHex({ ...parsed, a: 1 });
+      }
+
+      if (fg === null || bg === null) {
+        clearResult();
+        return false;
+      }
+
+      const report = evaluateContrast(fg, bg);
+      if (!report) {
+        clearResult();
+        return false;
+      }
+
+      updatePreview(fg, bg);
+      ratioEl.textContent = formatContrastRatio(report.ratio, i18n.intlLocale);
+      ratioEl.classList.replace("text-text-disabled", "text-text-primary");
+      ratioCaption.textContent = tool.ratioCaption;
+      setBadge(checkElements.normalAA, tool.aaLabel, report.normalTextAA);
+      setBadge(checkElements.normalAAA, tool.aaaLabel, report.normalTextAAA);
+      setBadge(checkElements.largeAA, tool.aaLabel, report.largeTextAA);
+      setBadge(checkElements.largeAAA, tool.aaaLabel, report.largeTextAAA);
+      setBadge(checkElements.nonTextAA, tool.aaLabel, report.nonTextAA);
+      copyButton.disabled = false;
+      clearCopyFeedback();
+
+      if (dispatch) {
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", {
+            bubbles: true,
+            detail: { kind: "live" },
+          }),
+        );
+      }
+      return true;
+    };
+
+    for (const name of ["foreground", "background"] as FieldName[]) {
+      const refs = fieldRefs[name];
+      refs.input.addEventListener("input", () => {
+        syncPicker(name);
+        render(true, true);
+      });
+      refs.picker.addEventListener("input", () => {
+        refs.input.value = refs.picker.value.toUpperCase();
+        clearFieldError(name);
+        render(true, false);
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      render(false, true);
+    });
+
+    swapButton.addEventListener("click", () => {
+      const foreground = foregroundInput.value;
+      foregroundInput.value = backgroundInput.value;
+      backgroundInput.value = foreground;
+      clearFieldError("foreground");
+      clearFieldError("background");
+      syncPicker("foreground");
+      syncPicker("background");
+      render(true, false);
+    });
+
+    resetButton.addEventListener("click", () => {
+      foregroundInput.value = CONTRAST_DEFAULT_FOREGROUND;
+      backgroundInput.value = CONTRAST_DEFAULT_BACKGROUND;
+      foregroundPicker.value = CONTRAST_DEFAULT_FOREGROUND;
+      backgroundPicker.value = CONTRAST_DEFAULT_BACKGROUND;
+      clearFieldError("foreground");
+      clearFieldError("background");
+      clearCopyFeedback();
+      render(false, false);
+      foregroundInput.focus();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      const ratio = ratioEl.textContent ?? "";
+      if (copyButton.disabled || ratio === "—") return;
+      clearCopyFeedback();
+      try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(ratio);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
+        showCopyFeedback(copySuccess);
+      } catch {
+        showCopyFeedback(copyError);
+      }
+    });
+
+    /* Initialize preview and any server-rendered ratio against the current defaults. */
+    syncPicker("foreground");
+    syncPicker("background");
+    render(false, false);
+  }
+</script>

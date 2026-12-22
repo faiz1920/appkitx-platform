@@ -159,6 +159,19 @@ export const en: Dictionary = {
         ],
       },
     },
+    "Color & Accessibility": {
+      name: "Color & Accessibility",
+      page: {
+        title: "Color & Accessibility Tools — AppKitX",
+        metaDescription:
+          "Free browser tools for color and accessibility: check WCAG 2.2 contrast, convert HEX, RGB, and HSL colors, and simulate color vision differences.",
+        toolsHeading: "Free color & accessibility tools",
+        intro: [
+          "The color and accessibility tools cover practical checks for anyone choosing or reviewing colors: measure the WCAG 2.2 contrast ratio of a foreground and background pair for normal text, large text, and UI components; convert colors between HEX, RGB, and HSL with alpha support; and preview a palette under common color-vision simulations.",
+          "Everything runs in your browser with no uploads or account. Results are shown plainly, can be copied where useful, and are explained with the formulas and limits behind each check.",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "Breadcrumb",
@@ -3578,6 +3591,221 @@ export const en: Dictionary = {
           },
         ],
       },
+    },
+    colorContrastChecker: {
+      title: "Color Contrast Checker — AppKitX",
+      metaDescription:
+        "Free WCAG 2.2 color contrast checker: test foreground and background colors for normal text, large text, and UI components. Runs in your browser.",
+      name: "Color Contrast Checker",
+      description:
+        "Check whether a foreground and background color pair meets WCAG 2.2 AA and AAA contrast thresholds for normal text, large text, and UI components.",
+      cardDescription:
+        "Check WCAG 2.2 contrast for text, large text, and UI colors.",
+      keywords: [
+        "color contrast checker",
+        "contrast ratio",
+        "wcag contrast",
+        "wcag 2.2",
+        "accessibility checker",
+        "web accessibility",
+        "aa contrast",
+        "aaa contrast",
+        "foreground background contrast",
+        "ui color contrast",
+      ],
+      foregroundLabel: "Foreground color",
+      foregroundHint: "Text, icons, or graphics you want to check.",
+      foregroundPickerLabel: "Pick foreground color",
+      backgroundLabel: "Background color",
+      backgroundHint: "The solid color behind the foreground.",
+      backgroundPickerLabel: "Pick background color",
+      swapLabel: "Swap colors",
+      previewLabel: "Preview",
+      previewNormal: "Normal text sample",
+      previewLarge: "Large text sample",
+      previewUi: "UI component sample",
+      ratioCaption: "Foreground against background",
+      thresholdsHeading: "WCAG 2.2 thresholds",
+      normalTextLabel: "Normal text",
+      largeTextLabel: "Large text",
+      nonTextLabel: "UI components and graphics",
+      aaLabel: "AA",
+      aaaLabel: "AAA",
+      passLabel: "Pass",
+      failLabel: "Fail",
+      privacyTitle: "Checked locally",
+      privacyBody:
+        "Both colors stay in this browser. Nothing is sent to a server or stored.",
+      errors: {
+        foregroundRequired: "Enter a foreground hex color.",
+        foregroundInvalid: "Use a 3- or 6-digit hex color like #0f766e.",
+        backgroundRequired: "Enter a background hex color.",
+        backgroundInvalid: "Use a 3- or 6-digit hex color like #0f766e.",
+      },
+      sections: [
+        {
+          heading: "How contrast is calculated",
+          paragraphs: [
+            "The checker computes WCAG 2.2 relative luminance for each sRGB color, then returns the ratio `(lighter + 0.05) / (darker + 0.05)`. A ratio of 1:1 means equal luminance; 21:1 is black against white.",
+            "The ratio is symmetric, so swapping the two colors gives the same number. The preview keeps the foreground role visible for normal text, large text, and a sample UI component.",
+          ],
+        },
+        {
+          heading: "WCAG 2.2 thresholds",
+          paragraphs: [
+            "Normal text needs at least 4.5:1 for AA and 7:1 for AAA. Large text — 18pt (about 24px) regular or 14pt (about 18.7px) bold — needs at least 3:1 for AA and 4.5:1 for AAA.",
+            "UI components and graphical objects need at least 3:1 for AA under success criterion 1.4.11. These thresholds are minimums; the tool does not audit your HTML, fonts, images, or gradients.",
+          ],
+        },
+        {
+          heading: "Limits and related tools",
+          paragraphs: [
+            "This tool checks one opaque foreground/background pair at a time and accepts only 3- or 6-digit hex values; it does not blend transparency or sample pixels from an image.",
+            "Antialiasing, font size, weight, and real screen conditions still affect readability. Use the [color converter](/color-converter) to switch color formats and the [color blindness simulator](/color-blindness-simulator) to compare how colors can appear with color vision differences.",
+          ],
+        },
+      ],
+    },
+    colorConverter: {
+      title: "Color Converter — AppKitX",
+      metaDescription:
+        "Free color converter: change HEX, RGB, and HSL color values with a live preview. Supports rgb(), rgba(), hsl(), hsla(), and 8-digit hex in your browser.",
+      name: "Color Converter",
+      description:
+        "Convert a color between HEX, RGB, and HSL, including alpha transparency, with a live preview and copyable CSS values.",
+      cardDescription:
+        "Convert between HEX, RGB, and HSL colors with a live preview.",
+      keywords: [
+        "color converter",
+        "hex to rgb",
+        "rgb to hex",
+        "hex to hsl",
+        "hsl to hex",
+        "rgb to hsl",
+        "rgba converter",
+        "css color converter",
+        "color code converter",
+        "hex color",
+      ],
+      inputLabel: "Color value",
+      inputPlaceholder: "#0f766e or rgb(15, 118, 110)",
+      inputHint: "Paste a hex, rgb(), rgba(), hsl(), or hsla() color.",
+      pickerLabel: "Choose color",
+      previewLabel: "Preview",
+      outputsHeading: "Converted formats",
+      hexLabel: "HEX",
+      rgbLabel: "RGB",
+      hslLabel: "HSL",
+      copyLabel: "Copy {format}",
+      privacyTitle: "Converted locally",
+      privacyBody:
+        "The color value stays in this browser. Nothing is sent to a server or stored.",
+      errors: {
+        required: "Enter a color value.",
+        invalid:
+          "Use a hex value like #0f766e, rgb(15, 118, 110), or hsl(175, 77%, 26%).",
+        range:
+          "Color channels, saturation, lightness, or alpha are outside the valid range.",
+      },
+      sections: [
+        {
+          heading: "How conversion works",
+          paragraphs: [
+            "Enter a color as hex, `rgb()`/`rgba()`, or `hsl()`/`hsla()`, or choose one with the color picker. RGB channels are rounded to 0–255, hue wraps around the color wheel, and saturation and lightness use 0–100%.",
+            "HEX, RGB, and HSL describe the same sRGB color in different forms. The preview and all three values update as you type.",
+          ],
+        },
+        {
+          heading: "Formats and alpha",
+          paragraphs: [
+            "Hex supports `#rgb`, `#rgba`, `#rrggbb`, and `#rrggbbaa`; the leading `#` is optional. A color with alpha below 1 is shown as 8-digit hex, `rgba(...)`, and `hsla(...)`.",
+            "HSL numbers are rounded to at most two decimals for display. Converting a rounded HSL value back can change a channel by 1, so keep the hex or RGB value when you need an exact 8-bit color.",
+          ],
+        },
+        {
+          heading: "Limits and related tools",
+          paragraphs: [
+            "Only sRGB colors in the listed hex, RGB, and HSL formats are converted; named colors, `hwb()`, `lab()`, and other color spaces are not supported.",
+            "For WCAG 2.2 contrast checks, use the [color contrast checker](/color-contrast-checker). To preview how colors appear with color vision differences, use the [color blindness simulator](/color-blindness-simulator).",
+          ],
+        },
+      ],
+    },
+    colorBlindnessSimulator: {
+      title: "Color Blindness Simulator — AppKitX",
+      metaDescription:
+        "Free color blindness simulator: preview a color palette with protanopia, deuteranopia, tritanopia, and achromatopsia simulations in your browser.",
+      name: "Color Blindness Simulator",
+      description:
+        "Preview a four-color palette under simulated protanopia, deuteranopia, tritanopia, and achromatopsia, with simulated hex values and a sample text preview.",
+      cardDescription: "Preview a palette with four color-vision simulations.",
+      keywords: [
+        "color blindness simulator",
+        "color blind simulator",
+        "color vision deficiency",
+        "color vision simulator",
+        "protanopia",
+        "deuteranopia",
+        "tritanopia",
+        "achromatopsia",
+        "accessible palette",
+        "colorblind friendly",
+      ],
+      paletteHeading: "Your palette",
+      paletteHint: "Edit the four colors to see them under each simulation.",
+      slots: {
+        primary: "Primary",
+        secondary: "Secondary",
+        text: "Text",
+        background: "Background",
+      },
+      pickerLabel: "Pick {name}",
+      originalHeading: "Original colors",
+      sampleText: "Sample text on this background",
+      updatedStatus: "Palette updated.",
+      conditions: {
+        protanopia: {
+          name: "Protanopia",
+          description: "Simulates the absence of working red-sensitive cones.",
+        },
+        deuteranopia: {
+          name: "Deuteranopia",
+          description:
+            "Simulates the absence of working green-sensitive cones.",
+        },
+        tritanopia: {
+          name: "Tritanopia",
+          description: "Simulates the absence of working blue-sensitive cones.",
+        },
+        achromatopsia: {
+          name: "Achromatopsia",
+          description:
+            "Simulates complete color blindness as a grayscale view.",
+        },
+      },
+      privacyTitle: "Simulated locally",
+      privacyBody:
+        "Palette colors stay in this browser. Nothing is sent to a server or stored.",
+      errors: {
+        required: "Enter a hex color.",
+        invalid: "Use a 3- or 6-digit hex color like #0f766e.",
+      },
+      sections: [
+        {
+          heading: "What the simulation shows",
+          paragraphs: [
+            "Each palette color is passed through full-severity color-vision-deficiency matrices from Machado et al. (2009) in linear sRGB. Achromatopsia uses linear luminance and returns grayscale values.",
+            "The four views are approximations for design checks: protanopia, deuteranopia, tritanopia, and achromatopsia. Real color vision varies, and partial or anomalous forms are not shown.",
+          ],
+        },
+        {
+          heading: "Reading the preview",
+          paragraphs: [
+            "Primary, secondary, text, and background swatches are shown as entered and under each simulation, alongside the simulated hex values. The sample text uses the simulated text and background colors so legibility is easier to compare.",
+            "This is not a medical test, diagnosis, or guarantee of accessibility. Use the [color contrast checker](/color-contrast-checker) for numerical contrast checks and the [color converter](/color-converter) to translate between formats.",
+          ],
+        },
+      ],
     },
   },
 };
