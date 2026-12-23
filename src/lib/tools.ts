@@ -7,7 +7,8 @@ export type ToolCategory =
   | "Date & time"
   | "Text tools"
   | "Color & Accessibility"
-  | "Image tools";
+  | "Image tools"
+  | "Health & Fitness";
 
 export interface Tool {
   title: string;
@@ -723,6 +724,43 @@ export const tools: readonly Tool[] = [
     ],
     icon: "image-up",
     dictionaryKey: "imageResizer",
+  },
+  {
+    title: "Calorie Calculator",
+    href: "/calorie-calculator",
+    description:
+      "Estimate daily maintenance calories and BMR from your details.",
+    category: "Health & Fitness",
+    keywords: [
+      "calorie calculator",
+      "tdee calculator",
+      "bmr calculator",
+      "maintenance calories",
+      "daily calories",
+      "mifflin st jeor",
+      "calorie needs",
+      "energy expenditure",
+    ],
+    icon: "flame",
+    dictionaryKey: "calorieCalculator",
+  },
+  {
+    title: "Sleep Calculator",
+    href: "/sleep-calculator",
+    description:
+      "Plan bedtimes or wake-up times around 90-minute sleep cycles.",
+    category: "Health & Fitness",
+    keywords: [
+      "sleep calculator",
+      "bedtime calculator",
+      "wake up time calculator",
+      "sleep cycle calculator",
+      "what time should i go to bed",
+      "sleep cycles",
+      "wake up time",
+    ],
+    icon: "moon",
+    dictionaryKey: "sleepCalculator",
   },
 ];
 

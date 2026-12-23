@@ -185,6 +185,8 @@ describe("searchTools", () => {
       "/sgpa-calculator",
       "/date-calculator",
       "/age-calculator",
+      "/calorie-calculator",
+      "/sleep-calculator",
       "/time-zone-converter",
       "/image-resizer",
     ]);

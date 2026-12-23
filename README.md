@@ -8,7 +8,7 @@ The visual system and UI requirements are defined in [AppKitX-Design.md](./doc/A
 
 ## Status
 
-Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (teal "Precision" theme). Thirty-five tools are shipped across seven categories, each built on the reusable `ToolLayout` template with cross-linked related tools. `src/lib/tools.ts` is the authoritative registry; the original eighteen tools are listed below:
+Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (teal "Precision" theme). Thirty-seven tools are shipped across eight categories, each built on the reusable `ToolLayout` template with cross-linked related tools. `src/lib/tools.ts` is the authoritative registry; the original eighteen tools are listed below:
 
 | Tool                         | Category        | English route                   | Spanish route                      |
 | ---------------------------- | --------------- | ------------------------------- | ---------------------------------- |
@@ -31,7 +31,7 @@ Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (
 | Word Counter                 | Text tools      | `/word-counter`                 | `/es/word-counter`                 |
 | Case Converter               | Text tools      | `/case-converter`               | `/es/case-converter`               |
 
-Category landing pages are live in every registered locale for [Calculators](/calculators), [Converters](/converters), [Developer tools](/developer-tools), [Date & time](/date-time), [Text tools](/text-tools), [Color & Accessibility](/color-accessibility), and [Image tools](/image-tools).
+Category landing pages are live in every registered locale for [Calculators](/calculators), [Converters](/converters), [Developer tools](/developer-tools), [Date & time](/date-time), [Text tools](/text-tools), [Color & Accessibility](/color-accessibility), [Image tools](/image-tools), and [Health & Fitness](/health-fitness).
 
 The M10.15 / M10.15.1 public-site editorial library is available in every registered locale: ten source-based PC-hardware guides per locale (starting at `/guides/` and `/es/guides/`), plus About, Contact, Privacy Policy, Terms of Use, and Affiliate Disclosure pages. The legal pages are deployed as visible drafts with review notices and must not be presented as final or compliant until the owner inputs in [PC-BUILDER-M10-15-OWNER-INPUTS.md](./doc/PC-BUILDER-M10-15-OWNER-INPUTS.md) are resolved. The guides are research-based and do not claim hands-on testing, benchmarks, or product ownership. The public contact address is `appkitx@gmail.com`. The PC Builder remains development-only and has no public route, navigation entry, or sitemap entry.
 
@@ -75,6 +75,15 @@ The Image tools category (`/image-tools`, localized under every registered local
 - **Image Resizer & Converter** (`/image-resizer`) accepts the same inputs, keeps width and height between 1 and 12,000 pixels within a 40-megapixel limit, supports a locked aspect ratio (via the labeled ToggleSwitch switch) or independent dimensions, keeps the original format or converts to JPEG/PNG/WebP, and downloads the result with localized size and dimension feedback.
 
 Both tools keep files on the device: no uploads, no storage, and no third-party requests. Re-encoding strips metadata such as EXIF and GPS location. CSP report-only checks confirm no inline-style violations: previews render on canvases rather than inline styles or object URLs.
+
+### Health & Fitness
+
+The Health & Fitness category (`/health-fitness`, localized under every registered locale) ships two browser-only planning tools backed by the pure modules `src/lib/calorie.ts` and `src/lib/sleep.ts`:
+
+- **Calorie Calculator** (`/calorie-calculator`) estimates adult BMR with the Mifflin-St Jeor equation and daily maintenance calories (TDEE) from sex, age, height, weight, and one of five activity factors (1.2–1.9). It accepts metric or imperial measurements (feet/inches and pounds), validates whole-year ages 18–100, heights 100–250 cm, and weights 30–300 kg (66–660 lb), and labels results as estimates, not medical advice.
+- **Sleep Calculator** (`/sleep-calculator`) plans from a wake-up time or a bedtime using 4, 5, or 6 complete 90-minute cycles plus a 15-minute fall-asleep allowance. It shows suggested bedtimes or wake times, planned time in bed, and whether each falls on the previous, same, or next calendar day. It is a planning estimate, not medical advice.
+
+Both tools calculate locally with no uploads, accounts, or storage, and localize their results and day labels.
 
 ## Analytics and consent
 

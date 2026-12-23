@@ -36,6 +36,8 @@ import type {
 } from "../lib/scientific";
 import type { ColorPaletteSlot, ColorVisionType } from "../lib/color";
 import type { ImageOutputFormat } from "../lib/image-tools";
+import type { ActivityLevel, CalorieSex } from "../lib/calorie";
+import type { SleepMode } from "../lib/sleep";
 
 /*
  * Shared dictionary contract for every registered locale (audit M1, extended
@@ -2073,6 +2075,92 @@ export interface ImageResizerToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** Unit system used by the Calorie Calculator form. */
+export type CalorieUnitSystem = "metric" | "imperial";
+
+/** Calorie Calculator page labels and interface strings. */
+export interface CalorieCalculatorToolStrings {
+  title: string;
+  metaDescription: string;
+  name: string;
+  description: string;
+  cardDescription: string;
+  keywords: readonly string[];
+  unitsLegend: string;
+  units: Record<CalorieUnitSystem, string>;
+  sexLegend: string;
+  sexes: Record<CalorieSex, string>;
+  sexHint: string;
+  ageLabel: string;
+  ageHint: string;
+  heightCmLabel: string;
+  heightCmHint: string;
+  heightFeetLabel: string;
+  heightInchesLabel: string;
+  heightImperialHint: string;
+  weightKgLabel: string;
+  weightLbLabel: string;
+  activityLegend: string;
+  activities: Record<ActivityLevel, { label: string; hint: string }>;
+  resultHeading: string;
+  resultCaption: string;
+  bmrLabel: string;
+  factorLabel: string;
+  unit: string;
+  emptyCaption: string;
+  privacyTitle: string;
+  privacyBody: string;
+  disclaimerTitle: string;
+  disclaimerBody: string;
+  errors: {
+    ageRequired: string;
+    ageInvalid: string;
+    ageRange: string;
+    heightCmRequired: string;
+    heightCmRange: string;
+    heightFeetRequired: string;
+    heightFeetRange: string;
+    heightInchesRequired: string;
+    heightInchesRange: string;
+    weightRequired: string;
+    weightRange: string;
+  };
+  sections: readonly ProseSectionStrings[];
+}
+
+/** Sleep Cycle Calculator page labels and interface strings. */
+export interface SleepCalculatorToolStrings {
+  title: string;
+  metaDescription: string;
+  name: string;
+  description: string;
+  cardDescription: string;
+  keywords: readonly string[];
+  modeLegend: string;
+  modes: Record<SleepMode, string>;
+  timeLabel: Record<SleepMode, string>;
+  timeHint: Record<SleepMode, string>;
+  resultHeading: Record<SleepMode, string>;
+  resultCaption: Record<SleepMode, string>;
+  /** Token: {count}. */
+  cycleLabel: string;
+  /** Tokens: {hours}, {minutes}. */
+  durationLabel: string;
+  dayLabels: {
+    previous: string;
+    same: string;
+    next: string;
+  };
+  note: string;
+  privacyTitle: string;
+  privacyBody: string;
+  errors: {
+    timeRequired: string;
+    timeInvalid: string;
+  };
+  sections: readonly ProseSectionStrings[];
+}
+
 /** Per-tool dictionaries, keyed by tool. */
 export interface ToolsStrings {
   percentage: PercentageToolStrings;
@@ -2107,6 +2195,8 @@ export interface ToolsStrings {
   colorBlindnessSimulator: ColorBlindnessSimulatorToolStrings;
   imageCompressor: ImageCompressorToolStrings;
   imageResizer: ImageResizerToolStrings;
+  calorieCalculator: CalorieCalculatorToolStrings;
+  sleepCalculator: SleepCalculatorToolStrings;
   dateCalculator: DateCalculatorToolStrings;
   timeZoneConverter: TimeZoneConverterToolStrings;
   ageCalculator: AgeCalculatorToolStrings;

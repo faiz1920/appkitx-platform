@@ -178,6 +178,19 @@ export const zh: Dictionary = {
         ],
       },
     },
+    "Health & Fitness": {
+      name: "健康与健身",
+      page: {
+        title: "健康与健身工具 — AppKitX",
+        metaDescription:
+          "免费的浏览器健康与健身计算器：使用 Mifflin-St Jeor 公式估算成人基础代谢和每日维持热量，并按 90 分钟睡眠周期规划就寝或起床时间。",
+        toolsHeading: "免费健康与健身工具",
+        intro: [
+          "健康与健身工具提供日常规划估算：使用公制或英制数据，通过 Mifflin-St Jeor 公式计算静息能量和每日维持热量；并按 90 分钟睡眠周期和 15 分钟入睡时间规划就寝或起床时间。",
+          "这些工具都在浏览器中运行，无需账号或上传文件；会清楚说明计算假设，并标注结果只是估算，不构成医疗建议。",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "痕迹导航",
@@ -3912,6 +3925,191 @@ export const zh: Dictionary = {
           paragraphs: [
             "图片保留在您的设备上；不会上传或保存，离开页面后结果不会保留。",
             "如需在不改变尺寸的情况下减小文件大小，请使用[图片压缩器](/image-compressor)。",
+          ],
+        },
+      ],
+    },
+    calorieCalculator: {
+      title: "卡路里计算器 — AppKitX",
+      metaDescription:
+        "免费卡路里计算器：使用 Mifflin-St Jeor 公式以公制或英制数据估算成人基础代谢和每日维持热量（TDEE）。在浏览器中运行。",
+      name: "卡路里计算器",
+      description:
+        "使用 Mifflin-St Jeor 公式以公制或英制数据估算静息能量（BMR）和每日维持热量（TDEE）。",
+      cardDescription: "根据你的信息估算每日维持热量和基础代谢。",
+      keywords: [
+        "卡路里计算器",
+        "tdee 计算器",
+        "bmr 计算器",
+        "维持热量",
+        "每日热量",
+        "mifflin st jeor",
+        "热量需求",
+        "能量消耗",
+      ],
+      unitsLegend: "单位",
+      units: {
+        metric: "公制",
+        imperial: "英制",
+      },
+      sexLegend: "公式使用的性别",
+      sexes: {
+        male: "男",
+        female: "女",
+      },
+      sexHint: "Mifflin-St Jeor 公式使用性别参数；结果仅为成人估算。",
+      ageLabel: "年龄（岁）",
+      ageHint: "整岁，18 至 100 岁。",
+      heightCmLabel: "身高（厘米）",
+      heightCmHint: "厘米，100 至 250。",
+      heightFeetLabel: "英尺",
+      heightInchesLabel: "英寸",
+      heightImperialHint: "身高（英尺和英寸）",
+      weightKgLabel: "体重（千克）",
+      weightLbLabel: "体重（磅）",
+      activityLegend: "活动水平",
+      activities: {
+        sedentary: {
+          label: "久坐",
+          hint: "很少或没有运动",
+        },
+        light: {
+          label: "轻度活动",
+          hint: "每周轻度运动 1–3 天",
+        },
+        moderate: {
+          label: "中度活动",
+          hint: "每周中等运动 3–5 天",
+        },
+        very: {
+          label: "高度活动",
+          hint: "每周高强度运动 6–7 天",
+        },
+        extra: {
+          label: "极高活动",
+          hint: "高强度运动或体力工作",
+        },
+      },
+      resultHeading: "估算每日维持热量",
+      resultCaption: "根据你的活动水平估算每日能量需求。",
+      bmrLabel: "基础代谢（静息）",
+      factorLabel: "活动系数",
+      unit: "千卡/天",
+      emptyCaption: "输入你的信息以估算每日热量。",
+      privacyTitle: "本地计算",
+      privacyBody: "你的信息保留在此浏览器中，不会发送到服务器，也不会保存。",
+      disclaimerTitle: "仅为估算，不是医疗建议",
+      disclaimerBody:
+        "Mifflin-St Jeor 公式估算成人静息能量。个人需求各不相同；改变饮食前请咨询合格的医疗专业人员。",
+      errors: {
+        ageRequired: "请输入年龄。",
+        ageInvalid: "请以整岁输入年龄。",
+        ageRange: "年龄必须在 18 到 100 岁之间。",
+        heightCmRequired: "请输入以厘米为单位的身高。",
+        heightCmRange: "身高必须在 100 到 250 厘米之间。",
+        heightFeetRequired: "请输入以英尺为单位的身高。",
+        heightFeetRange: "英尺必须是 3 到 8 的整数。",
+        heightInchesRequired: "请输入身高的英寸部分。",
+        heightInchesRange: "英寸必须是 0 到 11 的整数。",
+        weightRequired: "请输入体重。",
+        weightRange: "体重必须在 30 到 300 千克（66 到 660 磅）之间。",
+      },
+      sections: [
+        {
+          heading: "计算原理",
+          paragraphs: [
+            "Mifflin-St Jeor 公式以千克体重、厘米身高、年龄和性别估算静息能量（BMR）：男性为 10 × 体重 + 6.25 × 身高 − 5 × 年龄 + 5，女性使用同一公式，但将 + 5 换成 − 161。",
+            "每日维持热量（TDEE）将 BMR 乘以活动系数，从久坐的 1.2 到极高活动的 1.9。结果会显示 BMR、TDEE 和所用系数。",
+          ],
+        },
+        {
+          heading: "计算示例",
+          paragraphs: [
+            "一名 30 岁、70 千克、175 厘米的男性，BMR 为 10×70 + 6.25×175 − 5×30 + 5 = 1648.75 千卡/天。使用中度活动系数 1.55，维持热量约为 2556 千卡/天。",
+            "一名 25 岁、58 千克、162 厘米的女性，BMR 为 1345.5 千卡/天；使用轻度活动系数 1.375，维持热量约为 1850 千卡/天。显示时四舍五入为整数千卡。",
+          ],
+        },
+        {
+          heading: "限制与隐私",
+          paragraphs: [
+            "本计算器仅适用于 18–100 岁成人的估算。孕期、哺乳期、儿童、运动员及某些疾病需要个体化指导；这不是医疗建议或诊断。",
+            "计算在浏览器中完成，信息不会上传或保存。使用[睡眠计算器](/sleep-calculator)规划休息时间。",
+          ],
+        },
+      ],
+    },
+    sleepCalculator: {
+      title: "睡眠计算器 — AppKitX",
+      metaDescription:
+        "免费睡眠计算器：根据起床时间推算就寝时间，或根据就寝时间推算起床时间，采用 90 分钟睡眠周期和 15 分钟入睡估算。",
+      name: "睡眠计算器",
+      description:
+        "围绕 4、5 或 6 个完整的 90 分钟睡眠周期规划就寝或起床时间，并预留 15 分钟入睡时间。",
+      cardDescription: "按 90 分钟睡眠周期规划就寝或起床时间。",
+      keywords: [
+        "睡眠计算器",
+        "就寝时间计算器",
+        "起床时间计算器",
+        "睡眠周期计算器",
+        "几点睡觉",
+        "睡眠周期",
+        "起床时间",
+      ],
+      modeLegend: "规划方式",
+      modes: {
+        wake: "起床时间",
+        bed: "就寝时间",
+      },
+      timeLabel: {
+        wake: "起床时间",
+        bed: "就寝时间",
+      },
+      timeHint: {
+        wake: "使用 24 小时制，例如 07:00。",
+        bed: "使用 24 小时制，例如 23:00。",
+      },
+      resultHeading: {
+        wake: "就寝时间",
+        bed: "起床时间",
+      },
+      resultCaption: {
+        wake: "在起床时间之前完成 4、5 或 6 个完整周期的就寝时间。",
+        bed: "从就寝时间开始完成 4、5 或 6 个完整周期后的起床时间。",
+      },
+      cycleLabel: "{count} 个周期",
+      durationLabel: "{hours} 小时 {minutes} 分钟",
+      dayLabels: {
+        previous: "前一天",
+        same: "当天",
+        next: "次日",
+      },
+      note: "假设入睡需要 15 分钟，每个睡眠周期为 90 分钟。每个人的睡眠需求不同。",
+      privacyTitle: "本地规划",
+      privacyBody: "时间保留在此浏览器中，不会发送到服务器，也不会保存。",
+      errors: {
+        timeRequired: "请输入时间。",
+        timeInvalid: "请输入有效的 24 小时制时间，例如 07:00。",
+      },
+      sections: [
+        {
+          heading: "计算原理",
+          paragraphs: [
+            "选择按起床时间或就寝时间规划，然后输入时间。计算器加上 15 分钟入睡估算，并加上或减去 4、5 或 6 个完整的 90 分钟周期。",
+            "每个结果会显示建议的就寝或起床时间、计划卧床总时长，以及它落在前一天、当天还是次日。",
+          ],
+        },
+        {
+          heading: "计算示例",
+          paragraphs: [
+            "如果 07:00 起床：6 个周期加 15 分钟为 9 小时 15 分钟，建议就寝时间为前一天 21:45；5 个周期为前一天 23:15，4 个周期为当天 00:45。",
+            "如果 23:00 就寝：4 个周期为次日 05:15，5 个周期为 06:45，6 个周期为 08:15。",
+          ],
+        },
+        {
+          heading: "限制与隐私",
+          paragraphs: [
+            "这只是时间规划估算，不是医疗建议或诊断。睡眠周期因人因夜而异，许多人需要 7–9 小时睡眠；请根据自身感受调整。",
+            "时间使用本地时钟并保留在浏览器中，不会上传或保存。使用[卡路里计算器](/calorie-calculator)估算每日能量需求。",
           ],
         },
       ],

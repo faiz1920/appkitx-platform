@@ -181,6 +181,19 @@ export const fr: Dictionary = {
         ],
       },
     },
+    "Health & Fitness": {
+      name: "Santé et forme physique",
+      page: {
+        title: "Outils santé et forme physique — AppKitX",
+        metaDescription:
+          "Calculateurs gratuits de santé et de forme physique dans le navigateur : estimez le métabolisme de repos et les calories d’entretien avec l’équation Mifflin-St Jeor et planifiez vos heures de coucher ou de lever selon des cycles de sommeil de 90 minutes.",
+        toolsHeading: "Outils gratuits santé et forme physique",
+        intro: [
+          "Les outils santé et forme physique couvrent des estimations pratiques : calculez l’énergie de repos et les calories quotidiennes d’entretien avec l’équation Mifflin-St Jeor en unités métriques ou impériales, et planifiez l’heure de coucher ou de lever autour de cycles de 90 minutes avec 15 minutes pour s’endormir.",
+          "Les outils fonctionnent dans votre navigateur sans compte ni téléversement, expliquent clairement leurs hypothèses et affichent une mention indiquant qu’il s’agit d’estimations et non de conseils médicaux.",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "Fil d'Ariane",
@@ -4139,6 +4152,201 @@ export const fr: Dictionary = {
           paragraphs: [
             "L’image reste sur votre appareil ; rien n’est téléversé ni enregistré, et les résultats ne sont pas conservés après avoir quitté la page.",
             "Pour réduire la taille du fichier sans changer les dimensions, utilisez le [compresseur d’images](/image-compressor).",
+          ],
+        },
+      ],
+    },
+    calorieCalculator: {
+      title: "Calculateur de calories — AppKitX",
+      metaDescription:
+        "Calculateur de calories gratuit : estimez le métabolisme de repos adulte et les calories quotidiennes d’entretien (TDEE) avec l’équation Mifflin-St Jeor en unités métriques ou impériales. Fonctionne dans votre navigateur.",
+      name: "Calculateur de calories",
+      description:
+        "Estimez votre énergie au repos (BMR) et vos calories quotidiennes d’entretien (TDEE) avec l’équation Mifflin-St Jeor, en unités métriques ou impériales.",
+      cardDescription:
+        "Estimez les calories quotidiennes d’entretien et le BMR à partir de vos informations.",
+      keywords: [
+        "calculateur de calories",
+        "calculateur tdee",
+        "calculateur bmr",
+        "calories d’entretien",
+        "calories quotidiennes",
+        "mifflin st jeor",
+        "besoins caloriques",
+        "dépense énergétique",
+      ],
+      unitsLegend: "Unités",
+      units: {
+        metric: "Métrique",
+        imperial: "Impérial",
+      },
+      sexLegend: "Sexe utilisé par la formule",
+      sexes: {
+        male: "Homme",
+        female: "Femme",
+      },
+      sexHint:
+        "L’équation Mifflin-St Jeor utilise le sexe ; les résultats sont des estimations pour adultes.",
+      ageLabel: "Âge (ans)",
+      ageHint: "Années révolues, de 18 à 100.",
+      heightCmLabel: "Taille (cm)",
+      heightCmHint: "Centimètres, de 100 à 250.",
+      heightFeetLabel: "Pieds",
+      heightInchesLabel: "Pouces",
+      heightImperialHint: "Taille (pieds et pouces)",
+      weightKgLabel: "Poids (kg)",
+      weightLbLabel: "Poids (lb)",
+      activityLegend: "Niveau d’activité",
+      activities: {
+        sedentary: {
+          label: "Sédentaire",
+          hint: "Peu ou pas d’exercice",
+        },
+        light: {
+          label: "Légèrement actif",
+          hint: "Exercice léger 1 à 3 jours par semaine",
+        },
+        moderate: {
+          label: "Modérément actif",
+          hint: "Exercice modéré 3 à 5 jours par semaine",
+        },
+        very: {
+          label: "Très actif",
+          hint: "Exercice intensif 6 à 7 jours par semaine",
+        },
+        extra: {
+          label: "Extrêmement actif",
+          hint: "Exercice très intense ou métier physique",
+        },
+      },
+      resultHeading: "Calories d’entretien estimées",
+      resultCaption:
+        "Estimation de l’énergie quotidienne selon votre niveau d’activité.",
+      bmrLabel: "BMR (au repos)",
+      factorLabel: "Multiplicateur d’activité",
+      unit: "kcal/jour",
+      emptyCaption:
+        "Saisissez vos informations pour estimer les calories quotidiennes.",
+      privacyTitle: "Calculé localement",
+      privacyBody:
+        "Vos informations restent dans ce navigateur. Rien n’est envoyé à un serveur ni enregistré.",
+      disclaimerTitle: "Estimation, pas un avis médical",
+      disclaimerBody:
+        "Mifflin-St Jeor estime l’énergie au repos chez l’adulte. Les besoins individuels varient ; consultez un professionnel de santé qualifié avant de modifier votre alimentation.",
+      errors: {
+        ageRequired: "Saisissez votre âge.",
+        ageInvalid: "Saisissez l’âge en années révolues.",
+        ageRange: "L’âge doit être compris entre 18 et 100.",
+        heightCmRequired: "Saisissez votre taille en centimètres.",
+        heightCmRange: "La taille doit être comprise entre 100 et 250 cm.",
+        heightFeetRequired: "Saisissez votre taille en pieds.",
+        heightFeetRange: "Les pieds doivent être un nombre entier de 3 à 8.",
+        heightInchesRequired: "Saisissez les pouces de votre taille.",
+        heightInchesRange:
+          "Les pouces doivent être un nombre entier de 0 à 11.",
+        weightRequired: "Saisissez votre poids.",
+        weightRange:
+          "Le poids doit être compris entre 30 et 300 kg (66 et 660 lb).",
+      },
+      sections: [
+        {
+          heading: "Fonctionnement",
+          paragraphs: [
+            "L’équation Mifflin-St Jeor estime l’énergie au repos (BMR) à partir du poids en kilogrammes, de la taille en centimètres, de l’âge et du sexe : pour les hommes, 10 × poids + 6,25 × taille − 5 × âge + 5 ; pour les femmes, la même équation avec − 161 au lieu de + 5.",
+            "Les calories quotidiennes d’entretien (TDEE) multiplient le BMR par un facteur d’activité allant de 1,2 pour sédentaire à 1,9 pour extrêmement actif. Le résultat affiche le BMR, le TDEE et le multiplicateur utilisé.",
+          ],
+        },
+        {
+          heading: "Exemple chiffré",
+          paragraphs: [
+            "Un homme de 30 ans, 70 kg et 175 cm a un BMR de 10×70 + 6,25×175 − 5×30 + 5 = 1 648,75 kcal/jour. Avec le facteur d’activité modérée de 1,55, l’entretien est d’environ 2 556 kcal/jour.",
+            "Pour une femme de 25 ans, 58 kg et 162 cm, le BMR est de 1 345,5 kcal/jour ; avec une activité légère (1,375), l’entretien est d’environ 1 850 kcal/jour. Les valeurs sont arrondies à l’entier pour l’affichage.",
+          ],
+        },
+        {
+          heading: "Limites et confidentialité",
+          paragraphs: [
+            "Ce calculateur est une estimation réservée aux adultes de 18 à 100 ans. Grossesse, allaitement, enfants, sportifs et certaines pathologies nécessitent un accompagnement individuel ; ce n’est ni un avis médical ni un diagnostic.",
+            "Les calculs s’exécutent dans votre navigateur et les informations ne sont ni téléversées ni enregistrées. Planifiez votre repos avec le [calculateur de sommeil](/sleep-calculator).",
+          ],
+        },
+      ],
+    },
+    sleepCalculator: {
+      title: "Calculateur de sommeil — AppKitX",
+      metaDescription:
+        "Calculateur de sommeil gratuit : trouvez une heure de coucher à partir d’une heure de lever ou inversement, avec des cycles de sommeil de 90 minutes et 15 minutes estimées pour s’endormir.",
+      name: "Calculateur de sommeil",
+      description:
+        "Planifiez une heure de coucher ou de lever autour de 4, 5 ou 6 cycles complets de 90 minutes, avec 15 minutes estimées pour s’endormir.",
+      cardDescription:
+        "Planifiez heures de coucher ou de lever autour de cycles de sommeil de 90 minutes.",
+      keywords: [
+        "calculateur de sommeil",
+        "calculateur heure de coucher",
+        "calculateur heure de lever",
+        "cycles de sommeil",
+        "à quelle heure dormir",
+        "cycle de sommeil 90 minutes",
+        "heure de réveil",
+      ],
+      modeLegend: "Planifier à partir de",
+      modes: {
+        wake: "Heure de lever",
+        bed: "Heure de coucher",
+      },
+      timeLabel: {
+        wake: "Heure de lever",
+        bed: "Heure de coucher",
+      },
+      timeHint: {
+        wake: "Utilisez le format 24 heures, par exemple 07:00.",
+        bed: "Utilisez le format 24 heures, par exemple 23:00.",
+      },
+      resultHeading: {
+        wake: "Couchez-vous à",
+        bed: "Levez-vous à",
+      },
+      resultCaption: {
+        wake: "Heures de coucher pour 4, 5 ou 6 cycles complets avant votre heure de lever.",
+        bed: "Heures de lever après 4, 5 ou 6 cycles complets depuis votre heure de coucher.",
+      },
+      cycleLabel: "{count} cycles",
+      durationLabel: "{hours} h {minutes} min",
+      dayLabels: {
+        previous: "jour précédent",
+        same: "même jour",
+        next: "jour suivant",
+      },
+      note: "Suppose 15 minutes pour s’endormir et des cycles de sommeil de 90 minutes. Les besoins de sommeil varient selon les personnes.",
+      privacyTitle: "Planifié localement",
+      privacyBody:
+        "Les heures restent dans ce navigateur. Rien n’est envoyé à un serveur ni enregistré.",
+      errors: {
+        timeRequired: "Saisissez une heure.",
+        timeInvalid:
+          "Saisissez une heure valide au format 24 heures, par exemple 07:00.",
+      },
+      sections: [
+        {
+          heading: "Fonctionnement",
+          paragraphs: [
+            "Choisissez de planifier à partir d’une heure de lever ou de coucher, puis saisissez une heure. Le calculateur ajoute 15 minutes estimées pour s’endormir et ajoute ou retire 4, 5 ou 6 cycles complets de 90 minutes.",
+            "Chaque résultat indique l’heure de coucher ou de lever suggérée, le temps total prévu au lit et si elle tombe le jour précédent, le même jour ou le jour suivant.",
+          ],
+        },
+        {
+          heading: "Exemple chiffré",
+          paragraphs: [
+            "Pour un lever à 07:00 : 6 cycles plus 15 minutes font 9 h 15 min, soit un coucher suggéré à 21:45 le jour précédent ; 5 cycles donnent 23:15 le jour précédent et 4 cycles donnent 00:45 le même jour.",
+            "Après un coucher à 23:00 : 4 cycles donnent 05:15, 5 cycles 06:45 et 6 cycles 08:15 le jour suivant.",
+          ],
+        },
+        {
+          heading: "Limites et confidentialité",
+          paragraphs: [
+            "Il s’agit d’une estimation de planification, pas d’un avis médical ni d’un diagnostic. Les cycles de sommeil varient selon les personnes et les nuits, et beaucoup de gens ont besoin de 7 à 9 heures ; adaptez selon vos sensations.",
+            "Les heures sont locales et restent dans votre navigateur ; rien n’est téléversé ni enregistré. Estimez vos besoins énergétiques avec le [calculateur de calories](/calorie-calculator).",
           ],
         },
       ],

@@ -185,6 +185,19 @@ export const en: Dictionary = {
         ],
       },
     },
+    "Health & Fitness": {
+      name: "Health & Fitness",
+      page: {
+        title: "Health & Fitness Tools — AppKitX",
+        metaDescription:
+          "Free browser health and fitness calculators: estimate adult BMR and maintenance calories with the Mifflin-St Jeor equation and plan bedtimes or wake-up times around 90-minute sleep cycles.",
+        toolsHeading: "Free health & fitness tools",
+        intro: [
+          "The health and fitness tools cover everyday planning estimates: calculate resting and maintenance calories with the Mifflin-St Jeor equation using metric or imperial measurements, and map bedtimes or wake-up times around 90-minute sleep cycles with a 15-minute fall-asleep allowance.",
+          "The tools run in your browser without accounts or uploads, show their assumptions plainly, and include clear estimate-not-medical-advice notes.",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "Breadcrumb",
@@ -3963,6 +3976,196 @@ export const en: Dictionary = {
           paragraphs: [
             "The image stays on your device; nothing is uploaded or stored, and results are not saved after you leave the page.",
             "To reduce file size without changing dimensions, use the [image compressor](/image-compressor).",
+          ],
+        },
+      ],
+    },
+    calorieCalculator: {
+      title: "Calorie Calculator — AppKitX",
+      metaDescription:
+        "Free calorie calculator: estimate adult BMR and daily maintenance calories (TDEE) with the Mifflin-St Jeor equation in metric or imperial units. Runs in your browser.",
+      name: "Calorie Calculator",
+      description:
+        "Estimate your resting energy (BMR) and daily maintenance calories (TDEE) with the Mifflin-St Jeor equation, in metric or imperial units.",
+      cardDescription:
+        "Estimate daily maintenance calories and BMR from your details.",
+      keywords: [
+        "calorie calculator",
+        "tdee calculator",
+        "bmr calculator",
+        "maintenance calories",
+        "daily calories",
+        "mifflin st jeor",
+        "calorie needs",
+        "energy expenditure",
+      ],
+      unitsLegend: "Units",
+      units: {
+        metric: "Metric",
+        imperial: "Imperial",
+      },
+      sexLegend: "Sex used by formula",
+      sexes: {
+        male: "Male",
+        female: "Female",
+      },
+      sexHint:
+        "The Mifflin-St Jeor equation uses sex; results are estimates for adults.",
+      ageLabel: "Age (years)",
+      ageHint: "Whole years, from 18 to 100.",
+      heightCmLabel: "Height (cm)",
+      heightCmHint: "Centimetres, from 100 to 250.",
+      heightFeetLabel: "Feet",
+      heightInchesLabel: "Inches",
+      heightImperialHint: "Height (feet and inches)",
+      weightKgLabel: "Weight (kg)",
+      weightLbLabel: "Weight (lb)",
+      activityLegend: "Activity level",
+      activities: {
+        sedentary: {
+          label: "Sedentary",
+          hint: "Little or no exercise",
+        },
+        light: {
+          label: "Lightly active",
+          hint: "Light exercise 1–3 days a week",
+        },
+        moderate: {
+          label: "Moderately active",
+          hint: "Moderate exercise 3–5 days a week",
+        },
+        very: {
+          label: "Very active",
+          hint: "Hard exercise 6–7 days a week",
+        },
+        extra: {
+          label: "Extra active",
+          hint: "Very hard exercise or a physical job",
+        },
+      },
+      resultHeading: "Estimated maintenance calories",
+      resultCaption: "Daily energy estimate for your activity level.",
+      bmrLabel: "BMR (at rest)",
+      factorLabel: "Activity multiplier",
+      unit: "kcal/day",
+      emptyCaption: "Enter your details to estimate daily calories.",
+      privacyTitle: "Calculated locally",
+      privacyBody:
+        "Your details stay in this browser. Nothing is sent to a server or stored.",
+      disclaimerTitle: "Estimate, not medical advice",
+      disclaimerBody:
+        "Mifflin-St Jeor estimates adult resting energy. Individual needs vary; consult a qualified health professional before changing your diet.",
+      errors: {
+        ageRequired: "Enter your age.",
+        ageInvalid: "Enter age in whole years.",
+        ageRange: "Age must be from 18 to 100.",
+        heightCmRequired: "Enter your height in centimetres.",
+        heightCmRange: "Height must be from 100 to 250 cm.",
+        heightFeetRequired: "Enter your height in feet.",
+        heightFeetRange: "Feet must be a whole number from 3 to 8.",
+        heightInchesRequired: "Enter the inches part of your height.",
+        heightInchesRange: "Inches must be a whole number from 0 to 11.",
+        weightRequired: "Enter your weight.",
+        weightRange: "Weight must be from 30 to 300 kg (66 to 660 lb).",
+      },
+      sections: [
+        {
+          heading: "How it works",
+          paragraphs: [
+            "The Mifflin-St Jeor equation estimates resting energy (BMR) from weight in kilograms, height in centimetres, age, and sex: men use 10 × weight + 6.25 × height − 5 × age + 5, and women use the same equation with − 161 instead of + 5.",
+            "Daily maintenance calories (TDEE) multiply BMR by an activity factor from 1.2 for sedentary to 1.9 for extra active. The result shows BMR, TDEE, and the multiplier used.",
+          ],
+        },
+        {
+          heading: "Worked example",
+          paragraphs: [
+            "A 30-year-old man at 70 kg and 175 cm has a BMR of 10×70 + 6.25×175 − 5×30 + 5 = 1,648.75 kcal/day. With the moderate activity factor of 1.55, maintenance is about 2,556 kcal/day.",
+            "For a 25-year-old woman at 58 kg and 162 cm, BMR is 1,345.5 kcal/day; with light activity (1.375) maintenance is about 1,850 kcal/day. Values are rounded to whole kcal for display.",
+          ],
+        },
+        {
+          heading: "Limits and privacy",
+          paragraphs: [
+            "This calculator is an estimate for adults aged 18–100 only. Pregnancy, lactation, children, athletes, and some medical conditions need individual guidance; this is not medical advice or a diagnosis.",
+            "Calculations run in your browser and details are not uploaded or stored. Plan rest with the [sleep calculator](/sleep-calculator).",
+          ],
+        },
+      ],
+    },
+    sleepCalculator: {
+      title: "Sleep Calculator — AppKitX",
+      metaDescription:
+        "Free sleep calculator: find suggested bedtimes from a wake-up time or wake-up times from a bedtime using 90-minute sleep cycles and a 15-minute fall-asleep estimate.",
+      name: "Sleep Calculator",
+      description:
+        "Plan bedtimes or wake-up times around 4, 5, or 6 complete 90-minute sleep cycles, with a 15-minute estimate for falling asleep.",
+      cardDescription:
+        "Plan bedtimes or wake-up times around 90-minute sleep cycles.",
+      keywords: [
+        "sleep calculator",
+        "bedtime calculator",
+        "wake up time calculator",
+        "sleep cycle calculator",
+        "what time should i go to bed",
+        "sleep cycles",
+        "wake up time",
+      ],
+      modeLegend: "Plan from",
+      modes: {
+        wake: "Wake-up time",
+        bed: "Bedtime",
+      },
+      timeLabel: {
+        wake: "Wake-up time",
+        bed: "Bedtime",
+      },
+      timeHint: {
+        wake: "Use the 24-hour clock, for example 07:00.",
+        bed: "Use the 24-hour clock, for example 23:00.",
+      },
+      resultHeading: {
+        wake: "Go to bed at",
+        bed: "Wake up at",
+      },
+      resultCaption: {
+        wake: "Bedtimes for 4, 5, or 6 complete cycles before your wake-up time.",
+        bed: "Wake-up times after 4, 5, or 6 complete cycles from your bedtime.",
+      },
+      cycleLabel: "{count} cycles",
+      durationLabel: "{hours} h {minutes} min",
+      dayLabels: {
+        previous: "previous day",
+        same: "same day",
+        next: "next day",
+      },
+      note: "Assumes 15 minutes to fall asleep and 90-minute sleep cycles. Sleep needs vary between people.",
+      privacyTitle: "Planned locally",
+      privacyBody:
+        "Times stay in this browser. Nothing is sent to a server or stored.",
+      errors: {
+        timeRequired: "Enter a time.",
+        timeInvalid: "Enter a valid 24-hour time such as 07:00.",
+      },
+      sections: [
+        {
+          heading: "How it works",
+          paragraphs: [
+            "Choose whether to plan from a wake-up time or a bedtime, then enter a time. The calculator adds a 15-minute fall-asleep estimate and adds or subtracts 4, 5, or 6 complete 90-minute cycles.",
+            "Each result shows the suggested bedtime or wake time, the total time planned in bed, and whether it falls on the previous, same, or next calendar day.",
+          ],
+        },
+        {
+          heading: "Worked example",
+          paragraphs: [
+            "Waking at 07:00: 6 cycles plus 15 minutes is 9 h 15 min, so the suggested bedtime is 21:45 the previous day; 5 cycles gives 23:15 the previous day, and 4 cycles gives 00:45 the same day.",
+            "After a 23:00 bedtime: 4 cycles gives 05:15, 5 cycles gives 06:45, and 6 cycles gives 08:15 the next day.",
+          ],
+        },
+        {
+          heading: "Limits and privacy",
+          paragraphs: [
+            "This is a planning estimate, not medical advice or a diagnosis. Sleep cycles vary between people and nights, and many people need 7–9 hours; adjust for how you feel.",
+            "Times are local wall-clock times and stay in your browser; nothing is uploaded or stored. Estimate daily energy needs with the [calorie calculator](/calorie-calculator).",
           ],
         },
       ],
