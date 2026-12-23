@@ -6,7 +6,8 @@ export type ToolCategory =
   | "Developer tools"
   | "Date & time"
   | "Text tools"
-  | "Color & Accessibility";
+  | "Color & Accessibility"
+  | "Image tools";
 
 export interface Tool {
   title: string;
@@ -684,6 +685,44 @@ export const tools: readonly Tool[] = [
     ],
     icon: "eye",
     dictionaryKey: "colorBlindnessSimulator",
+  },
+  {
+    title: "Image Compressor",
+    href: "/image-compressor",
+    description: "Compress JPEG, PNG, and WebP images in your browser.",
+    category: "Image tools",
+    keywords: [
+      "image compressor",
+      "compress image",
+      "compress jpeg",
+      "compress png",
+      "compress webp",
+      "reduce image size",
+      "image optimizer",
+      "photo compressor",
+      "offline image compressor",
+    ],
+    icon: "image-down",
+    dictionaryKey: "imageCompressor",
+  },
+  {
+    title: "Image Resizer & Converter",
+    href: "/image-resizer",
+    description: "Resize and convert images locally in your browser.",
+    category: "Image tools",
+    keywords: [
+      "image resizer",
+      "resize image",
+      "image converter",
+      "change image size",
+      "aspect ratio calculator",
+      "resize jpeg",
+      "resize png",
+      "resize webp",
+      "scale image",
+    ],
+    icon: "image-up",
+    dictionaryKey: "imageResizer",
   },
 ];
 

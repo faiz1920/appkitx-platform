@@ -165,6 +165,19 @@ export const zh: Dictionary = {
         ],
       },
     },
+    "Image tools": {
+      name: "图片工具",
+      page: {
+        title: "图片工具 — AppKitX",
+        metaDescription:
+          "免费浏览器图片工具：压缩 JPEG、PNG 和 WebP 图片，或在本地缩放和转换图片，无需上传，无需注册。",
+        toolsHeading: "免费图片工具",
+        intro: [
+          "图片工具直接在浏览器中完成常见文件任务：选择输出格式和质量来压缩 JPEG、PNG、WebP 图片，或锁定宽高比并按精确像素尺寸缩放和转换图片。",
+          "文件使用浏览器画布在本设备上解码和编码，从不上传或保存。每个工具都说明了支持的格式、限制和隐私处理方式。",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "痕迹导航",
@@ -191,6 +204,38 @@ export const zh: Dictionary = {
     copied: "已复制到剪贴板。",
     copyFailed: "复制失败 — 选择结果文本并手动复制。",
     shareResult: "在 WhatsApp 上分享结果",
+  },
+  imageTools: {
+    fileLabel: "图片文件",
+    fileHint: "选择不超过 25 MB 的 JPEG、PNG 或 WebP 图片。",
+    fileRequired: "请先选择图片。",
+    fileType: "请选择 JPEG、PNG 或 WebP 图片。",
+    fileTooLarge: "此图片超过 25 MB。",
+    decodeError: "无法读取此图片。请尝试其他 JPEG、PNG 或 WebP 文件。",
+    imageTooLarge: "此图片太大，无法在浏览器中处理（最大 4000 万像素）。",
+    processing: "处理中…",
+    encodeError: "无法生成输出图片。请尝试较小的图片或其他格式。",
+    formatLabel: "输出格式",
+    formatHint: "PNG 保留透明；JPEG 会用白色填充透明区域。",
+    types: {
+      jpeg: "JPEG",
+      png: "PNG",
+      webp: "WebP",
+    },
+    originalFormatOption: "保持原始格式",
+    qualityLabel: "质量",
+    qualityHint: "质量越高保留的细节越多；质量越低文件越小。",
+    qualityValue: "{value}%",
+    qualityNotUsed: "PNG 是无损格式，因此不使用质量设置。",
+    originalHeading: "原图",
+    originalPreviewLabel: "原图预览",
+    download: "下载图片",
+    privacyTitle: "在浏览器中处理",
+    privacyBody: "图片保留在此设备上，不会上传或保存。",
+    fileSummary: "{name} · {width} × {height} · {size}",
+    sizeSmaller: "缩小了 {percent}%",
+    sizeLarger: "增大了 {percent}%",
+    sizeSame: "与原文件大小相同",
   },
   tools: {
     percentage: {
@@ -3762,6 +3807,111 @@ export const zh: Dictionary = {
           paragraphs: [
             "主色、辅助色、文字和背景色块会同时显示原始值和每种模拟后的结果，并列出模拟十六进制值。示例文字使用模拟后的文字色和背景色，便于比较可读性。",
             "这不是医学检测、诊断或无障碍保证。数值对比度检查请使用[颜色对比度检查器](/color-contrast-checker)，格式转换请使用[颜色转换器](/color-converter)。",
+          ],
+        },
+      ],
+    },
+    imageCompressor: {
+      title: "图片压缩器 — AppKitX",
+      metaDescription:
+        "免费图片压缩器：在浏览器中压缩 JPEG、PNG 和 WebP 文件大小。选择 WebP、JPEG 或 PNG 及质量等级；图片从不上传。",
+      name: "图片压缩器",
+      description:
+        "在浏览器中减小图片文件大小。选择 WebP、JPEG 或 PNG 及质量等级；文件保留在您的设备上。",
+      cardDescription: "在浏览器中压缩 JPEG、PNG 和 WebP 图片。",
+      keywords: [
+        "图片压缩",
+        "压缩图片",
+        "压缩 jpeg",
+        "压缩 png",
+        "压缩 webp",
+        "减小图片大小",
+        "图片优化",
+        "照片压缩",
+      ],
+      resultHeading: "压缩后的图片",
+      resultPreviewLabel: "压缩预览",
+      emptyCaption: "选择要压缩的图片。文件不会离开此设备。",
+      largerWarning: "压缩后的文件比原文件更大。请尝试更低的质量或其他格式。",
+      sections: [
+        {
+          heading: "压缩原理",
+          paragraphs: [
+            "选择 JPEG、PNG 或 WebP 图片。它会在浏览器画布中解码并重新编码，同时保持原始宽度和高度。",
+            "WebP 和 JPEG 使用质量滑块。PNG 是无损格式，会忽略质量设置，因此输出可能比原始文件更大或更小。",
+          ],
+        },
+        {
+          heading: "格式、透明度与隐私",
+          paragraphs: [
+            "JPEG 不支持透明度，透明像素会填充为白色。WebP 和 PNG 保留透明度。重新编码会移除 EXIF、GPS 位置等元数据。",
+            "文件不会离开您的设备，不会上传或保存结果。超过 25 MB 的文件或超过 4000 万像素的图片会被拒绝，以保持页面流畅。",
+          ],
+        },
+        {
+          heading: "结果与相关工具",
+          paragraphs: [
+            "结果面板显示新文件大小以及与原始文件的变化。如果输出更大，请尝试更低的质量或其他格式。",
+            "如需在转换时修改宽度和高度，请使用[图片缩放与转换器](/image-resizer)。",
+          ],
+        },
+      ],
+    },
+    imageResizer: {
+      title: "图片缩放与转换器 — AppKitX",
+      metaDescription:
+        "免费图片缩放和转换器：修改宽度和高度、锁定宽高比，并在浏览器中转换 JPEG、PNG 和 WebP 图片，无需上传。",
+      name: "图片缩放与转换器",
+      description:
+        "在浏览器中缩放和转换 JPEG、PNG 和 WebP 图片。可锁定宽高比、设置宽度和高度，并下载结果，无需上传文件。",
+      cardDescription: "在浏览器本地缩放和转换图片。",
+      keywords: [
+        "图片缩放",
+        "调整图片大小",
+        "图片转换器",
+        "宽高比计算",
+        "缩放 jpeg",
+        "缩放 png",
+        "缩放 webp",
+        "改变图片尺寸",
+      ],
+      dimensionsHeading: "尺寸",
+      widthLabel: "宽度（像素）",
+      heightLabel: "高度（像素）",
+      lockLabel: "锁定宽高比",
+      lockHint: "修改宽度或高度时保持比例。",
+      resultHeading: "缩放后的图片",
+      resultPreviewLabel: "缩放预览",
+      emptyCaption: "选择要缩放的图片。文件不会离开此设备。",
+      errors: {
+        widthRequired: "请输入宽度。",
+        widthInvalid: "只能输入整数。",
+        widthRange: "宽度必须在 1 到 12000 像素之间。",
+        heightRequired: "请输入高度。",
+        heightInvalid: "只能输入整数。",
+        heightRange: "高度必须在 1 到 12000 像素之间。",
+        tooManyPixels: "图片尺寸太大，无法在浏览器中处理（最大 4000 万像素）。",
+      },
+      sections: [
+        {
+          heading: "缩放原理",
+          paragraphs: [
+            "选择 JPEG、PNG 或 WebP 图片，然后以像素为单位设置宽度和高度。锁定宽高比时，修改一边会按比例更新另一边并取整到最近像素。",
+            "预览和结果会自动更新。图片绘制到画布后在浏览器中重新编码，输出使用所选格式。",
+          ],
+        },
+        {
+          heading: "格式、质量与限制",
+          paragraphs: [
+            "可保持原始格式或选择 JPEG、PNG、WebP。JPEG 会用白色填充透明区域；PNG 和 WebP 保留透明度。PNG 忽略质量滑块；JPEG 和 WebP 使用它。",
+            "边长必须在 1 到 12000 像素之间，且不超过 4000 万像素。重新编码会移除 EXIF、GPS 位置等元数据，放大也不会增加原图没有的细节。",
+          ],
+        },
+        {
+          heading: "隐私与相关工具",
+          paragraphs: [
+            "图片保留在您的设备上；不会上传或保存，离开页面后结果不会保留。",
+            "如需在不改变尺寸的情况下减小文件大小，请使用[图片压缩器](/image-compressor)。",
           ],
         },
       ],

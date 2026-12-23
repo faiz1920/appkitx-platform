@@ -8,7 +8,7 @@ The visual system and UI requirements are defined in [AppKitX-Design.md](./doc/A
 
 ## Status
 
-Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (teal "Precision" theme). Thirty-three tools are shipped across six categories, each built on the reusable `ToolLayout` template with cross-linked related tools. `src/lib/tools.ts` is the authoritative registry; the original eighteen tools are listed below:
+Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (teal "Precision" theme). Thirty-five tools are shipped across seven categories, each built on the reusable `ToolLayout` template with cross-linked related tools. `src/lib/tools.ts` is the authoritative registry; the original eighteen tools are listed below:
 
 | Tool                         | Category        | English route                   | Spanish route                      |
 | ---------------------------- | --------------- | ------------------------------- | ---------------------------------- |
@@ -31,7 +31,7 @@ Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (
 | Word Counter                 | Text tools      | `/word-counter`                 | `/es/word-counter`                 |
 | Case Converter               | Text tools      | `/case-converter`               | `/es/case-converter`               |
 
-Category landing pages are live in every registered locale for [Calculators](/calculators), [Converters](/converters), [Developer tools](/developer-tools), [Date & time](/date-time), [Text tools](/text-tools), and [Color & Accessibility](/color-accessibility).
+Category landing pages are live in every registered locale for [Calculators](/calculators), [Converters](/converters), [Developer tools](/developer-tools), [Date & time](/date-time), [Text tools](/text-tools), [Color & Accessibility](/color-accessibility), and [Image tools](/image-tools).
 
 The M10.15 / M10.15.1 public-site editorial library is available in every registered locale: ten source-based PC-hardware guides per locale (starting at `/guides/` and `/es/guides/`), plus About, Contact, Privacy Policy, Terms of Use, and Affiliate Disclosure pages. The legal pages are deployed as visible drafts with review notices and must not be presented as final or compliant until the owner inputs in [PC-BUILDER-M10-15-OWNER-INPUTS.md](./doc/PC-BUILDER-M10-15-OWNER-INPUTS.md) are resolved. The guides are research-based and do not claim hands-on testing, benchmarks, or product ownership. The public contact address is `appkitx@gmail.com`. The PC Builder remains development-only and has no public route, navigation entry, or sitemap entry.
 
@@ -66,6 +66,15 @@ The Color & Accessibility category (`/color-accessibility`, localized under ever
 - **Color Blindness Simulator** (`/color-blindness-simulator`) applies the full-severity Machado et al. (2009) color-vision-deficiency matrices in linear sRGB to a four-color palette, with linear-luminance achromatopsia, simulated hex values, and a sample text preview. It is an approximation for design checks, not a medical test, diagnosis, or accessibility guarantee.
 
 All three tools validate input inline, expose keyboard-operable controls and live status messages, keep entered colors in the browser, and make no external requests.
+
+### Image tools
+
+The Image tools category (`/image-tools`, localized under every registered locale) ships two client-side, zero-upload tools backed by `src/lib/image-tools.ts` (pure rules) and `src/lib/image-browser.ts` (local canvas decode/encode/download helpers):
+
+- **Image Compressor** (`/image-compressor`) accepts JPEG, PNG, and WebP files up to 25 MB, decodes them locally with `createImageBitmap`, re-encodes them on a canvas in WebP, JPEG, or PNG with a 10–100 quality slider for JPEG/WebP, and shows original and compressed previews, file sizes, percentage change, and a larger-output warning. PNG is lossless and ignores quality; JPEG fills transparency with white.
+- **Image Resizer & Converter** (`/image-resizer`) accepts the same inputs, keeps width and height between 1 and 12,000 pixels within a 40-megapixel limit, supports a locked aspect ratio (via the labeled ToggleSwitch switch) or independent dimensions, keeps the original format or converts to JPEG/PNG/WebP, and downloads the result with localized size and dimension feedback.
+
+Both tools keep files on the device: no uploads, no storage, and no third-party requests. Re-encoding strips metadata such as EXIF and GPS location. CSP report-only checks confirm no inline-style violations: previews render on canvases rather than inline styles or object URLs.
 
 ## Analytics and consent
 

@@ -35,6 +35,7 @@ import type {
   ScientificIssue,
 } from "../lib/scientific";
 import type { ColorPaletteSlot, ColorVisionType } from "../lib/color";
+import type { ImageOutputFormat } from "../lib/image-tools";
 
 /*
  * Shared dictionary contract for every registered locale (audit M1, extended
@@ -1995,6 +1996,83 @@ export interface ColorBlindnessSimulatorToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** Shared interface strings for local file-based image tools. */
+export interface ImageToolsCommonStrings {
+  fileLabel: string;
+  fileHint: string;
+  fileRequired: string;
+  fileType: string;
+  fileTooLarge: string;
+  decodeError: string;
+  imageTooLarge: string;
+  processing: string;
+  encodeError: string;
+  formatLabel: string;
+  formatHint: string;
+  types: Record<ImageOutputFormat, string>;
+  originalFormatOption: string;
+  qualityLabel: string;
+  qualityHint: string;
+  /** Token: {value}. */
+  qualityValue: string;
+  qualityNotUsed: string;
+  originalHeading: string;
+  originalPreviewLabel: string;
+  download: string;
+  privacyTitle: string;
+  privacyBody: string;
+  /** Tokens: {name}, {width}, {height}, {size}. */
+  fileSummary: string;
+  /** Token: {percent}. */
+  sizeSmaller: string;
+  /** Token: {percent}. */
+  sizeLarger: string;
+  sizeSame: string;
+}
+
+/** Image Compressor page labels and interface strings. */
+export interface ImageCompressorToolStrings {
+  title: string;
+  metaDescription: string;
+  name: string;
+  description: string;
+  cardDescription: string;
+  keywords: readonly string[];
+  resultHeading: string;
+  resultPreviewLabel: string;
+  emptyCaption: string;
+  largerWarning: string;
+  sections: readonly ProseSectionStrings[];
+}
+
+/** Image Resizer & Converter page labels and interface strings. */
+export interface ImageResizerToolStrings {
+  title: string;
+  metaDescription: string;
+  name: string;
+  description: string;
+  cardDescription: string;
+  keywords: readonly string[];
+  dimensionsHeading: string;
+  widthLabel: string;
+  heightLabel: string;
+  lockLabel: string;
+  lockHint: string;
+  resultHeading: string;
+  resultPreviewLabel: string;
+  emptyCaption: string;
+  errors: {
+    widthRequired: string;
+    widthInvalid: string;
+    widthRange: string;
+    heightRequired: string;
+    heightInvalid: string;
+    heightRange: string;
+    tooManyPixels: string;
+  };
+  sections: readonly ProseSectionStrings[];
+}
+
 /** Per-tool dictionaries, keyed by tool. */
 export interface ToolsStrings {
   percentage: PercentageToolStrings;
@@ -2027,6 +2105,8 @@ export interface ToolsStrings {
   colorContrastChecker: ColorContrastCheckerToolStrings;
   colorConverter: ColorConverterToolStrings;
   colorBlindnessSimulator: ColorBlindnessSimulatorToolStrings;
+  imageCompressor: ImageCompressorToolStrings;
+  imageResizer: ImageResizerToolStrings;
   dateCalculator: DateCalculatorToolStrings;
   timeZoneConverter: TimeZoneConverterToolStrings;
   ageCalculator: AgeCalculatorToolStrings;
@@ -2064,5 +2144,6 @@ export interface Dictionary {
   categoryLayout: CategoryLayoutStrings;
   toolCard: ToolCardStrings;
   calculator: CalculatorStrings;
+  imageTools: ImageToolsCommonStrings;
   tools: ToolsStrings;
 }

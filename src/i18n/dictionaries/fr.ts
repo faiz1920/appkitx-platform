@@ -168,6 +168,19 @@ export const fr: Dictionary = {
         ],
       },
     },
+    "Image tools": {
+      name: "Outils d’image",
+      page: {
+        title: "Outils d’image — AppKitX",
+        metaDescription:
+          "Outils d’image gratuits dans le navigateur : compressez des images JPEG, PNG et WebP et redimensionnez-les ou convertissez-les localement, sans téléversement.",
+        toolsHeading: "Outils d’image gratuits",
+        intro: [
+          "Les outils d’image réalisent dans votre navigateur les tâches courantes sur les fichiers : compresser des images JPEG, PNG et WebP en choisissant un format de sortie et un niveau de qualité, ou les redimensionner et les convertir avec un rapport d’aspect verrouillé et des dimensions exactes en pixels.",
+          "Vos fichiers sont décodés et encodés sur votre appareil avec le canvas du navigateur : ils ne sont jamais téléversés ni enregistrés. Chaque outil documente ses formats, ses limites et son comportement en matière de confidentialité.",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "Fil d'Ariane",
@@ -196,6 +209,44 @@ export const fr: Dictionary = {
     copyFailed:
       "Échec de la copie : sélectionnez le texte du résultat et copiez-le manuellement.",
     shareResult: "Partager le résultat sur WhatsApp",
+  },
+  imageTools: {
+    fileLabel: "Fichier image",
+    fileHint: "Choisissez une image JPEG, PNG ou WebP jusqu’à 25 Mo.",
+    fileRequired: "Choisissez d’abord une image.",
+    fileType: "Choisissez une image JPEG, PNG ou WebP.",
+    fileTooLarge: "Cette image dépasse 25 Mo.",
+    decodeError:
+      "Impossible de lire cette image. Essayez un autre fichier JPEG, PNG ou WebP.",
+    imageTooLarge:
+      "Cette image est trop grande pour être traitée dans le navigateur (maximum 40 mégapixels).",
+    processing: "Traitement…",
+    encodeError:
+      "Impossible de créer l’image de sortie. Essayez une image plus petite ou un autre format.",
+    formatLabel: "Format de sortie",
+    formatHint:
+      "PNG conserve la transparence ; JPEG remplit les zones transparentes en blanc.",
+    types: {
+      jpeg: "JPEG",
+      png: "PNG",
+      webp: "WebP",
+    },
+    originalFormatOption: "Conserver le format d’origine",
+    qualityLabel: "Qualité",
+    qualityHint:
+      "Une qualité plus élevée conserve plus de détails ; une qualité plus basse produit des fichiers plus petits.",
+    qualityValue: "{value} %",
+    qualityNotUsed: "PNG est sans perte, la qualité ne s’applique donc pas.",
+    originalHeading: "Original",
+    originalPreviewLabel: "Aperçu original",
+    download: "Télécharger l’image",
+    privacyTitle: "Traité dans votre navigateur",
+    privacyBody:
+      "Votre image reste sur cet appareil. Elle n’est ni téléversée ni enregistrée.",
+    fileSummary: "{name} · {width} × {height} · {size}",
+    sizeSmaller: "{percent} % plus petite",
+    sizeLarger: "{percent} % plus grande",
+    sizeSame: "Même taille que l’original",
   },
   tools: {
     percentage: {
@@ -3976,6 +4027,118 @@ export const fr: Dictionary = {
           paragraphs: [
             "Les échantillons primaire, secondaire, texte et arrière-plan sont affichés tels que saisis et dans chaque simulation, avec les valeurs hexadécimales simulées. L’exemple de texte utilise les couleurs simulées du texte et de l’arrière-plan pour comparer plus facilement la lisibilité.",
             "Ce n’est pas un test médical, un diagnostic ni une garantie d’accessibilité. Utilisez le [vérificateur de contraste des couleurs](/color-contrast-checker) pour les contrôles numériques et le [convertisseur de couleurs](/color-converter) pour passer d’un format à l’autre.",
+          ],
+        },
+      ],
+    },
+    imageCompressor: {
+      title: "Compresseur d’images — AppKitX",
+      metaDescription:
+        "Compresseur d’images gratuit : réduisez la taille des fichiers JPEG, PNG et WebP dans votre navigateur. Choisissez WebP, JPEG ou PNG et un niveau de qualité ; les images ne sont jamais téléversées.",
+      name: "Compresseur d’images",
+      description:
+        "Réduisez la taille des images dans votre navigateur. Choisissez WebP, JPEG ou PNG et un niveau de qualité ; les fichiers restent sur votre appareil.",
+      cardDescription:
+        "Compressez des images JPEG, PNG et WebP dans votre navigateur.",
+      keywords: [
+        "compresseur d’images",
+        "compresser image",
+        "compresser jpeg",
+        "compresser png",
+        "compresser webp",
+        "réduire taille image",
+        "optimiseur d’images",
+        "compresseur de photos",
+      ],
+      resultHeading: "Image compressée",
+      resultPreviewLabel: "Aperçu compressé",
+      emptyCaption:
+        "Choisissez une image à compresser. Rien ne quitte cet appareil.",
+      largerWarning:
+        "Le fichier compressé est plus gros que l’original. Essayez une qualité inférieure ou un autre format.",
+      sections: [
+        {
+          heading: "Fonctionnement de la compression",
+          paragraphs: [
+            "Choisissez une image JPEG, PNG ou WebP. Elle est décodée et réencodée dans votre navigateur sur un canvas ; la largeur et la hauteur d’origine sont conservées.",
+            "WebP et JPEG utilisent le curseur de qualité. PNG est sans perte et ignore la qualité ; sa sortie peut donc être plus grosse ou plus petite selon la source.",
+          ],
+        },
+        {
+          heading: "Formats, transparence et confidentialité",
+          paragraphs: [
+            "JPEG ne gère pas la transparence : les pixels transparents sont remplis de blanc. WebP et PNG la conservent. Le réencodage supprime les métadonnées comme EXIF et la localisation GPS.",
+            "Les fichiers ne quittent jamais votre appareil : aucun téléversement, aucun résultat conservé. Les fichiers de plus de 25 Mo ou les images de plus de 40 mégapixels sont refusés pour garder la page réactive.",
+          ],
+        },
+        {
+          heading: "Résultats et outils associés",
+          paragraphs: [
+            "Le panneau de résultat indique la nouvelle taille et l’écart avec l’original. Si la sortie est plus grosse, essayez une qualité inférieure ou un autre format.",
+            "Pour modifier la largeur et la hauteur pendant la conversion, utilisez le [redimensionneur d’images](/image-resizer).",
+          ],
+        },
+      ],
+    },
+    imageResizer: {
+      title: "Redimensionneur et convertisseur d’images — AppKitX",
+      metaDescription:
+        "Redimensionneur et convertisseur d’images gratuit : modifiez largeur et hauteur, verrouillez le rapport d’aspect et convertissez JPEG, PNG et WebP dans votre navigateur sans téléversement.",
+      name: "Redimensionneur et convertisseur d’images",
+      description:
+        "Redimensionnez et convertissez des images JPEG, PNG et WebP dans votre navigateur. Verrouillez le rapport d’aspect, définissez largeur et hauteur et téléchargez le résultat sans téléversement.",
+      cardDescription:
+        "Redimensionnez et convertissez des images localement dans votre navigateur.",
+      keywords: [
+        "redimensionner image",
+        "changer taille image",
+        "convertisseur d’images",
+        "rapport d’aspect",
+        "redimensionner jpeg",
+        "redimensionner png",
+        "redimensionner webp",
+        "mettre à l’échelle image",
+      ],
+      dimensionsHeading: "Dimensions",
+      widthLabel: "Largeur (px)",
+      heightLabel: "Hauteur (px)",
+      lockLabel: "Verrouiller le rapport d’aspect",
+      lockHint:
+        "Conserver les proportions quand la largeur ou la hauteur change.",
+      resultHeading: "Image redimensionnée",
+      resultPreviewLabel: "Aperçu redimensionné",
+      emptyCaption:
+        "Choisissez une image à redimensionner. Rien ne quitte cet appareil.",
+      errors: {
+        widthRequired: "Saisissez une largeur.",
+        widthInvalid: "Utilisez uniquement des nombres entiers.",
+        widthRange: "La largeur doit être comprise entre 1 et 12 000 pixels.",
+        heightRequired: "Saisissez une hauteur.",
+        heightInvalid: "Utilisez uniquement des nombres entiers.",
+        heightRange: "La hauteur doit être comprise entre 1 et 12 000 pixels.",
+        tooManyPixels:
+          "Les dimensions sont trop grandes pour être traitées dans le navigateur (maximum 40 mégapixels).",
+      },
+      sections: [
+        {
+          heading: "Fonctionnement du redimensionnement",
+          paragraphs: [
+            "Choisissez une image JPEG, PNG ou WebP, puis définissez la largeur et la hauteur en pixels. Avec le rapport d’aspect verrouillé, modifier un côté met à jour l’autre au pixel entier le plus proche.",
+            "L’aperçu et le résultat se mettent à jour automatiquement. L’image est dessinée sur un canvas et réencodée dans votre navigateur avec le format de sortie choisi.",
+          ],
+        },
+        {
+          heading: "Formats, qualité et limites",
+          paragraphs: [
+            "Conservez le format d’origine ou choisissez JPEG, PNG ou WebP. JPEG remplit la transparence en blanc ; PNG et WebP la conservent. PNG ignore le curseur de qualité ; JPEG et WebP l’utilisent.",
+            "Les côtés doivent rester entre 1 et 12 000 pixels et dans la limite de 40 mégapixels. Le réencodage supprime les métadonnées comme EXIF et la localisation GPS, et l’agrandissement n’ajoute pas de détail absent de l’original.",
+          ],
+        },
+        {
+          heading: "Confidentialité et outils associés",
+          paragraphs: [
+            "L’image reste sur votre appareil ; rien n’est téléversé ni enregistré, et les résultats ne sont pas conservés après avoir quitté la page.",
+            "Pour réduire la taille du fichier sans changer les dimensions, utilisez le [compresseur d’images](/image-compressor).",
           ],
         },
       ],

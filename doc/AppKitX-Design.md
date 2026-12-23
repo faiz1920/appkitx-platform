@@ -2,7 +2,7 @@
 version: 1.0
 name: AppKitX Design System
 description: Precision — a light, technical visual system for a global platform of free calculators, converters, and developer utilities. Teal accent, cool neutral grays, compact density, monospace details for numeric and code work, and a search-first navigation model.
-updated: 2026-11-01
+updated: 2026-12-23
 ---
 
 # AppKitX Design System
@@ -417,6 +417,17 @@ Validation: errors appear inline under the offending field (error color, 13px, a
 - Status line below (`--text-caption`, muted): character count, validity ("Valid JSON"), processing state.
 - Errors: input border → error color, message row below with icon; output pane keeps the last valid result.
 - All actions keyboard-reachable; Copy uses the same success feedback as the calculator.
+
+### File-based image tool interface
+
+Local file tools extend the same Precision grammar without uploading files:
+
+- **File control**: visible label (`--text-label`), hint below (`--text-caption`, muted), and a full-width native file input with minimum 44px height, `--color-border-control`, `--radius-md`, standard focus ring, and inline field error with icon. Accepted formats and size limits are stated before selection. Drag-and-drop is optional; the native picker is always present.
+- **Mode and option controls**: short option sets (output formats, presets) use the segmented control (`.segmented`, `.segmented--large`, `.segmented--wrap`), never a bare select when the set has 2–4 choices. Booleans (for example aspect-ratio lock) use the labeled `ToggleSwitch` with `role="switch"`.
+- **Numeric controls**: quality uses a full-width range input, 44px high, accent-coloured track (`accent-accent`), with label and live value (`--font-mono`); a disabled note explains when quality does not apply (PNG).
+- **Previews**: original and result previews live in two side-by-side cards (single column below 640px), each with a `--text-label` heading, a `--color-surface-subtle` stage, and a `<canvas role="img" aria-label="…">` constrained with `max-h`/`max-w`. Dynamic colours are painted through canvas APIs — never through inline styles — so the report-only CSP `style-src 'self'` stays clean.
+- **Result panel**: `--color-accent-subtle`, overline result heading, `--text-mono-result` output size, dimensions/filename in mono captions, size-change text, an optional `--color-warning-subtle` warning when output grows, a polite live status, and a 44px primary **Download** button disabled until a valid output exists. Reset restores defaults and focus.
+- **Privacy note**: uses the same accent-subtle info card as calculator tools and states that files stay on the device. Validation errors use `role="alert"` and inline error text; no file or result is persisted or sent over the network.
 
 ### Inputs & validation
 

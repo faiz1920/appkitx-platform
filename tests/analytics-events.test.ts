@@ -317,10 +317,12 @@ describe("tool category mapping", () => {
     "/color-contrast-checker": "color-accessibility",
     "/color-converter": "color-accessibility",
     "/color-blindness-simulator": "color-accessibility",
+    "/image-compressor": "image-tools",
+    "/image-resizer": "image-tools",
   };
 
   it("maps every registered tool to its exact registry category", () => {
-    expect(tools).toHaveLength(33);
+    expect(tools).toHaveLength(35);
     const actual = Object.fromEntries(
       tools.map((tool) => [tool.href, CATEGORY_SLUGS[tool.category]]),
     );

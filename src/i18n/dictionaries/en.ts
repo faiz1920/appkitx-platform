@@ -172,6 +172,19 @@ export const en: Dictionary = {
         ],
       },
     },
+    "Image tools": {
+      name: "Image tools",
+      page: {
+        title: "Free Image Tools — AppKitX",
+        metaDescription:
+          "Free browser image tools: compress JPEG, PNG, and WebP images and resize or convert them locally. No uploads, no signup.",
+        toolsHeading: "Free image tools",
+        intro: [
+          "The image tools handle common file jobs directly in your browser: compress JPEG, PNG, and WebP images by choosing an output format and quality level, or resize and convert them with a locked aspect ratio and exact pixel dimensions.",
+          "Your files are decoded and encoded on your device with the browser's canvas, so they are never uploaded or stored. Each tool documents its supported formats, limits, and privacy behavior.",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "Breadcrumb",
@@ -199,6 +212,44 @@ export const en: Dictionary = {
     copied: "Copied to clipboard.",
     copyFailed: "Copy failed — select the result text and copy it manually.",
     shareResult: "Share result on WhatsApp",
+  },
+  imageTools: {
+    fileLabel: "Image file",
+    fileHint: "Choose a JPEG, PNG, or WebP image up to 25 MB.",
+    fileRequired: "Choose an image first.",
+    fileType: "Choose a JPEG, PNG, or WebP image.",
+    fileTooLarge: "This image is larger than 25 MB.",
+    decodeError:
+      "Could not read this image. Try another JPEG, PNG, or WebP file.",
+    imageTooLarge:
+      "This image is too large to process in the browser (maximum 40 megapixels).",
+    processing: "Processing…",
+    encodeError:
+      "Could not create the output image. Try a smaller image or another format.",
+    formatLabel: "Output format",
+    formatHint:
+      "PNG keeps transparency; JPEG fills transparent areas with white.",
+    types: {
+      jpeg: "JPEG",
+      png: "PNG",
+      webp: "WebP",
+    },
+    originalFormatOption: "Keep original format",
+    qualityLabel: "Quality",
+    qualityHint:
+      "Higher quality keeps more detail; lower quality makes smaller files.",
+    qualityValue: "{value}%",
+    qualityNotUsed: "PNG is lossless, so quality does not apply.",
+    originalHeading: "Original",
+    originalPreviewLabel: "Original preview",
+    download: "Download image",
+    privacyTitle: "Processed in your browser",
+    privacyBody:
+      "Your image stays on this device. It is not uploaded or stored.",
+    fileSummary: "{name} · {width} × {height} · {size}",
+    sizeSmaller: "{percent}% smaller",
+    sizeLarger: "{percent}% larger",
+    sizeSame: "Same size as original",
   },
   tools: {
     percentage: {
@@ -3803,6 +3854,115 @@ export const en: Dictionary = {
           paragraphs: [
             "Primary, secondary, text, and background swatches are shown as entered and under each simulation, alongside the simulated hex values. The sample text uses the simulated text and background colors so legibility is easier to compare.",
             "This is not a medical test, diagnosis, or guarantee of accessibility. Use the [color contrast checker](/color-contrast-checker) for numerical contrast checks and the [color converter](/color-converter) to translate between formats.",
+          ],
+        },
+      ],
+    },
+    imageCompressor: {
+      title: "Image Compressor — AppKitX",
+      metaDescription:
+        "Free image compressor: reduce JPEG, PNG, and WebP file sizes in your browser. Choose WebP, JPEG, or PNG and a quality level; images are never uploaded.",
+      name: "Image Compressor",
+      description:
+        "Reduce image file size in your browser. Choose WebP, JPEG, or PNG and a quality level; files stay on your device.",
+      cardDescription: "Compress JPEG, PNG, and WebP images in your browser.",
+      keywords: [
+        "image compressor",
+        "compress image",
+        "compress jpeg",
+        "compress png",
+        "compress webp",
+        "reduce image size",
+        "image optimizer",
+        "photo compressor",
+        "offline image compressor",
+      ],
+      resultHeading: "Compressed image",
+      resultPreviewLabel: "Compressed preview",
+      emptyCaption: "Choose an image to compress. Nothing leaves this device.",
+      largerWarning:
+        "The compressed file is larger than the original. Try a lower quality or a different format.",
+      sections: [
+        {
+          heading: "How compression works",
+          paragraphs: [
+            "Choose a JPEG, PNG, or WebP image. It is decoded and re-encoded in your browser on a canvas; the original width and height are kept.",
+            "WebP and JPEG use the quality slider. PNG is lossless and ignores quality, so PNG output may be larger or smaller depending on the source.",
+          ],
+        },
+        {
+          heading: "Formats, transparency, and privacy",
+          paragraphs: [
+            "JPEG has no transparency, so transparent pixels are filled with white. WebP and PNG keep transparency. Re-encoding removes metadata such as EXIF and GPS location.",
+            "Files never leave your device, there are no uploads, and results are not stored. Files over 25 MB or images over 40 megapixels are rejected to keep the page responsive.",
+          ],
+        },
+        {
+          heading: "Results and related tools",
+          paragraphs: [
+            "The result panel shows the new size and the change from the original. If the output is larger, try a lower quality or a different format.",
+            "To change width and height while converting, use the [image resizer](/image-resizer).",
+          ],
+        },
+      ],
+    },
+    imageResizer: {
+      title: "Image Resizer & Converter — AppKitX",
+      metaDescription:
+        "Free image resizer and converter: change width and height, lock the aspect ratio, and convert JPEG, PNG, and WebP images in your browser without uploading.",
+      name: "Image Resizer & Converter",
+      description:
+        "Resize and convert JPEG, PNG, and WebP images in your browser. Lock the aspect ratio, set width and height, and download the result without uploading files.",
+      cardDescription: "Resize and convert images locally in your browser.",
+      keywords: [
+        "image resizer",
+        "resize image",
+        "image converter",
+        "change image size",
+        "aspect ratio calculator",
+        "resize jpeg",
+        "resize png",
+        "resize webp",
+        "scale image",
+      ],
+      dimensionsHeading: "Dimensions",
+      widthLabel: "Width (px)",
+      heightLabel: "Height (px)",
+      lockLabel: "Lock aspect ratio",
+      lockHint: "Keep proportions when width or height changes.",
+      resultHeading: "Resized image",
+      resultPreviewLabel: "Resized preview",
+      emptyCaption: "Choose an image to resize. Nothing leaves this device.",
+      errors: {
+        widthRequired: "Enter a width.",
+        widthInvalid: "Use whole numbers only.",
+        widthRange: "Width must be between 1 and 12,000 pixels.",
+        heightRequired: "Enter a height.",
+        heightInvalid: "Use whole numbers only.",
+        heightRange: "Height must be between 1 and 12,000 pixels.",
+        tooManyPixels:
+          "The image dimensions are too large to process in the browser (maximum 40 megapixels).",
+      },
+      sections: [
+        {
+          heading: "How resizing works",
+          paragraphs: [
+            "Choose a JPEG, PNG, or WebP image, then set the width and height in pixels. With aspect ratio locked, changing one side updates the other to the nearest whole pixel.",
+            "The preview and result update automatically. The image is drawn onto a canvas and re-encoded in your browser, so the result keeps the chosen output format.",
+          ],
+        },
+        {
+          heading: "Formats, quality, and limits",
+          paragraphs: [
+            "Keep the original format or choose JPEG, PNG, or WebP. JPEG fills transparency with white; PNG and WebP keep transparency. PNG ignores the quality slider; JPEG and WebP use it.",
+            "Side lengths must stay between 1 and 12,000 pixels and within 40 megapixels. Re-encoding removes metadata such as EXIF and GPS location, and upscaling does not add detail that was not in the original.",
+          ],
+        },
+        {
+          heading: "Privacy and related tools",
+          paragraphs: [
+            "The image stays on your device; nothing is uploaded or stored, and results are not saved after you leave the page.",
+            "To reduce file size without changing dimensions, use the [image compressor](/image-compressor).",
           ],
         },
       ],
