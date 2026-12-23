@@ -120,8 +120,8 @@ const CATEGORY_TERMS: Record<
 
 describe("published catalogue", () => {
   it("publishes every registered tool in exactly one category", () => {
-    expect(tools).toHaveLength(30);
-    expect(CATEGORY_IDS).toHaveLength(5);
+    expect(tools).toHaveLength(33);
+    expect(CATEGORY_IDS).toHaveLength(6);
     expect(publishedCategories()).toEqual(CATEGORY_IDS);
 
     const members = CATEGORY_IDS.flatMap((category) =>
@@ -131,7 +131,7 @@ describe("published catalogue", () => {
     expect(new Set(members.map((tool) => tool.href)).size).toBe(tools.length);
   });
 
-  it("derives the confirmed 364 indexable routes across seven locales", () => {
+  it("derives the confirmed 392 indexable routes across seven locales", () => {
     const localeLess =
       1 + // homepage
       tools.length +
@@ -143,7 +143,7 @@ describe("published catalogue", () => {
 
     expect(paths).toHaveLength(localeLess);
     expect(new Set(paths).size).toBe(paths.length);
-    expect(localeLess * LOCALE_CODES.length).toBe(364);
+    expect(localeLess * LOCALE_CODES.length).toBe(392);
   });
 });
 

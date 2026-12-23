@@ -58,6 +58,11 @@ const REPRESENTATIVE_ROUTES = [
   { path: guideHref("how-to-choose-a-cpu", "ur"), lang: "ur" },
   { path: "/sgpa-calculator/", lang: "en" },
   { path: "/es/sgpa-calculator/", lang: "es" },
+  { path: "/color-contrast-checker/", lang: "en" },
+  { path: "/es/color-contrast-checker/", lang: "es" },
+  { path: "/color-converter/", lang: "en" },
+  { path: "/color-blindness-simulator/", lang: "en" },
+  { path: "/color-accessibility/", lang: "en" },
   { path: "/this-page-does-not-exist/", lang: "en", notFound: true },
 ] as const;
 

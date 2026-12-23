@@ -314,10 +314,13 @@ describe("tool category mapping", () => {
     "/word-counter": "text-tools",
     "/case-converter": "text-tools",
     "/character-counter": "text-tools",
+    "/color-contrast-checker": "color-accessibility",
+    "/color-converter": "color-accessibility",
+    "/color-blindness-simulator": "color-accessibility",
   };
 
   it("maps every registered tool to its exact registry category", () => {
-    expect(tools).toHaveLength(30);
+    expect(tools).toHaveLength(33);
     const actual = Object.fromEntries(
       tools.map((tool) => [tool.href, CATEGORY_SLUGS[tool.category]]),
     );

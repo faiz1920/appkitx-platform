@@ -8,7 +8,7 @@ The visual system and UI requirements are defined in [AppKitX-Design.md](./doc/A
 
 ## Status
 
-Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (teal "Precision" theme). Eighteen tools are shipped, each built on the reusable `ToolLayout` template with cross-linked related tools:
+Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (teal "Precision" theme). Thirty-three tools are shipped across six categories, each built on the reusable `ToolLayout` template with cross-linked related tools. `src/lib/tools.ts` is the authoritative registry; the original eighteen tools are listed below:
 
 | Tool                         | Category        | English route                   | Spanish route                      |
 | ---------------------------- | --------------- | ------------------------------- | ---------------------------------- |
@@ -31,7 +31,7 @@ Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (
 | Word Counter                 | Text tools      | `/word-counter`                 | `/es/word-counter`                 |
 | Case Converter               | Text tools      | `/case-converter`               | `/es/case-converter`               |
 
-Category landing pages are live in every registered locale for [Calculators](/calculators), [Converters](/converters), [Developer tools](/developer-tools), [Date & time](/date-time), and [Text tools](/text-tools).
+Category landing pages are live in every registered locale for [Calculators](/calculators), [Converters](/converters), [Developer tools](/developer-tools), [Date & time](/date-time), [Text tools](/text-tools), and [Color & Accessibility](/color-accessibility).
 
 The M10.15 / M10.15.1 public-site editorial library is available in every registered locale: ten source-based PC-hardware guides per locale (starting at `/guides/` and `/es/guides/`), plus About, Contact, Privacy Policy, Terms of Use, and Affiliate Disclosure pages. The legal pages are deployed as visible drafts with review notices and must not be presented as final or compliant until the owner inputs in [PC-BUILDER-M10-15-OWNER-INPUTS.md](./doc/PC-BUILDER-M10-15-OWNER-INPUTS.md) are resolved. The guides are research-based and do not claim hands-on testing, benchmarks, or product ownership. The public contact address is `appkitx@gmail.com`. The PC Builder remains development-only and has no public route, navigation entry, or sitemap entry.
 
@@ -56,6 +56,16 @@ The resolver samples the zone offsets around the entered time and verifies every
 The Retirement Calculator (`/retirement-calculator`, `/es/retirement-calculator`) has two modes. **Projected corpus** estimates the retirement corpus from current savings, a constant monthly contribution, and an expected nominal annual return. **Required monthly savings** solves the monthly contribution needed to reach a nominal target corpus. Both modes take whole-year ages (18–99 current, 19–100 retirement, retirement later than current), support the same five compounding frequencies as the Compound Interest Calculator, and default to end-of-month contributions with an optional beginning-of-month toggle.
 
 Returns use the shared monthly-equivalent convention `g = (1 + r/m)^(m/12)`, `i = g − 1`. Inflation is optional and only adds an estimate in today's purchasing power (`nominal ÷ (1 + inflation)^years`); it never changes the nominal projection or the target, and the annual table stays nominal. Required monthly savings are rounded up to the next cent and verified against the target with a rebuilt ledger. The calculator projects accumulation only: it does not model withdrawals, retirement income, annual contribution increases, pensions, government benefits, taxes, fees, insurance, or healthcare, and it is currency-neutral. All projections are estimates based on user-entered assumptions, not guaranteed investment outcomes or personalized financial advice.
+
+### Color & Accessibility
+
+The Color & Accessibility category (`/color-accessibility`, localized under every registered locale) ships three browser-only tools backed by the shared pure module `src/lib/color.ts`:
+
+- **Color Contrast Checker** (`/color-contrast-checker`) computes WCAG 2.2 relative luminance and contrast ratio for one opaque foreground/background pair. It accepts 3- or 6-digit hex values, shows AA/AAA results for normal text and large text plus the 3:1 AA non-text threshold, includes a live normal/large/UI preview, swap and reset controls, and copyable ratio. It does not audit HTML, fonts, images, gradients, or blend transparency.
+- **Color Converter** (`/color-converter`) parses hex (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`), `rgb()`/`rgba()`, and `hsl()`/`hsla()` input (comma or space syntax) and shows CSS hex, RGB, and HSL outputs with alpha support, a live preview, per-format copy buttons, and a native color picker. HSL display values are rounded to at most two decimals; named colors and other color spaces are not supported.
+- **Color Blindness Simulator** (`/color-blindness-simulator`) applies the full-severity Machado et al. (2009) color-vision-deficiency matrices in linear sRGB to a four-color palette, with linear-luminance achromatopsia, simulated hex values, and a sample text preview. It is an approximation for design checks, not a medical test, diagnosis, or accessibility guarantee.
+
+All three tools validate input inline, expose keyboard-operable controls and live status messages, keep entered colors in the browser, and make no external requests.
 
 ## Analytics and consent
 

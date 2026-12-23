@@ -1,0 +1,431 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import { defaultLocale, getDictionary, type LocaleCode } from "../i18n/config";
+import { interpolate } from "../i18n/interpolate";
+import {
+  COLOR_PALETTE_SLOTS,
+  COLOR_VISION_TYPES,
+  SIMULATOR_DEFAULT_PALETTE,
+  formatHex,
+  parseHexColor,
+  simulateColorVision,
+  type ColorPaletteSlot,
+  type ColorVisionType,
+} from "../lib/color";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.colorBlindnessSimulator;
+
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+};
+
+const slots = COLOR_PALETTE_SLOTS.map((slot) => ({
+  key: slot,
+  label: tool.slots[slot],
+  value: SIMULATOR_DEFAULT_PALETTE[slot],
+  hex: formatHex({
+    ...parseHexColor(SIMULATOR_DEFAULT_PALETTE[slot])!,
+    a: 1,
+  }),
+  pickerLabel: interpolate(tool.pickerLabel, { name: tool.slots[slot] }),
+}));
+
+const simulateHex = (value: string, type: ColorVisionType): string => {
+  const rgb = parseHexColor(value);
+  if (!rgb) return value.toUpperCase();
+  return formatHex({ ...simulateColorVision(rgb, type), a: 1 });
+};
+
+const initialSimulated = (
+  type: ColorVisionType,
+): Record<ColorPaletteSlot, string> =>
+  Object.fromEntries(
+    COLOR_PALETTE_SLOTS.map((slot) => [
+      slot,
+      simulateHex(SIMULATOR_DEFAULT_PALETTE[slot], type),
+    ]),
+  ) as Record<ColorPaletteSlot, string>;
+
+const conditions = COLOR_VISION_TYPES.map((type) => ({
+  type,
+  name: tool.conditions[type].name,
+  description: tool.conditions[type].description,
+  colors: initialSimulated(type),
+}));
+---
+
+<div data-color-blindness-simulator data-i18n={JSON.stringify(scriptStrings)}>
+  <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+    <h2 class="text-label text-text-primary">{tool.paletteHeading}</h2>
+    <p class="mt-1 text-caption text-text-muted">{tool.paletteHint}</p>
+
+    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {slots.map((slot) => (
+        <div>
+          <label
+            for={`simulator-${slot.key}`}
+            class="text-label text-text-primary"
+          >
+            {slot.label}
+          </label>
+          <div class="mt-2 flex items-start gap-2">
+            <input
+              id={`simulator-${slot.key}-picker`}
+              type="color"
+              value={slot.value}
+              class="focus-ring h-11 w-14 shrink-0 cursor-pointer rounded-md border border-border-control bg-surface p-1"
+              aria-label={slot.pickerLabel}
+              data-sim-picker={slot.key}
+            />
+            <input
+              id={`simulator-${slot.key}`}
+              name={slot.key}
+              type="text"
+              value={slot.value}
+              autocomplete="off"
+              spellcheck="false"
+              class="input min-w-0 flex-1 font-mono uppercase"
+              aria-describedby={`simulator-${slot.key}-error`}
+              data-sim-input={slot.key}
+            />
+          </div>
+          <p
+            id={`simulator-${slot.key}-error`}
+            class="field-error mt-1"
+            hidden
+            data-error={slot.key}
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text={slot.key}></span>
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-5">
+      <button type="button" class="btn btn-secondary w-full" data-reset>
+        {t.calculator.reset}
+      </button>
+    </div>
+  </div>
+
+  <p class="sr-only" role="status" aria-live="polite" data-live-status></p>
+
+  <div class="mt-6 space-y-4">
+    <section class="rounded-lg border border-border-subtle bg-surface p-(--layout-card-padding)">
+      <h2 class="text-label text-text-primary">{tool.originalHeading}</h2>
+      <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {slots.map((slot) => (
+          <div>
+            <svg
+              class="block h-12 w-full overflow-hidden rounded-md border border-border-control"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <rect
+                width="100"
+                height="100"
+                fill={slot.hex}
+                data-original-swatch={slot.key}
+              ></rect>
+            </svg>
+            <p class="mt-1 text-caption text-text-secondary">{slot.label}</p>
+            <p
+              class="font-mono text-caption text-text-primary"
+              data-original-hex={slot.key}
+            >
+              {slot.hex}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {conditions.map((condition) => (
+      <section
+        class="rounded-lg border border-border-subtle bg-surface p-(--layout-card-padding)"
+        data-condition={condition.type}
+      >
+        <h2 class="text-title text-text-primary">{condition.name}</h2>
+        <p class="mt-1 text-small text-text-secondary">
+          {condition.description}
+        </p>
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {COLOR_PALETTE_SLOTS.map((slot) => (
+            <div>
+              <svg
+                class="block h-12 w-full overflow-hidden rounded-md border border-border-control"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <rect
+                  width="100"
+                  height="100"
+                  fill={condition.colors[slot]}
+                  data-simulated-swatch={`${condition.type}-${slot}`}
+                ></rect>
+              </svg>
+              <p class="mt-1 text-caption text-text-secondary">
+                {tool.slots[slot]}
+              </p>
+              <p
+                class="font-mono text-caption text-text-primary"
+                data-simulated-hex={`${condition.type}-${slot}`}
+              >
+                {condition.colors[slot]}
+              </p>
+            </div>
+          ))}
+        </div>
+        <svg
+          class="mt-4 block h-14 w-full overflow-hidden rounded-md border border-border-control"
+          role="img"
+          aria-label={tool.sampleText}
+          data-sample={condition.type}
+        >
+          <rect
+            width="100%"
+            height="100%"
+            fill={condition.colors.background}
+            data-sample-bg={condition.type}
+          ></rect>
+          <text
+            x="16"
+            y="34"
+            class="font-sans"
+            font-size="14"
+            fill={condition.colors.text}
+            data-sample-text={condition.type}
+          >
+            {tool.sampleText}
+          </text>
+        </svg>
+      </section>
+    ))}
+  </div>
+
+  <div class="mt-4 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    COLOR_PALETTE_SLOTS,
+    COLOR_VISION_TYPES,
+    SIMULATOR_DEFAULT_PALETTE,
+    formatHex,
+    parseHexColor,
+    simulateColorVision,
+    type ColorPaletteSlot,
+    type ColorVisionType,
+  } from "../lib/color";
+  import type {
+    CalculatorStrings,
+    ColorBlindnessSimulatorToolStrings,
+  } from "../i18n/dictionary";
+
+  const root = document.querySelector<HTMLElement>(
+    "[data-color-blindness-simulator]",
+  );
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: ColorBlindnessSimulatorToolStrings;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el)
+        throw new Error(`Color blindness simulator: missing ${selector}`);
+      return el;
+    };
+
+    const tool = i18n.tool;
+    const inputs = Object.fromEntries(
+      COLOR_PALETTE_SLOTS.map((slot) => [
+        slot,
+        requireEl<HTMLInputElement>(`[data-sim-input="${slot}"]`),
+      ]),
+    ) as Record<ColorPaletteSlot, HTMLInputElement>;
+    const pickers = Object.fromEntries(
+      COLOR_PALETTE_SLOTS.map((slot) => [
+        slot,
+        requireEl<HTMLInputElement>(`[data-sim-picker="${slot}"]`),
+      ]),
+    ) as Record<ColorPaletteSlot, HTMLInputElement>;
+    const errors = Object.fromEntries(
+      COLOR_PALETTE_SLOTS.map((slot) => [
+        slot,
+        requireEl<HTMLElement>(`[data-error="${slot}"]`),
+      ]),
+    ) as Record<ColorPaletteSlot, HTMLElement>;
+    const errorTexts = Object.fromEntries(
+      COLOR_PALETTE_SLOTS.map((slot) => [
+        slot,
+        requireEl<HTMLElement>(`[data-error-text="${slot}"]`),
+      ]),
+    ) as Record<ColorPaletteSlot, HTMLElement>;
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+    const liveStatus = requireEl<HTMLElement>("[data-live-status]");
+
+    const originalSwatches = Object.fromEntries(
+      COLOR_PALETTE_SLOTS.map((slot) => [
+        slot,
+        requireEl<SVGRectElement>(`[data-original-swatch="${slot}"]`),
+      ]),
+    ) as Record<ColorPaletteSlot, SVGRectElement>;
+    const originalHexes = Object.fromEntries(
+      COLOR_PALETTE_SLOTS.map((slot) => [
+        slot,
+        requireEl<HTMLElement>(`[data-original-hex="${slot}"]`),
+      ]),
+    ) as Record<ColorPaletteSlot, HTMLElement>;
+
+    const state = { ...SIMULATOR_DEFAULT_PALETTE } as Record<
+      ColorPaletteSlot,
+      string
+    >;
+
+    const clearError = (slot: ColorPaletteSlot): void => {
+      errors[slot].hidden = true;
+      errorTexts[slot].textContent = "";
+      inputs[slot].removeAttribute("aria-invalid");
+    };
+
+    const showError = (slot: ColorPaletteSlot, message: string): void => {
+      errors[slot].hidden = false;
+      errorTexts[slot].textContent = message;
+      inputs[slot].setAttribute("aria-invalid", "true");
+    };
+
+    const normalizedHex = (rgb: ReturnType<typeof parseHexColor>): string =>
+      rgb ? formatHex({ ...rgb, a: 1 }) : "";
+
+    const updateOriginal = (): void => {
+      for (const slot of COLOR_PALETTE_SLOTS) {
+        const hex = formatHex({
+          ...(parseHexColor(state[slot]) ?? { r: 0, g: 0, b: 0 }),
+          a: 1,
+        });
+        originalSwatches[slot].setAttribute("fill", hex);
+        originalHexes[slot].textContent = hex;
+      }
+    };
+
+    const updateCondition = (type: ColorVisionType): void => {
+      const simulated = Object.fromEntries(
+        COLOR_PALETTE_SLOTS.map((slot) => {
+          const rgb = parseHexColor(state[slot]);
+          if (!rgb) return [slot, "#000000"];
+          return [slot, formatHex({ ...simulateColorVision(rgb, type), a: 1 })];
+        }),
+      ) as Record<ColorPaletteSlot, string>;
+
+      for (const slot of COLOR_PALETTE_SLOTS) {
+        requireEl<SVGRectElement>(
+          `[data-simulated-swatch="${type}-${slot}"]`,
+        ).setAttribute("fill", simulated[slot]);
+        requireEl<HTMLElement>(
+          `[data-simulated-hex="${type}-${slot}"]`,
+        ).textContent = simulated[slot];
+      }
+      requireEl<SVGRectElement>(`[data-sample-bg="${type}"]`).setAttribute(
+        "fill",
+        simulated.background,
+      );
+      requireEl<SVGTextElement>(`[data-sample-text="${type}"]`).setAttribute(
+        "fill",
+        simulated.text,
+      );
+    };
+
+    const syncPicker = (slot: ColorPaletteSlot): void => {
+      const rgb = parseHexColor(inputs[slot].value);
+      if (rgb) pickers[slot].value = normalizedHex(rgb).toLowerCase();
+    };
+
+    const announceUpdate = (): void => {
+      liveStatus.textContent = "";
+      window.setTimeout(() => {
+        liveStatus.textContent = tool.updatedStatus;
+      }, 0);
+    };
+
+    const render = (dispatch: boolean): void => {
+      for (const slot of COLOR_PALETTE_SLOTS) {
+        const raw = inputs[slot].value.trim();
+        if (raw === "") {
+          showError(slot, tool.errors.required);
+          continue;
+        }
+        const rgb = parseHexColor(raw);
+        if (!rgb) {
+          showError(slot, tool.errors.invalid);
+          continue;
+        }
+        clearError(slot);
+        state[slot] = normalizedHex(rgb);
+      }
+
+      updateOriginal();
+      for (const type of COLOR_VISION_TYPES) updateCondition(type);
+
+      if (dispatch) {
+        announceUpdate();
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", {
+            bubbles: true,
+            detail: { kind: "live" },
+          }),
+        );
+      }
+    };
+
+    for (const slot of COLOR_PALETTE_SLOTS) {
+      inputs[slot].addEventListener("input", () => {
+        syncPicker(slot);
+        render(true);
+      });
+      pickers[slot].addEventListener("input", () => {
+        inputs[slot].value = pickers[slot].value;
+        clearError(slot);
+        render(true);
+      });
+    }
+
+    resetButton.addEventListener("click", () => {
+      for (const slot of COLOR_PALETTE_SLOTS) {
+        inputs[slot].value = SIMULATOR_DEFAULT_PALETTE[slot];
+        pickers[slot].value = SIMULATOR_DEFAULT_PALETTE[slot];
+        clearError(slot);
+      }
+      liveStatus.textContent = "";
+      render(false);
+      inputs.primary.focus();
+    });
+
+    /* Normalize pickers and output formatting against the initial defaults. */
+    for (const slot of COLOR_PALETTE_SLOTS) syncPicker(slot);
+    render(false);
+  }
+</script>

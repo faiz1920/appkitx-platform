@@ -108,6 +108,13 @@ describe("category membership", () => {
       "/case-converter",
       "/character-counter",
     ]);
+    expect(
+      toolsInCategory("Color & Accessibility").map((tool) => tool.href),
+    ).toEqual([
+      "/color-contrast-checker",
+      "/color-converter",
+      "/color-blindness-simulator",
+    ]);
   });
 
   it("derives a tool's category from the registry and fails fast otherwise", () => {
@@ -136,6 +143,13 @@ describe("category membership", () => {
     expect(toolCategory("/word-counter")).toBe("Text tools");
     expect(toolCategory("/case-converter")).toBe("Text tools");
     expect(toolCategory("/character-counter")).toBe("Text tools");
+    expect(toolCategory("/color-contrast-checker")).toBe(
+      "Color & Accessibility",
+    );
+    expect(toolCategory("/color-converter")).toBe("Color & Accessibility");
+    expect(toolCategory("/color-blindness-simulator")).toBe(
+      "Color & Accessibility",
+    );
     expect(() => toolCategory("/not-a-tool")).toThrow(/unregistered tool/i);
   });
 });
@@ -148,6 +162,7 @@ describe("category page publication", () => {
     expect(isCategoryPublished("Date & time")).toBe(true);
     expect(isCategoryPublished("Converters")).toBe(true);
     expect(isCategoryPublished("Text tools")).toBe(true);
+    expect(isCategoryPublished("Color & Accessibility")).toBe(true);
   });
 
   it("derives the published set from the registry", () => {
@@ -164,6 +179,7 @@ describe("category page publication", () => {
       "Developer tools",
       "Date & time",
       "Text tools",
+      "Color & Accessibility",
     ]);
   });
 });

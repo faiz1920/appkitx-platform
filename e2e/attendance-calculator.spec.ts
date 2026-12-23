@@ -239,7 +239,7 @@ test("exposes canonical, alternates, structured data, and sitemap entries", asyn
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  expect(urls).toHaveLength(364);
+  expect(urls).toHaveLength(392);
   expect(urls).toContain("https://appkitx.com/attendance-calculator/");
   expect(urls).toContain("https://appkitx.com/es/attendance-calculator/");
 });

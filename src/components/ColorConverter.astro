@@ -1,0 +1,351 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import checkIcon from "lucide-static/icons/check.svg?raw";
+import copyIcon from "lucide-static/icons/copy.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import { defaultLocale, getDictionary, type LocaleCode } from "../i18n/config";
+import { interpolate } from "../i18n/interpolate";
+import {
+  COLOR_CONVERTER_DEFAULT,
+  formatHex,
+  formatHsl,
+  formatRgb,
+  parseColorInput,
+} from "../lib/color";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.colorConverter;
+
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+};
+
+const initialResult = parseColorInput(COLOR_CONVERTER_DEFAULT);
+const initialColor =
+  initialResult.ok && initialResult.value
+    ? initialResult.value
+    : { r: 15, g: 118, b: 110, a: 1 };
+const initialHex = formatHex(initialColor);
+const formats = [
+  { key: "hex", label: tool.hexLabel, value: initialHex },
+  { key: "rgb", label: tool.rgbLabel, value: formatRgb(initialColor) },
+  { key: "hsl", label: tool.hslLabel, value: formatHsl(initialColor) },
+] as const;
+---
+
+<div data-color-converter data-i18n={JSON.stringify(scriptStrings)}>
+  <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+    <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+      <div class="min-w-0">
+        <label for="color-converter-input" class="text-label text-text-primary">
+          {tool.inputLabel}
+        </label>
+        <input
+          id="color-converter-input"
+          name="color"
+          type="text"
+          value={COLOR_CONVERTER_DEFAULT}
+          autocomplete="off"
+          spellcheck="false"
+          placeholder={tool.inputPlaceholder}
+          class="input mt-2 font-mono"
+          aria-describedby="color-converter-hint color-converter-error"
+          data-color-input
+        />
+      </div>
+      <div>
+        <label
+          for="color-converter-picker"
+          class="text-label text-text-primary"
+        >
+          {tool.pickerLabel}
+        </label>
+        <input
+          id="color-converter-picker"
+          type="color"
+          value={COLOR_CONVERTER_DEFAULT}
+          class="focus-ring mt-2 block h-11 w-14 cursor-pointer rounded-md border border-border-control bg-surface p-1"
+          data-color-picker
+        />
+      </div>
+    </div>
+    <p id="color-converter-hint" class="mt-1 text-caption text-text-muted">
+      {tool.inputHint}
+    </p>
+    <p id="color-converter-error" class="field-error mt-1" hidden data-error>
+      <span aria-hidden="true" set:html={alertIcon} />
+      <span data-error-text></span>
+    </p>
+
+    <div class="mt-4">
+      <button type="button" class="btn btn-secondary w-full" data-reset>
+        {t.calculator.reset}
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)">
+    <p class="text-overline text-text-secondary uppercase">
+      {tool.previewLabel}
+    </p>
+    <svg
+      class="mt-2 block h-16 w-full overflow-hidden rounded-md border border-border-control"
+      role="img"
+      aria-label={`${tool.previewLabel}: ${initialHex}`}
+      data-color-preview
+    >
+      <rect
+        width="100%"
+        height="100%"
+        fill={initialHex}
+        data-color-preview-rect
+      ></rect>
+    </svg>
+
+    <h2 class="mt-5 border-t border-accent-subtle-border pt-4 text-label text-text-primary">
+      {tool.outputsHeading}
+    </h2>
+    <dl class="mt-3 space-y-3">
+      {formats.map((format) => (
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <dt class="text-caption text-text-secondary">{format.label}</dt>
+          <dd class="flex min-w-0 items-center gap-2">
+            <output
+              class="break-all font-mono text-small text-text-primary"
+              data-output={format.key}
+            >
+              {format.value}
+            </output>
+            <button
+              type="button"
+              class="btn btn-ghost h-11 w-11 shrink-0 px-0"
+              aria-label={interpolate(tool.copyLabel, { format: format.label })}
+              data-copy={format.key}
+            >
+              <span
+                class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+                aria-hidden="true"
+                set:html={copyIcon}
+              />
+            </button>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="mt-3" role="status" aria-live="polite">
+      <p
+        class="flex items-center gap-1.5 text-caption text-success"
+        hidden
+        data-copy-success
+      >
+        <span
+          class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+          aria-hidden="true"
+          set:html={checkIcon}
+        />
+        {t.calculator.copied}
+      </p>
+      <p
+        class="flex items-center gap-1.5 text-caption text-error"
+        hidden
+        data-copy-error
+      >
+        <span
+          class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+          aria-hidden="true"
+          set:html={alertIcon}
+        />
+        {t.calculator.copyFailed}
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-4 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    COLOR_CONVERTER_DEFAULT,
+    formatHex,
+    formatHsl,
+    formatRgb,
+    parseColorInput,
+  } from "../lib/color";
+  import type {
+    CalculatorStrings,
+    ColorConverterToolStrings,
+  } from "../i18n/dictionary";
+
+  const root = document.querySelector<HTMLElement>("[data-color-converter]");
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: ColorConverterToolStrings;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Color converter: missing ${selector}`);
+      return el;
+    };
+
+    const input = requireEl<HTMLInputElement>("[data-color-input]");
+    const picker = requireEl<HTMLInputElement>("[data-color-picker]");
+    const errorEl = requireEl<HTMLElement>("[data-error]");
+    const errorText = requireEl<HTMLElement>("[data-error-text]");
+    const preview = requireEl<SVGElement>("[data-color-preview]");
+    const previewRect = requireEl<SVGRectElement>("[data-color-preview-rect]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+    const copySuccess = requireEl<HTMLElement>("[data-copy-success]");
+    const copyError = requireEl<HTMLElement>("[data-copy-error]");
+    const tool = i18n.tool;
+
+    const outputs = {
+      hex: requireEl<HTMLElement>('[data-output="hex"]'),
+      rgb: requireEl<HTMLElement>('[data-output="rgb"]'),
+      hsl: requireEl<HTMLElement>('[data-output="hsl"]'),
+    };
+    const copyButtons = {
+      hex: requireEl<HTMLButtonElement>('[data-copy="hex"]'),
+      rgb: requireEl<HTMLButtonElement>('[data-copy="rgb"]'),
+      hsl: requireEl<HTMLButtonElement>('[data-copy="hsl"]'),
+    };
+
+    let feedbackTimer: number | undefined;
+
+    const clearFeedback = (): void => {
+      window.clearTimeout(feedbackTimer);
+      copySuccess.hidden = true;
+      copyError.hidden = true;
+    };
+
+    const showFeedback = (message: HTMLElement): void => {
+      window.clearTimeout(feedbackTimer);
+      copySuccess.hidden = true;
+      copyError.hidden = true;
+      message.hidden = false;
+      feedbackTimer = window.setTimeout(() => {
+        message.hidden = true;
+      }, 3000);
+    };
+
+    const clearError = (): void => {
+      errorEl.hidden = true;
+      errorText.textContent = "";
+      input.removeAttribute("aria-invalid");
+    };
+
+    const showError = (message: string): void => {
+      errorEl.hidden = false;
+      errorText.textContent = message;
+      input.setAttribute("aria-invalid", "true");
+    };
+
+    const clearOutputs = (): void => {
+      for (const output of Object.values(outputs)) output.textContent = "—";
+      previewRect.setAttribute("fill", "none");
+      preview.setAttribute("aria-label", tool.previewLabel);
+      for (const button of Object.values(copyButtons)) {
+        button.disabled = true;
+      }
+      clearFeedback();
+    };
+
+    const render = (dispatch: boolean): void => {
+      const parsed = parseColorInput(input.value);
+      if (!parsed.ok) {
+        showError(
+          parsed.issue === "empty"
+            ? tool.errors.required
+            : parsed.issue === "range"
+              ? tool.errors.range
+              : tool.errors.invalid,
+        );
+        clearOutputs();
+        return;
+      }
+
+      clearError();
+      const color = parsed.value;
+      const hex = formatHex(color);
+      const rgb = formatRgb(color);
+      const hsl = formatHsl(color);
+
+      outputs.hex.textContent = hex;
+      outputs.rgb.textContent = rgb;
+      outputs.hsl.textContent = hsl;
+      previewRect.setAttribute("fill", hex);
+      preview.setAttribute("aria-label", `${tool.previewLabel}: ${hex}`);
+      picker.value = formatHex({ ...color, a: 1 }).toLowerCase();
+      for (const button of Object.values(copyButtons)) button.disabled = false;
+
+      if (dispatch) {
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", {
+            bubbles: true,
+            detail: { kind: "live" },
+          }),
+        );
+      }
+    };
+
+    input.addEventListener("input", () => {
+      clearFeedback();
+      render(true);
+    });
+
+    picker.addEventListener("input", () => {
+      input.value = picker.value;
+      clearFeedback();
+      render(true);
+    });
+
+    resetButton.addEventListener("click", () => {
+      input.value = COLOR_CONVERTER_DEFAULT;
+      clearError();
+      clearFeedback();
+      render(false);
+      input.focus();
+    });
+
+    for (const [key, button] of Object.entries(copyButtons) as Array<
+      [keyof typeof copyButtons, HTMLButtonElement]
+    >) {
+      button.addEventListener("click", async () => {
+        const value = outputs[key].textContent ?? "";
+        if (button.disabled || value === "" || value === "—") return;
+        clearFeedback();
+        try {
+          if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+          await navigator.clipboard.writeText(value);
+          root.dispatchEvent(
+            new CustomEvent("appkitx:result-copy", { bubbles: true }),
+          );
+          showFeedback(copySuccess);
+        } catch {
+          showFeedback(copyError);
+        }
+      });
+    }
+
+    render(false);
+  }
+</script>

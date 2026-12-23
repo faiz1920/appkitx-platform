@@ -127,10 +127,10 @@ test("the generated header matches the fresh build inventory", async ({
   expect(policy!.split("script-src")).toHaveLength(2);
   /*
    * The shared ToolLayout script is bundled externally; the build now emits
-   * seven unique executable inline bodies instead of nine. The header must
-   * still match the inventory exactly.
+   * twelve unique executable inline bodies, including the three color tools.
+   * The header must still match the inventory exactly.
    */
-  expect(expectedHashes).toHaveLength(7);
+  expect(expectedHashes).toHaveLength(12);
   expect(parseCspHashes(policy!).sort()).toEqual(expectedHashes);
   expect(policy).toContain("default-src 'none'");
   expect(policy).toContain("https://static.cloudflareinsights.com");
