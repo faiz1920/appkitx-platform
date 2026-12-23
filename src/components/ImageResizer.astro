@@ -1,0 +1,853 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import downloadIcon from "lucide-static/icons/download.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import ToggleSwitch from "./ToggleSwitch.astro";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+import { interpolate } from "../i18n/interpolate";
+import {
+  IMAGE_OUTPUT_FORMATS,
+  IMAGE_QUALITY_DEFAULT,
+  IMAGE_QUALITY_MAX,
+  IMAGE_QUALITY_MIN,
+  IMAGE_QUALITY_STEP,
+} from "../lib/image-tools";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const imageTools = t.imageTools;
+const tool = t.tools.imageResizer;
+const localeMeta = getLocale(locale);
+
+const scriptStrings = {
+  calculator: t.calculator,
+  imageTools,
+  tool,
+  intlLocale: localeMeta.intlLocale,
+};
+---
+
+<div data-image-resizer data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-image-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <div>
+        <label for="resizer-file" class="text-label text-text-primary">
+          {imageTools.fileLabel}
+        </label>
+        <input
+          id="resizer-file"
+          name="file"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          class="focus-ring mt-2 block min-h-11 w-full cursor-pointer rounded-md border border-border-control bg-surface p-1 text-small text-text-secondary file:mr-3 file:min-h-9 file:cursor-pointer file:rounded-sm file:border-0 file:bg-surface-muted file:px-3 file:text-label file:text-text-primary"
+          aria-describedby="resizer-file-hint resizer-file-error"
+          data-file
+        />
+        <p id="resizer-file-hint" class="mt-1 text-caption text-text-muted">
+          {imageTools.fileHint}
+        </p>
+        <p
+          id="resizer-file-error"
+          class="field-error mt-1"
+          role="alert"
+          hidden
+          data-error-file
+        >
+          <span aria-hidden="true" set:html={alertIcon} />
+          <span data-error-file-text></span>
+        </p>
+      </div>
+
+      <fieldset class="mt-5 min-w-0">
+        <legend class="text-label text-text-primary">
+          {tool.dimensionsHeading}
+        </legend>
+        <div class="mt-3 grid grid-cols-2 gap-4">
+          <div>
+            <label for="resizer-width" class="text-label text-text-primary">
+              {tool.widthLabel}
+            </label>
+            <input
+              id="resizer-width"
+              name="width"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              class="input mt-2 font-mono tabular-nums"
+              aria-describedby="resizer-error-width resizer-error-dimensions"
+              disabled
+              data-width
+            />
+            <p
+              id="resizer-error-width"
+              class="field-error mt-1"
+              hidden
+              data-error-width
+            >
+              <span aria-hidden="true" set:html={alertIcon} />
+              <span data-error-text-width></span>
+            </p>
+          </div>
+          <div>
+            <label for="resizer-height" class="text-label text-text-primary">
+              {tool.heightLabel}
+            </label>
+            <input
+              id="resizer-height"
+              name="height"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              class="input mt-2 font-mono tabular-nums"
+              aria-describedby="resizer-error-height resizer-error-dimensions"
+              disabled
+              data-height
+            />
+            <p
+              id="resizer-error-height"
+              class="field-error mt-1"
+              hidden
+              data-error-height
+            >
+              <span aria-hidden="true" set:html={alertIcon} />
+              <span data-error-text-height></span>
+            </p>
+          </div>
+        </div>
+        <p
+          id="resizer-error-dimensions"
+          class="field-error mt-2"
+          role="alert"
+          hidden
+          data-error-dimensions
+        >
+          <span aria-hidden="true" set:html={alertIcon} />
+          <span data-error-text-dimensions></span>
+        </p>
+        <div class="mt-4">
+          <ToggleSwitch
+            name="resizer-lock-aspect"
+            label={tool.lockLabel}
+            hint={tool.lockHint}
+            checked={true}
+          />
+        </div>
+      </fieldset>
+
+      <div class="mt-5">
+        <fieldset class="min-w-0">
+          <legend class="text-label text-text-primary">
+            {imageTools.formatLabel}
+          </legend>
+          <div
+            class="segmented segmented--large segmented--wrap mt-2"
+            data-format-options
+          >
+            <label data-format-option="original">
+              <input
+                type="radio"
+                name="format"
+                value="original"
+                class="sr-only"
+                checked
+              />
+              {imageTools.originalHeading}
+            </label>
+            {IMAGE_OUTPUT_FORMATS.map((format) => (
+              <label data-format-option={format}>
+                <input
+                  type="radio"
+                  name="format"
+                  value={format}
+                  class="sr-only"
+                />
+                {imageTools.types[format]}
+              </label>
+            ))}
+          </div>
+          <p id="resizer-format-hint" class="mt-1 text-caption text-text-muted">
+            {imageTools.formatHint}
+          </p>
+        </fieldset>
+      </div>
+
+      <div class="mt-5">
+        <div class="flex items-baseline justify-between gap-3">
+          <label for="resizer-quality" class="text-label text-text-primary">
+            {imageTools.qualityLabel}
+          </label>
+          <output
+            for="resizer-quality"
+            class="font-mono text-small text-text-secondary"
+            data-quality-value
+          >
+            {interpolate(imageTools.qualityValue, {
+              value: IMAGE_QUALITY_DEFAULT,
+            })}
+          </output>
+        </div>
+        <input
+          id="resizer-quality"
+          name="quality"
+          type="range"
+          min={IMAGE_QUALITY_MIN}
+          max={IMAGE_QUALITY_MAX}
+          step={IMAGE_QUALITY_STEP}
+          value={IMAGE_QUALITY_DEFAULT}
+          class="focus-ring mt-2 block h-11 w-full cursor-pointer accent-accent disabled:cursor-not-allowed"
+          aria-describedby="resizer-quality-hint resizer-quality-note"
+          disabled
+          data-quality
+        />
+        <p id="resizer-quality-hint" class="mt-1 text-caption text-text-muted">
+          {imageTools.qualityHint}
+        </p>
+        <p
+          id="resizer-quality-note"
+          class="mt-1 text-caption text-text-secondary"
+          hidden
+          data-quality-note
+        >
+          {imageTools.qualityNotUsed}
+        </p>
+      </div>
+
+      <div class="mt-5">
+        <button type="button" class="btn btn-secondary w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <section
+    class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+    data-preview-section
+    hidden
+  >
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-card-padding)">
+      <h2 class="text-label text-text-primary">
+        {imageTools.originalPreviewLabel}
+      </h2>
+      <div class="mt-2 flex min-h-48 items-center justify-center rounded-md bg-surface-subtle p-2">
+        <canvas
+          class="block max-h-64 w-auto max-w-full rounded-sm"
+          role="img"
+          data-original-canvas
+        ></canvas>
+      </div>
+      <p
+        class="mt-2 break-all text-caption text-text-secondary"
+        data-file-summary
+      ></p>
+    </div>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-card-padding)">
+      <h2 class="text-label text-text-primary">{tool.resultPreviewLabel}</h2>
+      <div class="mt-2 flex min-h-48 items-center justify-center rounded-md bg-surface-subtle p-2">
+        <canvas
+          class="block max-h-64 w-auto max-w-full rounded-sm"
+          role="img"
+          data-result-canvas
+          hidden
+        ></canvas>
+        <p class="text-small text-text-muted" data-result-preview-empty>
+          {t.calculator.resultsPlaceholder}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div
+    class="mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase">
+      {tool.resultHeading}
+    </p>
+    <p
+      class="mt-2 font-mono text-mono-result tabular-nums text-text-disabled"
+      data-output-size
+    >
+      —
+    </p>
+    <p
+      class="mt-1 font-mono text-small text-text-primary"
+      data-output-dimensions
+      hidden
+    ></p>
+    <p class="mt-1 text-caption text-text-secondary" data-output-change>
+      {tool.emptyCaption}
+    </p>
+    <p
+      class="mt-1 break-all font-mono text-caption text-text-primary"
+      data-output-name
+      hidden
+    ></p>
+
+    <p
+      class="mt-2 text-caption text-text-secondary"
+      role="status"
+      data-status
+    ></p>
+
+    <div class="mt-4">
+      <button
+        type="button"
+        class="btn btn-primary w-full sm:w-auto"
+        disabled
+        data-download
+      >
+        <span
+          class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+          aria-hidden="true"
+          set:html={downloadIcon}
+        />
+        {imageTools.download}
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-4 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{imageTools.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">
+        {imageTools.privacyBody}
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { interpolate } from "../i18n/interpolate";
+  import type {
+    CalculatorStrings,
+    ImageResizerToolStrings,
+    ImageToolsCommonStrings,
+  } from "../i18n/dictionary";
+  import {
+    decodeImage,
+    drawPreview,
+    encodeCanvas,
+    renderToCanvas,
+    triggerDownload,
+  } from "../lib/image-browser";
+  import {
+    IMAGE_OUTPUT_FORMATS,
+    effectiveQuality,
+    fitWithin,
+    formatBytes,
+    formatDimensions,
+    imageFormatFromMime,
+    isWithinPixelLimit,
+    linkedDimension,
+    outputFilename,
+    parseDimensionInput,
+    sizeChange,
+    validateImageFile,
+    type DimensionIssue,
+    type ImageOutputFormat,
+  } from "../lib/image-tools";
+
+  const root = document.querySelector<HTMLElement>("[data-image-resizer]");
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      imageTools: ImageToolsCommonStrings;
+      tool: ImageResizerToolStrings;
+      intlLocale: string;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Image resizer: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-image-form]");
+    const fileInput = requireEl<HTMLInputElement>("[data-file]");
+    const fileError = requireEl<HTMLElement>("[data-error-file]");
+    const fileErrorText = requireEl<HTMLElement>("[data-error-file-text]");
+    const widthInput = requireEl<HTMLInputElement>("[data-width]");
+    const heightInput = requireEl<HTMLInputElement>("[data-height]");
+    const widthError = requireEl<HTMLElement>("[data-error-width]");
+    const widthErrorText = requireEl<HTMLElement>("[data-error-text-width]");
+    const heightError = requireEl<HTMLElement>("[data-error-height]");
+    const heightErrorText = requireEl<HTMLElement>("[data-error-text-height]");
+    const dimensionsError = requireEl<HTMLElement>("[data-error-dimensions]");
+    const dimensionsErrorText = requireEl<HTMLElement>(
+      "[data-error-text-dimensions]",
+    );
+    const lockInput = requireEl<HTMLInputElement>("#resizer-lock-aspect");
+    const formatOptionGroup = requireEl<HTMLElement>("[data-format-options]");
+    const formatInputs = Array.from(
+      formatOptionGroup.querySelectorAll<HTMLInputElement>(
+        'input[name="format"]',
+      ),
+    );
+    const qualityInput = requireEl<HTMLInputElement>("[data-quality]");
+    const qualityValue = requireEl<HTMLElement>("[data-quality-value]");
+    const qualityNote = requireEl<HTMLElement>("[data-quality-note]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+    const previewSection = requireEl<HTMLElement>("[data-preview-section]");
+    const originalCanvas = requireEl<HTMLCanvasElement>(
+      "[data-original-canvas]",
+    );
+    const resultCanvas = requireEl<HTMLCanvasElement>("[data-result-canvas]");
+    const resultPreviewEmpty = requireEl<HTMLElement>(
+      "[data-result-preview-empty]",
+    );
+    const fileSummary = requireEl<HTMLElement>("[data-file-summary]");
+    const outputSize = requireEl<HTMLElement>("[data-output-size]");
+    const outputDimensions = requireEl<HTMLElement>("[data-output-dimensions]");
+    const outputChange = requireEl<HTMLElement>("[data-output-change]");
+    const outputName = requireEl<HTMLElement>("[data-output-name]");
+    const statusEl = requireEl<HTMLElement>("[data-status]");
+    const downloadButton = requireEl<HTMLButtonElement>("[data-download]");
+
+    const { imageTools, tool, intlLocale } = i18n;
+    let sourceBitmap: ImageBitmap | null = null;
+    let originalFile: File | null = null;
+    let originalWidth = 0;
+    let originalHeight = 0;
+    let outputBlob: Blob | null = null;
+    let outputNameText = "";
+    let operationToken = 0;
+    let renderTimer: number | undefined;
+
+    const isOutputFormat = (value: string): value is ImageOutputFormat =>
+      (IMAGE_OUTPUT_FORMATS as readonly string[]).includes(value);
+
+    const clearFileError = (): void => {
+      fileError.hidden = true;
+      fileErrorText.textContent = "";
+      fileInput.removeAttribute("aria-invalid");
+    };
+
+    const showFileError = (message: string): void => {
+      fileError.hidden = false;
+      fileErrorText.textContent = message;
+      fileInput.setAttribute("aria-invalid", "true");
+    };
+
+    const clearFieldError = (
+      error: HTMLElement,
+      text: HTMLElement,
+      input?: HTMLInputElement,
+    ): void => {
+      error.hidden = true;
+      text.textContent = "";
+      input?.removeAttribute("aria-invalid");
+    };
+
+    const showFieldError = (
+      error: HTMLElement,
+      text: HTMLElement,
+      input: HTMLInputElement | undefined,
+      message: string,
+    ): void => {
+      error.hidden = false;
+      text.textContent = message;
+      input?.setAttribute("aria-invalid", "true");
+    };
+
+    const clearDimensionErrors = (): void => {
+      clearFieldError(widthError, widthErrorText, widthInput);
+      clearFieldError(heightError, heightErrorText, heightInput);
+      dimensionsError.hidden = true;
+      dimensionsErrorText.textContent = "";
+    };
+
+    const updateQualityLabel = (): void => {
+      qualityValue.textContent = interpolate(imageTools.qualityValue, {
+        value: Number(qualityInput.value).toLocaleString(intlLocale),
+      });
+    };
+
+    const selectedFormatValue = (): string =>
+      formatInputs.find((input) => input.checked)?.value ?? "original";
+
+    const resolvedFormat = (): ImageOutputFormat | null => {
+      const selected = selectedFormatValue();
+      if (selected === "original") {
+        return originalFile ? imageFormatFromMime(originalFile.type) : null;
+      }
+      return isOutputFormat(selected) ? selected : null;
+    };
+
+    const updateQualityAvailability = (): void => {
+      const format = resolvedFormat();
+      const formatIsKnown = format !== null;
+      const isPng = format === "png";
+      qualityInput.disabled = !formatIsKnown || isPng;
+      qualityNote.hidden = !isPng;
+    };
+
+    const clearResult = (): void => {
+      outputBlob = null;
+      outputNameText = "";
+      outputSize.textContent = "—";
+      outputSize.classList.replace("text-text-primary", "text-text-disabled");
+      outputDimensions.hidden = true;
+      outputDimensions.textContent = "";
+      outputChange.textContent = tool.emptyCaption;
+      outputName.hidden = true;
+      outputName.textContent = "";
+      downloadButton.disabled = true;
+      resultCanvas.hidden = true;
+      resultPreviewEmpty.hidden = false;
+      statusEl.textContent = "";
+    };
+
+    const discardImage = (): void => {
+      operationToken += 1;
+      window.clearTimeout(renderTimer);
+      if (sourceBitmap) {
+        sourceBitmap.close();
+        sourceBitmap = null;
+      }
+      originalFile = null;
+      originalWidth = 0;
+      originalHeight = 0;
+      widthInput.disabled = true;
+      heightInput.disabled = true;
+      widthInput.value = "";
+      heightInput.value = "";
+      clearDimensionErrors();
+      updateQualityAvailability();
+      clearResult();
+    };
+
+    const fieldMessage = (
+      issue: DimensionIssue,
+      errors: { required: string; invalid: string; range: string },
+    ): string =>
+      issue === "empty"
+        ? errors.required
+        : issue === "invalid"
+          ? errors.invalid
+          : errors.range;
+
+    const readDimensions = (): { width: number; height: number } | null => {
+      clearDimensionErrors();
+      const widthParsed = parseDimensionInput(widthInput.value);
+      const heightParsed = parseDimensionInput(heightInput.value);
+      if (!widthParsed.ok) {
+        showFieldError(
+          widthError,
+          widthErrorText,
+          widthInput,
+          fieldMessage(widthParsed.issue, {
+            required: tool.errors.widthRequired,
+            invalid: tool.errors.widthInvalid,
+            range: tool.errors.widthRange,
+          }),
+        );
+      }
+      if (!heightParsed.ok) {
+        showFieldError(
+          heightError,
+          heightErrorText,
+          heightInput,
+          fieldMessage(heightParsed.issue, {
+            required: tool.errors.heightRequired,
+            invalid: tool.errors.heightInvalid,
+            range: tool.errors.heightRange,
+          }),
+        );
+      }
+      if (!widthParsed.ok || !heightParsed.ok) {
+        clearResult();
+        return null;
+      }
+      if (!isWithinPixelLimit(widthParsed.value, heightParsed.value)) {
+        showFieldError(
+          dimensionsError,
+          dimensionsErrorText,
+          undefined,
+          tool.errors.tooManyPixels,
+        );
+        clearResult();
+        return null;
+      }
+      return { width: widthParsed.value, height: heightParsed.value };
+    };
+
+    const syncLockedDimension = (changed: "width" | "height"): void => {
+      if (!lockInput.checked || originalWidth <= 0 || originalHeight <= 0) {
+        return;
+      }
+      const sourceInput = changed === "width" ? widthInput : heightInput;
+      const targetInput = changed === "width" ? heightInput : widthInput;
+      const parsed = parseDimensionInput(sourceInput.value);
+      if (!parsed.ok) return;
+      targetInput.value = String(
+        linkedDimension(originalWidth, originalHeight, changed, parsed.value),
+      );
+      if (changed === "width") {
+        clearFieldError(heightError, heightErrorText, heightInput);
+      } else {
+        clearFieldError(widthError, widthErrorText, widthInput);
+      }
+    };
+
+    const scheduleRender = (): void => {
+      window.clearTimeout(renderTimer);
+      renderTimer = window.setTimeout(() => {
+        void renderResized(true);
+      }, 120);
+    };
+
+    const renderResized = async (dispatch: boolean): Promise<void> => {
+      if (!sourceBitmap || !originalFile) return;
+      const dimensions = readDimensions();
+      if (!dimensions) return;
+      const format = resolvedFormat();
+      if (!format) return;
+
+      const token = ++operationToken;
+      const quality = Number(qualityInput.value);
+      statusEl.textContent = imageTools.processing;
+      downloadButton.disabled = true;
+
+      try {
+        const canvas = renderToCanvas(
+          sourceBitmap,
+          dimensions.width,
+          dimensions.height,
+          format === "jpeg",
+        );
+        const blob = await encodeCanvas(
+          canvas,
+          format,
+          effectiveQuality(format, quality),
+        );
+        if (token !== operationToken || !sourceBitmap || !originalFile) return;
+
+        outputBlob = blob;
+        outputNameText = outputFilename(
+          originalFile.name,
+          `-${dimensions.width}x${dimensions.height}`,
+          format,
+        );
+
+        const preview = fitWithin(
+          dimensions.width,
+          dimensions.height,
+          480,
+          280,
+        );
+        drawPreview(resultCanvas, canvas, preview.width, preview.height);
+        resultCanvas.hidden = false;
+        resultPreviewEmpty.hidden = true;
+        resultCanvas.setAttribute(
+          "aria-label",
+          `${tool.resultPreviewLabel}: ${formatDimensions(
+            dimensions.width,
+            dimensions.height,
+            intlLocale,
+          )}`,
+        );
+
+        outputSize.textContent = formatBytes(blob.size, intlLocale);
+        outputSize.classList.replace("text-text-disabled", "text-text-primary");
+        outputDimensions.textContent = formatDimensions(
+          dimensions.width,
+          dimensions.height,
+          intlLocale,
+        );
+        outputDimensions.hidden = false;
+
+        const change = sizeChange(originalFile.size, blob.size);
+        outputChange.textContent =
+          change.direction === "smaller"
+            ? interpolate(imageTools.sizeSmaller, {
+                percent: change.percent.toLocaleString(intlLocale),
+              })
+            : change.direction === "larger"
+              ? interpolate(imageTools.sizeLarger, {
+                  percent: change.percent.toLocaleString(intlLocale),
+                })
+              : imageTools.sizeSame;
+        outputName.textContent = outputNameText;
+        outputName.hidden = false;
+        downloadButton.disabled = false;
+        statusEl.textContent = "";
+
+        if (dispatch) {
+          root.dispatchEvent(
+            new CustomEvent("appkitx:tool-complete", {
+              bubbles: true,
+              detail: { kind: "live" },
+            }),
+          );
+        }
+      } catch {
+        if (token !== operationToken) return;
+        clearResult();
+        showFileError(imageTools.encodeError);
+      }
+    };
+
+    const handleDimensionInput = (changed: "width" | "height"): void => {
+      clearFileError();
+      syncLockedDimension(changed);
+      const dimensions = readDimensions();
+      if (!sourceBitmap || !dimensions) return;
+      scheduleRender();
+    };
+
+    const handleFile = async (file: File | null): Promise<void> => {
+      discardImage();
+      clearFileError();
+      previewSection.hidden = true;
+      fileSummary.textContent = "";
+
+      if (file === null) return;
+
+      const issue = validateImageFile(file);
+      if (issue !== null) {
+        showFileError(
+          issue === "type"
+            ? imageTools.fileType
+            : issue === "tooLarge"
+              ? imageTools.fileTooLarge
+              : imageTools.fileRequired,
+        );
+        return;
+      }
+
+      const token = ++operationToken;
+      statusEl.textContent = imageTools.processing;
+      try {
+        const bitmap = await decodeImage(file);
+        if (token !== operationToken) {
+          bitmap.close();
+          return;
+        }
+        if (!isWithinPixelLimit(bitmap.width, bitmap.height)) {
+          bitmap.close();
+          showFileError(imageTools.imageTooLarge);
+          statusEl.textContent = "";
+          return;
+        }
+
+        sourceBitmap = bitmap;
+        originalFile = file;
+        originalWidth = bitmap.width;
+        originalHeight = bitmap.height;
+        widthInput.value = String(bitmap.width);
+        heightInput.value = String(bitmap.height);
+        widthInput.disabled = false;
+        heightInput.disabled = false;
+        fileSummary.textContent = interpolate(imageTools.fileSummary, {
+          name: file.name,
+          width: bitmap.width.toLocaleString(intlLocale),
+          height: bitmap.height.toLocaleString(intlLocale),
+          size: formatBytes(file.size, intlLocale),
+        });
+
+        const preview = fitWithin(bitmap.width, bitmap.height, 480, 280);
+        drawPreview(originalCanvas, bitmap, preview.width, preview.height);
+        originalCanvas.setAttribute(
+          "aria-label",
+          `${imageTools.originalPreviewLabel}: ${formatDimensions(
+            bitmap.width,
+            bitmap.height,
+            intlLocale,
+          )}`,
+        );
+        previewSection.hidden = false;
+        updateQualityAvailability();
+        statusEl.textContent = "";
+        await renderResized(true);
+      } catch {
+        if (token !== operationToken) return;
+        showFileError(imageTools.decodeError);
+        statusEl.textContent = "";
+      }
+    };
+
+    fileInput.addEventListener("change", () => {
+      void handleFile(fileInput.files?.[0] ?? null);
+    });
+
+    widthInput.addEventListener("input", () => {
+      handleDimensionInput("width");
+    });
+
+    heightInput.addEventListener("input", () => {
+      handleDimensionInput("height");
+    });
+
+    lockInput.addEventListener("change", () => {
+      if (lockInput.checked && originalFile) {
+        if (parseDimensionInput(widthInput.value).ok) {
+          syncLockedDimension("width");
+        } else if (parseDimensionInput(heightInput.value).ok) {
+          syncLockedDimension("height");
+        }
+      }
+      clearFileError();
+      if (sourceBitmap && readDimensions()) scheduleRender();
+    });
+
+    for (const formatInput of formatInputs) {
+      formatInput.addEventListener("change", () => {
+        updateQualityAvailability();
+        clearFileError();
+        if (sourceBitmap) void renderResized(true);
+      });
+    }
+
+    qualityInput.addEventListener("input", () => {
+      updateQualityLabel();
+      clearFileError();
+      if (sourceBitmap) scheduleRender();
+    });
+
+    qualityInput.addEventListener("change", () => {
+      updateQualityLabel();
+      clearFileError();
+      window.clearTimeout(renderTimer);
+      if (sourceBitmap) void renderResized(true);
+    });
+
+    resetButton.addEventListener("click", () => {
+      discardImage();
+      form.reset();
+      clearFileError();
+      updateQualityLabel();
+      updateQualityAvailability();
+      previewSection.hidden = true;
+      fileSummary.textContent = "";
+      fileInput.focus();
+    });
+
+    downloadButton.addEventListener("click", () => {
+      if (!outputBlob || outputNameText === "") return;
+      triggerDownload(outputBlob, outputNameText);
+    });
+
+    updateQualityLabel();
+    updateQualityAvailability();
+    clearResult();
+  }
+</script>

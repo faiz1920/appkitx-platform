@@ -63,6 +63,9 @@ const REPRESENTATIVE_ROUTES = [
   { path: "/color-converter/", lang: "en" },
   { path: "/color-blindness-simulator/", lang: "en" },
   { path: "/color-accessibility/", lang: "en" },
+  { path: "/image-compressor/", lang: "en" },
+  { path: "/es/image-resizer/", lang: "es" },
+  { path: "/image-tools/", lang: "en" },
   { path: "/this-page-does-not-exist/", lang: "en", notFound: true },
 ] as const;
 
@@ -159,7 +162,7 @@ test("visible links, buttons, and form controls have accessible names", async ({
   page,
 }) => {
   /* Representative routes with per-control assertions exceed 30s on Firefox. */
-  test.setTimeout(120_000);
+  test.setTimeout(300_000);
 
   for (const route of REPRESENTATIVE_ROUTES) {
     await page.goto(route.path);

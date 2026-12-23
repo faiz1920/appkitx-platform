@@ -32,6 +32,7 @@ export const CATEGORY_SLUGS: Record<ToolCategory, string> = {
   "Date & time": "date-time",
   "Text tools": "text-tools",
   "Color & Accessibility": "color-accessibility",
+  "Image tools": "image-tools",
 };
 
 /**

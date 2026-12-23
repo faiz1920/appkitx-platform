@@ -1,0 +1,600 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import downloadIcon from "lucide-static/icons/download.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+import { interpolate } from "../i18n/interpolate";
+import {
+  IMAGE_COMPRESSOR_DEFAULT_FORMAT,
+  IMAGE_OUTPUT_FORMATS,
+  IMAGE_QUALITY_DEFAULT,
+  IMAGE_QUALITY_MAX,
+  IMAGE_QUALITY_MIN,
+  IMAGE_QUALITY_STEP,
+} from "../lib/image-tools";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const imageTools = t.imageTools;
+const tool = t.tools.imageCompressor;
+const localeMeta = getLocale(locale);
+
+const scriptStrings = {
+  calculator: t.calculator,
+  imageTools,
+  tool,
+  intlLocale: localeMeta.intlLocale,
+};
+---
+
+<div data-image-compressor data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-image-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <div>
+        <label for="compressor-file" class="text-label text-text-primary">
+          {imageTools.fileLabel}
+        </label>
+        <input
+          id="compressor-file"
+          name="file"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          class="focus-ring mt-2 block min-h-11 w-full cursor-pointer rounded-md border border-border-control bg-surface p-1 text-small text-text-secondary file:mr-3 file:min-h-9 file:cursor-pointer file:rounded-sm file:border-0 file:bg-surface-muted file:px-3 file:text-label file:text-text-primary"
+          aria-describedby="compressor-file-hint compressor-file-error"
+          data-file
+        />
+        <p id="compressor-file-hint" class="mt-1 text-caption text-text-muted">
+          {imageTools.fileHint}
+        </p>
+        <p
+          id="compressor-file-error"
+          class="field-error mt-1"
+          role="alert"
+          hidden
+          data-error-file
+        >
+          <span aria-hidden="true" set:html={alertIcon} />
+          <span data-error-file-text></span>
+        </p>
+      </div>
+
+      <div class="mt-5">
+        <fieldset class="min-w-0">
+          <legend class="text-label text-text-primary">
+            {imageTools.formatLabel}
+          </legend>
+          <div
+            class="segmented segmented--large segmented--wrap mt-2"
+            data-format-options
+          >
+            {IMAGE_OUTPUT_FORMATS.map((format) => (
+              <label data-format-option={format}>
+                <input
+                  type="radio"
+                  name="format"
+                  value={format}
+                  class="sr-only"
+                  checked={format === IMAGE_COMPRESSOR_DEFAULT_FORMAT}
+                />
+                {imageTools.types[format]}
+              </label>
+            ))}
+          </div>
+          <p
+            id="compressor-format-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {imageTools.formatHint}
+          </p>
+        </fieldset>
+      </div>
+
+      <div class="mt-5">
+        <div class="flex items-baseline justify-between gap-3">
+          <label for="compressor-quality" class="text-label text-text-primary">
+            {imageTools.qualityLabel}
+          </label>
+          <output
+            for="compressor-quality"
+            class="font-mono text-small text-text-secondary"
+            data-quality-value
+          >
+            {interpolate(imageTools.qualityValue, {
+              value: IMAGE_QUALITY_DEFAULT,
+            })}
+          </output>
+        </div>
+        <input
+          id="compressor-quality"
+          name="quality"
+          type="range"
+          min={IMAGE_QUALITY_MIN}
+          max={IMAGE_QUALITY_MAX}
+          step={IMAGE_QUALITY_STEP}
+          value={IMAGE_QUALITY_DEFAULT}
+          class="focus-ring mt-2 block h-11 w-full cursor-pointer accent-accent disabled:cursor-not-allowed"
+          aria-describedby="compressor-quality-hint compressor-quality-note"
+          data-quality
+        />
+        <p
+          id="compressor-quality-hint"
+          class="mt-1 text-caption text-text-muted"
+        >
+          {imageTools.qualityHint}
+        </p>
+        <p
+          id="compressor-quality-note"
+          class="mt-1 text-caption text-text-secondary"
+          hidden
+          data-quality-note
+        >
+          {imageTools.qualityNotUsed}
+        </p>
+      </div>
+
+      <div class="mt-5">
+        <button type="button" class="btn btn-secondary w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <section
+    class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+    data-preview-section
+    hidden
+  >
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-card-padding)">
+      <h2 class="text-label text-text-primary">
+        {imageTools.originalPreviewLabel}
+      </h2>
+      <div class="mt-2 flex min-h-48 items-center justify-center rounded-md bg-surface-subtle p-2">
+        <canvas
+          class="block max-h-64 w-auto max-w-full rounded-sm"
+          role="img"
+          data-original-canvas
+        ></canvas>
+      </div>
+      <p
+        class="mt-2 break-all text-caption text-text-secondary"
+        data-file-summary
+      ></p>
+    </div>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-card-padding)">
+      <h2 class="text-label text-text-primary">{tool.resultPreviewLabel}</h2>
+      <div class="mt-2 flex min-h-48 items-center justify-center rounded-md bg-surface-subtle p-2">
+        <canvas
+          class="block max-h-64 w-auto max-w-full rounded-sm"
+          role="img"
+          data-result-canvas
+          hidden
+        ></canvas>
+        <p class="text-small text-text-muted" data-result-preview-empty>
+          {t.calculator.resultsPlaceholder}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div
+    class="mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase">
+      {tool.resultHeading}
+    </p>
+    <p
+      class="mt-2 font-mono text-mono-result tabular-nums text-text-disabled"
+      data-output-size
+    >
+      —
+    </p>
+    <p class="mt-1 text-caption text-text-secondary" data-output-change>
+      {tool.emptyCaption}
+    </p>
+    <p
+      class="mt-1 break-all font-mono text-caption text-text-primary"
+      data-output-name
+      hidden
+    ></p>
+
+    <div
+      class="mt-3 flex items-start gap-2 rounded-md bg-warning-subtle p-3 text-small text-warning"
+      hidden
+      data-larger-warning
+    >
+      <span
+        class="mt-0.5 h-4 w-4 shrink-0 [&_svg]:h-4 [&_svg]:w-4"
+        aria-hidden="true"
+        set:html={alertIcon}
+      />
+      <p>{tool.largerWarning}</p>
+    </div>
+
+    <p
+      class="mt-2 text-caption text-text-secondary"
+      role="status"
+      data-status
+    ></p>
+
+    <div class="mt-4">
+      <button
+        type="button"
+        class="btn btn-primary w-full sm:w-auto"
+        disabled
+        data-download
+      >
+        <span
+          class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+          aria-hidden="true"
+          set:html={downloadIcon}
+        />
+        {imageTools.download}
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-4 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{imageTools.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">
+        {imageTools.privacyBody}
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { interpolate } from "../i18n/interpolate";
+  import type {
+    CalculatorStrings,
+    ImageCompressorToolStrings,
+    ImageToolsCommonStrings,
+  } from "../i18n/dictionary";
+  import {
+    decodeImage,
+    drawPreview,
+    encodeCanvas,
+    renderToCanvas,
+    triggerDownload,
+  } from "../lib/image-browser";
+  import {
+    IMAGE_COMPRESSOR_DEFAULT_FORMAT,
+    IMAGE_OUTPUT_FORMATS,
+    effectiveQuality,
+    fitWithin,
+    formatBytes,
+    formatDimensions,
+    isWithinPixelLimit,
+    outputFilename,
+    sizeChange,
+    validateImageFile,
+    type ImageOutputFormat,
+  } from "../lib/image-tools";
+
+  const root = document.querySelector<HTMLElement>("[data-image-compressor]");
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      imageTools: ImageToolsCommonStrings;
+      tool: ImageCompressorToolStrings;
+      intlLocale: string;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Image compressor: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-image-form]");
+    const fileInput = requireEl<HTMLInputElement>("[data-file]");
+    const fileError = requireEl<HTMLElement>("[data-error-file]");
+    const fileErrorText = requireEl<HTMLElement>("[data-error-file-text]");
+    const formatOptionGroup = requireEl<HTMLElement>("[data-format-options]");
+    const formatInputs = Array.from(
+      formatOptionGroup.querySelectorAll<HTMLInputElement>(
+        'input[name="format"]',
+      ),
+    );
+    const qualityInput = requireEl<HTMLInputElement>("[data-quality]");
+    const qualityValue = requireEl<HTMLElement>("[data-quality-value]");
+    const qualityNote = requireEl<HTMLElement>("[data-quality-note]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+    const previewSection = requireEl<HTMLElement>("[data-preview-section]");
+    const originalCanvas = requireEl<HTMLCanvasElement>(
+      "[data-original-canvas]",
+    );
+    const resultCanvas = requireEl<HTMLCanvasElement>("[data-result-canvas]");
+    const resultPreviewEmpty = requireEl<HTMLElement>(
+      "[data-result-preview-empty]",
+    );
+    const fileSummary = requireEl<HTMLElement>("[data-file-summary]");
+    const outputSize = requireEl<HTMLElement>("[data-output-size]");
+    const outputChange = requireEl<HTMLElement>("[data-output-change]");
+    const outputName = requireEl<HTMLElement>("[data-output-name]");
+    const largerWarning = requireEl<HTMLElement>("[data-larger-warning]");
+    const statusEl = requireEl<HTMLElement>("[data-status]");
+    const downloadButton = requireEl<HTMLButtonElement>("[data-download]");
+
+    const { imageTools, tool, intlLocale } = i18n;
+    let sourceBitmap: ImageBitmap | null = null;
+    let originalFile: File | null = null;
+    let outputBlob: Blob | null = null;
+    let outputNameText = "";
+    let operationToken = 0;
+    let qualityTimer: number | undefined;
+
+    const isOutputFormat = (value: string): value is ImageOutputFormat =>
+      (IMAGE_OUTPUT_FORMATS as readonly string[]).includes(value);
+
+    const selectedFormat = (): ImageOutputFormat => {
+      const checked = formatInputs.find((input) => input.checked)?.value;
+      return checked && isOutputFormat(checked)
+        ? checked
+        : IMAGE_COMPRESSOR_DEFAULT_FORMAT;
+    };
+
+    const clearFileError = (): void => {
+      fileError.hidden = true;
+      fileErrorText.textContent = "";
+      fileInput.removeAttribute("aria-invalid");
+    };
+
+    const showFileError = (message: string): void => {
+      fileError.hidden = false;
+      fileErrorText.textContent = message;
+      fileInput.setAttribute("aria-invalid", "true");
+    };
+
+    const updateQualityLabel = (): void => {
+      qualityValue.textContent = interpolate(imageTools.qualityValue, {
+        value: Number(qualityInput.value).toLocaleString(intlLocale),
+      });
+    };
+
+    const updateQualityAvailability = (): void => {
+      const isPng = selectedFormat() === "png";
+      qualityInput.disabled = isPng;
+      qualityNote.hidden = !isPng;
+    };
+
+    const clearResult = (): void => {
+      outputBlob = null;
+      outputNameText = "";
+      outputSize.textContent = "—";
+      outputSize.classList.replace("text-text-primary", "text-text-disabled");
+      outputChange.textContent = tool.emptyCaption;
+      outputName.hidden = true;
+      outputName.textContent = "";
+      largerWarning.hidden = true;
+      downloadButton.disabled = true;
+      resultCanvas.hidden = true;
+      resultPreviewEmpty.hidden = false;
+      statusEl.textContent = "";
+    };
+
+    const discardImage = (): void => {
+      operationToken += 1;
+      window.clearTimeout(qualityTimer);
+      if (sourceBitmap) {
+        sourceBitmap.close();
+        sourceBitmap = null;
+      }
+      originalFile = null;
+      clearResult();
+    };
+
+    const renderCompressed = async (dispatch: boolean): Promise<void> => {
+      if (!sourceBitmap || !originalFile) return;
+      const formatValue = selectedFormat();
+
+      const token = ++operationToken;
+      const quality = Number(qualityInput.value);
+      statusEl.textContent = imageTools.processing;
+      downloadButton.disabled = true;
+      largerWarning.hidden = true;
+
+      try {
+        const canvas = renderToCanvas(
+          sourceBitmap,
+          sourceBitmap.width,
+          sourceBitmap.height,
+          formatValue === "jpeg",
+        );
+        const blob = await encodeCanvas(
+          canvas,
+          formatValue,
+          effectiveQuality(formatValue, quality),
+        );
+        if (token !== operationToken || !sourceBitmap || !originalFile) return;
+
+        outputBlob = blob;
+        outputNameText = outputFilename(
+          originalFile.name,
+          "-compressed",
+          formatValue,
+        );
+
+        const preview = fitWithin(
+          sourceBitmap.width,
+          sourceBitmap.height,
+          480,
+          280,
+        );
+        drawPreview(resultCanvas, canvas, preview.width, preview.height);
+        resultCanvas.hidden = false;
+        resultPreviewEmpty.hidden = true;
+        resultCanvas.setAttribute(
+          "aria-label",
+          `${tool.resultPreviewLabel}: ${formatDimensions(
+            sourceBitmap.width,
+            sourceBitmap.height,
+            intlLocale,
+          )}`,
+        );
+
+        outputSize.textContent = formatBytes(blob.size, intlLocale);
+        outputSize.classList.replace("text-text-disabled", "text-text-primary");
+
+        const change = sizeChange(originalFile.size, blob.size);
+        outputChange.textContent =
+          change.direction === "smaller"
+            ? interpolate(imageTools.sizeSmaller, {
+                percent: change.percent.toLocaleString(intlLocale),
+              })
+            : change.direction === "larger"
+              ? interpolate(imageTools.sizeLarger, {
+                  percent: change.percent.toLocaleString(intlLocale),
+                })
+              : imageTools.sizeSame;
+        largerWarning.hidden = change.direction !== "larger";
+        outputName.textContent = outputNameText;
+        outputName.hidden = false;
+        downloadButton.disabled = false;
+        statusEl.textContent = "";
+
+        if (dispatch) {
+          root.dispatchEvent(
+            new CustomEvent("appkitx:tool-complete", {
+              bubbles: true,
+              detail: { kind: "live" },
+            }),
+          );
+        }
+      } catch {
+        if (token !== operationToken) return;
+        clearResult();
+        showFileError(imageTools.encodeError);
+      }
+    };
+
+    const handleFile = async (file: File | null): Promise<void> => {
+      discardImage();
+      clearFileError();
+      previewSection.hidden = true;
+      fileSummary.textContent = "";
+
+      if (file === null) return;
+
+      const issue = validateImageFile(file);
+      if (issue !== null) {
+        showFileError(
+          issue === "type"
+            ? imageTools.fileType
+            : issue === "tooLarge"
+              ? imageTools.fileTooLarge
+              : imageTools.fileRequired,
+        );
+        return;
+      }
+
+      const token = ++operationToken;
+      statusEl.textContent = imageTools.processing;
+      try {
+        const bitmap = await decodeImage(file);
+        if (token !== operationToken) {
+          bitmap.close();
+          return;
+        }
+        if (!isWithinPixelLimit(bitmap.width, bitmap.height)) {
+          bitmap.close();
+          showFileError(imageTools.imageTooLarge);
+          statusEl.textContent = "";
+          return;
+        }
+
+        sourceBitmap = bitmap;
+        originalFile = file;
+        fileSummary.textContent = interpolate(imageTools.fileSummary, {
+          name: file.name,
+          width: bitmap.width.toLocaleString(intlLocale),
+          height: bitmap.height.toLocaleString(intlLocale),
+          size: formatBytes(file.size, intlLocale),
+        });
+
+        const preview = fitWithin(bitmap.width, bitmap.height, 480, 280);
+        drawPreview(originalCanvas, bitmap, preview.width, preview.height);
+        originalCanvas.setAttribute(
+          "aria-label",
+          `${imageTools.originalPreviewLabel}: ${formatDimensions(
+            bitmap.width,
+            bitmap.height,
+            intlLocale,
+          )}`,
+        );
+        previewSection.hidden = false;
+        statusEl.textContent = "";
+        await renderCompressed(true);
+      } catch {
+        if (token !== operationToken) return;
+        showFileError(imageTools.decodeError);
+        statusEl.textContent = "";
+      }
+    };
+
+    fileInput.addEventListener("change", () => {
+      void handleFile(fileInput.files?.[0] ?? null);
+    });
+
+    for (const formatInput of formatInputs) {
+      formatInput.addEventListener("change", () => {
+        updateQualityAvailability();
+        clearFileError();
+        if (sourceBitmap) void renderCompressed(true);
+      });
+    }
+
+    qualityInput.addEventListener("input", () => {
+      updateQualityLabel();
+      if (!sourceBitmap) return;
+      window.clearTimeout(qualityTimer);
+      qualityTimer = window.setTimeout(() => {
+        void renderCompressed(true);
+      }, 120);
+    });
+
+    qualityInput.addEventListener("change", () => {
+      updateQualityLabel();
+      window.clearTimeout(qualityTimer);
+      if (sourceBitmap) void renderCompressed(true);
+    });
+
+    resetButton.addEventListener("click", () => {
+      discardImage();
+      form.reset();
+      clearFileError();
+      updateQualityLabel();
+      updateQualityAvailability();
+      previewSection.hidden = true;
+      fileSummary.textContent = "";
+      fileInput.focus();
+    });
+
+    downloadButton.addEventListener("click", () => {
+      if (!outputBlob || outputNameText === "") return;
+      triggerDownload(outputBlob, outputNameText);
+    });
+
+    updateQualityLabel();
+    updateQualityAvailability();
+    clearResult();
+  }
+</script>

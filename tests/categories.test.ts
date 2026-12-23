@@ -115,6 +115,10 @@ describe("category membership", () => {
       "/color-converter",
       "/color-blindness-simulator",
     ]);
+    expect(toolsInCategory("Image tools").map((tool) => tool.href)).toEqual([
+      "/image-compressor",
+      "/image-resizer",
+    ]);
   });
 
   it("derives a tool's category from the registry and fails fast otherwise", () => {
@@ -150,6 +154,8 @@ describe("category membership", () => {
     expect(toolCategory("/color-blindness-simulator")).toBe(
       "Color & Accessibility",
     );
+    expect(toolCategory("/image-compressor")).toBe("Image tools");
+    expect(toolCategory("/image-resizer")).toBe("Image tools");
     expect(() => toolCategory("/not-a-tool")).toThrow(/unregistered tool/i);
   });
 });
@@ -163,6 +169,7 @@ describe("category page publication", () => {
     expect(isCategoryPublished("Converters")).toBe(true);
     expect(isCategoryPublished("Text tools")).toBe(true);
     expect(isCategoryPublished("Color & Accessibility")).toBe(true);
+    expect(isCategoryPublished("Image tools")).toBe(true);
   });
 
   it("derives the published set from the registry", () => {
@@ -180,6 +187,7 @@ describe("category page publication", () => {
       "Date & time",
       "Text tools",
       "Color & Accessibility",
+      "Image tools",
     ]);
   });
 });

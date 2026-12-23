@@ -186,6 +186,7 @@ describe("searchTools", () => {
       "/date-calculator",
       "/age-calculator",
       "/time-zone-converter",
+      "/image-resizer",
     ]);
     expect(second.map((tool) => tool.href)).toEqual(
       first.map((tool) => tool.href),
