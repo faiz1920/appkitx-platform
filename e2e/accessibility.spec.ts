@@ -66,6 +66,9 @@ const REPRESENTATIVE_ROUTES = [
   { path: "/image-compressor/", lang: "en" },
   { path: "/es/image-resizer/", lang: "es" },
   { path: "/image-tools/", lang: "en" },
+  { path: "/calorie-calculator/", lang: "en" },
+  { path: "/es/sleep-calculator/", lang: "es" },
+  { path: "/health-fitness/", lang: "en" },
   { path: "/this-page-does-not-exist/", lang: "en", notFound: true },
 ] as const;
 

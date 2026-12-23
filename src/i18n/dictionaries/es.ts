@@ -198,6 +198,19 @@ export const es: Dictionary = {
         ],
       },
     },
+    "Health & Fitness": {
+      name: "Salud y forma física",
+      page: {
+        title: "Herramientas de salud y forma física — AppKitX",
+        metaDescription:
+          "Calculadoras gratuitas de salud y forma física en el navegador: estima la TMB y las calorías de mantenimiento con la ecuación Mifflin-St Jeor y planifica horas de dormir o de despertar con ciclos de sueño de 90 minutos.",
+        toolsHeading: "Herramientas gratis de salud y forma física",
+        intro: [
+          "Las herramientas de salud y forma física cubren estimaciones prácticas: calcula el gasto en reposo y las calorías diarias de mantenimiento con la ecuación Mifflin-St Jeor en unidades métricas o imperiales, y planifica la hora de dormir o de despertar con ciclos de 90 minutos y 15 minutos para conciliar el sueño.",
+          "Las herramientas funcionan en tu navegador sin cuentas ni subidas, explican sus supuestos con claridad e incluyen avisos visibles de que son estimaciones y no consejo médico.",
+        ],
+      },
+    },
   },
   toolLayout: {
     breadcrumbLabel: "Ruta de navegación",
@@ -4018,6 +4031,197 @@ export const es: Dictionary = {
           paragraphs: [
             "La imagen permanece en tu dispositivo; no se sube ni se almacena, y los resultados no se guardan al salir de la página.",
             "Para reducir el tamaño del archivo sin cambiar las dimensiones, usa el [compresor de imágenes](/image-compressor).",
+          ],
+        },
+      ],
+    },
+    calorieCalculator: {
+      title: "Calculadora de calorías — AppKitX",
+      metaDescription:
+        "Calculadora de calorías gratuita: estima la TMB adulta y las calorías diarias de mantenimiento (TDEE) con la ecuación Mifflin-St Jeor en unidades métricas o imperiales. Funciona en tu navegador.",
+      name: "Calculadora de calorías",
+      description:
+        "Estima tu energía en reposo (TMB) y tus calorías diarias de mantenimiento (TDEE) con la ecuación Mifflin-St Jeor, en unidades métricas o imperiales.",
+      cardDescription:
+        "Estima las calorías diarias de mantenimiento y la TMB con tus datos.",
+      keywords: [
+        "calculadora de calorías",
+        "calculadora tdee",
+        "calculadora tmb",
+        "calorías de mantenimiento",
+        "calorías diarias",
+        "mifflin st jeor",
+        "necesidades calóricas",
+        "gasto energético",
+      ],
+      unitsLegend: "Unidades",
+      units: {
+        metric: "Métrico",
+        imperial: "Imperial",
+      },
+      sexLegend: "Sexo usado por la fórmula",
+      sexes: {
+        male: "Hombre",
+        female: "Mujer",
+      },
+      sexHint:
+        "La ecuación Mifflin-St Jeor usa el sexo; los resultados son estimaciones para adultos.",
+      ageLabel: "Edad (años)",
+      ageHint: "Años completos, de 18 a 100.",
+      heightCmLabel: "Altura (cm)",
+      heightCmHint: "Centímetros, de 100 a 250.",
+      heightFeetLabel: "Pies",
+      heightInchesLabel: "Pulgadas",
+      heightImperialHint: "Altura (pies y pulgadas)",
+      weightKgLabel: "Peso (kg)",
+      weightLbLabel: "Peso (lb)",
+      activityLegend: "Nivel de actividad",
+      activities: {
+        sedentary: {
+          label: "Sedentario",
+          hint: "Poco o ningún ejercicio",
+        },
+        light: {
+          label: "Ligeramente activo",
+          hint: "Ejercicio ligero 1–3 días por semana",
+        },
+        moderate: {
+          label: "Moderadamente activo",
+          hint: "Ejercicio moderado 3–5 días por semana",
+        },
+        very: {
+          label: "Muy activo",
+          hint: "Ejercicio intenso 6–7 días por semana",
+        },
+        extra: {
+          label: "Extremadamente activo",
+          hint: "Ejercicio muy intenso o trabajo físico",
+        },
+      },
+      resultHeading: "Calorías diarias de mantenimiento estimadas",
+      resultCaption:
+        "Estimación de energía diaria según tu nivel de actividad.",
+      bmrLabel: "TMB (en reposo)",
+      factorLabel: "Multiplicador de actividad",
+      unit: "kcal/día",
+      emptyCaption: "Introduce tus datos para estimar las calorías diarias.",
+      privacyTitle: "Calculado localmente",
+      privacyBody:
+        "Tus datos permanecen en este navegador. No se envían a ningún servidor ni se almacenan.",
+      disclaimerTitle: "Estimación, no consejo médico",
+      disclaimerBody:
+        "Mifflin-St Jeor estima la energía en reposo de adultos. Las necesidades individuales varían; consulta a un profesional sanitario cualificado antes de cambiar tu dieta.",
+      errors: {
+        ageRequired: "Introduce tu edad.",
+        ageInvalid: "Introduce la edad en años completos.",
+        ageRange: "La edad debe estar entre 18 y 100.",
+        heightCmRequired: "Introduce tu altura en centímetros.",
+        heightCmRange: "La altura debe estar entre 100 y 250 cm.",
+        heightFeetRequired: "Introduce tu altura en pies.",
+        heightFeetRange: "Los pies deben ser un número entero de 3 a 8.",
+        heightInchesRequired: "Introduce las pulgadas de tu altura.",
+        heightInchesRange: "Las pulgadas deben ser un número entero de 0 a 11.",
+        weightRequired: "Introduce tu peso.",
+        weightRange: "El peso debe estar entre 30 y 300 kg (66 y 660 lb).",
+      },
+      sections: [
+        {
+          heading: "Cómo funciona",
+          paragraphs: [
+            "La ecuación Mifflin-St Jeor estima la energía en reposo (TMB) a partir del peso en kilogramos, la altura en centímetros, la edad y el sexo: en hombres usa 10 × peso + 6,25 × altura − 5 × edad + 5, y en mujeres usa la misma ecuación con − 161 en lugar de + 5.",
+            "Las calorías diarias de mantenimiento (TDEE) multiplican la TMB por un factor de actividad desde 1,2 para sedentario hasta 1,9 para extremadamente activo. El resultado muestra la TMB, el TDEE y el multiplicador usado.",
+          ],
+        },
+        {
+          heading: "Ejemplo resuelto",
+          paragraphs: [
+            "Un hombre de 30 años, 70 kg y 175 cm tiene una TMB de 10×70 + 6,25×175 − 5×30 + 5 = 1.648,75 kcal/día. Con el factor de actividad moderada de 1,55, el mantenimiento es de unas 2.556 kcal/día.",
+            "Para una mujer de 25 años, 58 kg y 162 cm, la TMB es 1.345,5 kcal/día; con actividad ligera (1,375) el mantenimiento es de unas 1.850 kcal/día. Los valores se redondean a kcal enteras para mostrarlos.",
+          ],
+        },
+        {
+          heading: "Límites y privacidad",
+          paragraphs: [
+            "Esta calculadora es una estimación solo para adultos de 18 a 100 años. Embarazo, lactancia, niños, deportistas y algunas condiciones médicas necesitan orientación individual; no es consejo médico ni un diagnóstico.",
+            "Los cálculos se ejecutan en tu navegador y los datos no se suben ni se almacenan. Planifica el descanso con la [calculadora de sueño](/sleep-calculator).",
+          ],
+        },
+      ],
+    },
+    sleepCalculator: {
+      title: "Calculadora de sueño — AppKitX",
+      metaDescription:
+        "Calculadora de sueño gratuita: obtén horas recomendadas para dormir a partir de una hora de despertar o viceversa, con ciclos de sueño de 90 minutos y 15 minutos estimados para conciliar el sueño.",
+      name: "Calculadora de sueño",
+      description:
+        "Planifica horas de dormir o de despertar en torno a 4, 5 o 6 ciclos completos de sueño de 90 minutos, con 15 minutos estimados para conciliar el sueño.",
+      cardDescription:
+        "Planifica horas de dormir o de despertar con ciclos de sueño de 90 minutos.",
+      keywords: [
+        "calculadora de sueño",
+        "calculadora de hora de dormir",
+        "calculadora de hora de despertar",
+        "ciclos de sueño",
+        "a qué hora debo dormir",
+        "hora de acostarse",
+        "ciclo de sueño de 90 minutos",
+      ],
+      modeLegend: "Planificar desde",
+      modes: {
+        wake: "Hora de despertar",
+        bed: "Hora de dormir",
+      },
+      timeLabel: {
+        wake: "Hora de despertar",
+        bed: "Hora de dormir",
+      },
+      timeHint: {
+        wake: "Usa el formato de 24 horas, por ejemplo 07:00.",
+        bed: "Usa el formato de 24 horas, por ejemplo 23:00.",
+      },
+      resultHeading: {
+        wake: "Acuéstate a las",
+        bed: "Despiértate a las",
+      },
+      resultCaption: {
+        wake: "Horas de dormir para 4, 5 o 6 ciclos completos antes de tu hora de despertar.",
+        bed: "Horas de despertar tras 4, 5 o 6 ciclos completos desde la hora de dormir.",
+      },
+      cycleLabel: "{count} ciclos",
+      durationLabel: "{hours} h {minutes} min",
+      dayLabels: {
+        previous: "día anterior",
+        same: "mismo día",
+        next: "día siguiente",
+      },
+      note: "Supone 15 minutos para conciliar el sueño y ciclos de sueño de 90 minutos. Las necesidades de sueño varían entre personas.",
+      privacyTitle: "Planificado localmente",
+      privacyBody:
+        "Las horas permanecen en este navegador. No se envían a ningún servidor ni se almacenan.",
+      errors: {
+        timeRequired: "Introduce una hora.",
+        timeInvalid: "Introduce una hora válida de 24 horas, como 07:00.",
+      },
+      sections: [
+        {
+          heading: "Cómo funciona",
+          paragraphs: [
+            "Elige si quieres planificar desde una hora de despertar o desde una hora de dormir e introduce una hora. La calculadora suma 15 minutos estimados para conciliar el sueño y suma o resta 4, 5 o 6 ciclos completos de 90 minutos.",
+            "Cada resultado muestra la hora de dormir o de despertar sugerida, el tiempo total previsto en la cama y si cae el día anterior, el mismo día o el día siguiente.",
+          ],
+        },
+        {
+          heading: "Ejemplo resuelto",
+          paragraphs: [
+            "Si te despiertas a las 07:00, 6 ciclos más 15 minutos son 9 h 15 min, así que la hora de dormir sugerida es 21:45 del día anterior; 5 ciclos da 23:15 del día anterior y 4 ciclos da 00:45 del mismo día.",
+            "Tras acostarte a las 23:00, 4 ciclos dan las 05:15, 5 ciclos las 06:45 y 6 ciclos las 08:15 del día siguiente.",
+          ],
+        },
+        {
+          heading: "Límites y privacidad",
+          paragraphs: [
+            "Es una estimación de planificación, no consejo médico ni diagnóstico. Los ciclos de sueño varían entre personas y noches, y muchas personas necesitan entre 7 y 9 horas; ajústalo según cómo te sientas.",
+            "Las horas son locales del reloj y permanecen en tu navegador; nada se sube ni se almacena. Estima tus necesidades energéticas con la [calculadora de calorías](/calorie-calculator).",
           ],
         },
       ],

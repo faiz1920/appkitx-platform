@@ -1,0 +1,329 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import { defaultLocale, getDictionary, type LocaleCode } from "../i18n/config";
+import { interpolate } from "../i18n/interpolate";
+import {
+  SLEEP_CYCLE_OPTIONS,
+  buildSleepPlan,
+  formatSleepTime,
+  parseSleepTime,
+  splitDuration,
+  type SleepMode,
+} from "../lib/sleep";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.sleepCalculator;
+
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+};
+
+const defaultMode: SleepMode = "wake";
+const defaultTime = "07:00";
+const initialPlan = buildSleepPlan(
+  defaultMode,
+  parseSleepTime(defaultTime) ?? 0,
+);
+const dayLabel = (offset: number): string =>
+  offset < 0
+    ? tool.dayLabels.previous
+    : offset > 0
+      ? tool.dayLabels.next
+      : tool.dayLabels.same;
+---
+
+<div data-sleep-calculator data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-sleep-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <fieldset class="min-w-0">
+        <legend class="text-label text-text-primary">{tool.modeLegend}</legend>
+        <div class="segmented segmented--large segmented--wrap mt-2">
+          <label>
+            <input
+              type="radio"
+              name="mode"
+              value="wake"
+              class="sr-only"
+              checked
+            />
+            {tool.modes.wake}
+          </label>
+          <label>
+            <input type="radio" name="mode" value="bed" class="sr-only" />
+            {tool.modes.bed}
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="mt-5">
+        <label
+          for="sleep-time"
+          class="text-label text-text-primary"
+          data-time-label
+        >
+          {tool.timeLabel[defaultMode]}
+        </label>
+        <input
+          id="sleep-time"
+          name="time"
+          type="time"
+          value={defaultTime}
+          step="60"
+          class="input mt-2 font-mono tabular-nums"
+          aria-describedby="sleep-time-hint sleep-time-error"
+          data-time
+        />
+        <p
+          id="sleep-time-hint"
+          class="mt-1 text-caption text-text-muted"
+          data-time-hint
+        >
+          {tool.timeHint[defaultMode]}
+        </p>
+        <p
+          id="sleep-time-error"
+          class="field-error mt-1"
+          role="alert"
+          hidden
+          data-error-time
+        >
+          <span aria-hidden="true" set:html={alertIcon} />
+          <span data-error-text-time></span>
+        </p>
+      </div>
+
+      <div class="mt-5">
+        <button type="button" class="btn btn-secondary w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div
+    class="mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase" data-result-heading>
+      {tool.resultHeading[defaultMode]}
+    </p>
+    <p class="mt-1 text-caption text-text-muted" data-result-caption>
+      {tool.resultCaption[defaultMode]}
+    </p>
+
+    <ul class="mt-4 space-y-3" data-plan-list>
+      {SLEEP_CYCLE_OPTIONS.map((cycles, index) => {
+        const plan = initialPlan[index];
+        if (!plan) return null;
+        const duration = splitDuration(plan.plannedMinutes);
+        return (
+          <li
+            class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-accent-subtle-border bg-surface p-4"
+            data-plan={cycles}
+          >
+            <div>
+              <p class="text-label text-text-primary" data-plan-cycle>
+                {interpolate(tool.cycleLabel, { count: cycles })}
+              </p>
+              <p class="mt-0.5 text-caption text-text-muted" data-plan-duration>
+                {interpolate(tool.durationLabel, {
+                  hours: duration.hours,
+                  minutes: duration.minutes,
+                })}
+              </p>
+            </div>
+            <div class="text-right">
+              <p
+                class="font-mono text-title tabular-nums text-text-primary"
+                data-plan-time
+              >
+                {formatSleepTime(plan.minutes)}
+              </p>
+              <p class="text-caption text-text-secondary" data-plan-day>
+                {dayLabel(plan.dayOffset)}
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+
+    <p class="mt-4 border-t border-accent-subtle-border pt-3 text-caption text-text-secondary">
+      {tool.note}
+    </p>
+  </div>
+
+  <div class="mt-4 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { interpolate } from "../i18n/interpolate";
+  import type {
+    CalculatorStrings,
+    SleepCalculatorToolStrings,
+  } from "../i18n/dictionary";
+  import {
+    buildSleepPlan,
+    formatSleepTime,
+    parseSleepTime,
+    splitDuration,
+    type SleepMode,
+  } from "../lib/sleep";
+
+  const root = document.querySelector<HTMLElement>("[data-sleep-calculator]");
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: SleepCalculatorToolStrings;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Sleep calculator: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-sleep-form]");
+    const timeInput = requireEl<HTMLInputElement>("[data-time]");
+    const timeLabel = requireEl<HTMLElement>("[data-time-label]");
+    const timeHint = requireEl<HTMLElement>("[data-time-hint]");
+    const timeError = requireEl<HTMLElement>("[data-error-time]");
+    const timeErrorText = requireEl<HTMLElement>("[data-error-text-time]");
+    const resultHeading = requireEl<HTMLElement>("[data-result-heading]");
+    const resultCaption = requireEl<HTMLElement>("[data-result-caption]");
+    const planList = requireEl<HTMLElement>("[data-plan-list]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+    const tool = i18n.tool;
+
+    const currentMode = (): SleepMode =>
+      root.querySelector<HTMLInputElement>('input[name="mode"]:checked')
+        ?.value === "bed"
+        ? "bed"
+        : "wake";
+
+    const dayLabel = (offset: number): string =>
+      offset < 0
+        ? tool.dayLabels.previous
+        : offset > 0
+          ? tool.dayLabels.next
+          : tool.dayLabels.same;
+
+    const clearError = (): void => {
+      timeError.hidden = true;
+      timeErrorText.textContent = "";
+      timeInput.removeAttribute("aria-invalid");
+    };
+
+    const showError = (message: string): void => {
+      timeError.hidden = false;
+      timeErrorText.textContent = message;
+      timeInput.setAttribute("aria-invalid", "true");
+    };
+
+    const applyModeLabels = (mode: SleepMode): void => {
+      timeLabel.textContent = tool.timeLabel[mode];
+      timeHint.textContent = tool.timeHint[mode];
+      resultHeading.textContent = tool.resultHeading[mode];
+      resultCaption.textContent = tool.resultCaption[mode];
+    };
+
+    const render = (mode: SleepMode, dispatch: boolean): boolean => {
+      applyModeLabels(mode);
+      const raw = timeInput.value.trim();
+      if (raw === "") {
+        showError(tool.errors.timeRequired);
+        planList.hidden = true;
+        return false;
+      }
+      const minutes = parseSleepTime(raw);
+      if (minutes === null) {
+        showError(tool.errors.timeInvalid);
+        planList.hidden = true;
+        return false;
+      }
+      clearError();
+      const plans = buildSleepPlan(mode, minutes);
+      for (const plan of plans) {
+        const row = planList.querySelector<HTMLElement>(
+          `[data-plan="${plan.cycles}"]`,
+        );
+        if (!row) continue;
+        const duration = splitDuration(plan.plannedMinutes);
+        const time = row.querySelector<HTMLElement>("[data-plan-time]");
+        const day = row.querySelector<HTMLElement>("[data-plan-day]");
+        const durationEl = row.querySelector<HTMLElement>(
+          "[data-plan-duration]",
+        );
+        const cycleEl = row.querySelector<HTMLElement>("[data-plan-cycle]");
+        if (time) time.textContent = formatSleepTime(plan.minutes);
+        if (day) day.textContent = dayLabel(plan.dayOffset);
+        if (durationEl) {
+          durationEl.textContent = interpolate(tool.durationLabel, {
+            hours: duration.hours,
+            minutes: duration.minutes,
+          });
+        }
+        if (cycleEl) {
+          cycleEl.textContent = interpolate(tool.cycleLabel, {
+            count: plan.cycles,
+          });
+        }
+      }
+      planList.hidden = plans.length === 0;
+      if (dispatch) {
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", {
+            bubbles: true,
+            detail: { kind: "live" },
+          }),
+        );
+      }
+      return true;
+    };
+
+    timeInput.addEventListener("input", () => {
+      render(currentMode(), true);
+    });
+
+    for (const radio of root.querySelectorAll<HTMLInputElement>(
+      'input[name="mode"]',
+    )) {
+      radio.addEventListener("change", () => {
+        render(currentMode(), true);
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      render(currentMode(), true);
+    });
+
+    resetButton.addEventListener("click", () => {
+      form.reset();
+      clearError();
+      render("wake", false);
+      timeInput.focus();
+    });
+
+    render(currentMode(), false);
+  }
+</script>

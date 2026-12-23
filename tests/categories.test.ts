@@ -119,6 +119,9 @@ describe("category membership", () => {
       "/image-compressor",
       "/image-resizer",
     ]);
+    expect(
+      toolsInCategory("Health & Fitness").map((tool) => tool.href),
+    ).toEqual(["/calorie-calculator", "/sleep-calculator"]);
   });
 
   it("derives a tool's category from the registry and fails fast otherwise", () => {
@@ -156,6 +159,8 @@ describe("category membership", () => {
     );
     expect(toolCategory("/image-compressor")).toBe("Image tools");
     expect(toolCategory("/image-resizer")).toBe("Image tools");
+    expect(toolCategory("/calorie-calculator")).toBe("Health & Fitness");
+    expect(toolCategory("/sleep-calculator")).toBe("Health & Fitness");
     expect(() => toolCategory("/not-a-tool")).toThrow(/unregistered tool/i);
   });
 });
@@ -170,6 +175,7 @@ describe("category page publication", () => {
     expect(isCategoryPublished("Text tools")).toBe(true);
     expect(isCategoryPublished("Color & Accessibility")).toBe(true);
     expect(isCategoryPublished("Image tools")).toBe(true);
+    expect(isCategoryPublished("Health & Fitness")).toBe(true);
   });
 
   it("derives the published set from the registry", () => {
@@ -188,6 +194,7 @@ describe("category page publication", () => {
       "Text tools",
       "Color & Accessibility",
       "Image tools",
+      "Health & Fitness",
     ]);
   });
 });

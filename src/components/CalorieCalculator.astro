@@ -1,0 +1,769 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import shieldCheckIcon from "lucide-static/icons/shield-check.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+import type { CalorieUnitSystem } from "../i18n/dictionary";
+import {
+  ACTIVITY_LEVELS,
+  CALORIE_SEXES,
+  type ActivityLevel,
+} from "../lib/calorie";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.calorieCalculator;
+const localeMeta = getLocale(locale);
+
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+  intlLocale: localeMeta.intlLocale,
+};
+
+const units: readonly CalorieUnitSystem[] = ["metric", "imperial"];
+const defaultActivity: ActivityLevel = "moderate";
+---
+
+<div data-calorie-calculator data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-calorie-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <fieldset class="min-w-0">
+        <legend class="text-label text-text-primary">{tool.unitsLegend}</legend>
+        <div class="segmented segmented--large segmented--wrap mt-2">
+          {units.map((unit) => (
+            <label>
+              <input
+                type="radio"
+                name="units"
+                value={unit}
+                class="sr-only"
+                checked={unit === "metric"}
+              />
+              {tool.units[unit]}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-5 min-w-0">
+        <legend class="text-label text-text-primary">{tool.sexLegend}</legend>
+        <div class="segmented segmented--large segmented--wrap mt-2">
+          {CALORIE_SEXES.map((sex) => (
+            <label>
+              <input
+                type="radio"
+                name="sex"
+                value={sex}
+                class="sr-only"
+                checked={sex === "male"}
+              />
+              {tool.sexes[sex]}
+            </label>
+          ))}
+        </div>
+        <p class="mt-1 text-caption text-text-muted">{tool.sexHint}</p>
+      </fieldset>
+
+      <div class="mt-5 space-y-5">
+        <div>
+          <label for="calorie-age" class="text-label text-text-primary">
+            {tool.ageLabel}
+          </label>
+          <input
+            id="calorie-age"
+            name="age"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="calorie-hint-age calorie-error-age"
+            data-age
+          />
+          <p id="calorie-hint-age" class="mt-1 text-caption text-text-muted">
+            {tool.ageHint}
+          </p>
+          <p
+            id="calorie-error-age"
+            class="field-error mt-1"
+            hidden
+            data-error-age
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-age></span>
+          </p>
+        </div>
+
+        <div data-height-metric>
+          <label for="calorie-height-cm" class="text-label text-text-primary">
+            {tool.heightCmLabel}
+          </label>
+          <input
+            id="calorie-height-cm"
+            name="heightCm"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="calorie-hint-height-cm calorie-error-height-cm"
+            data-height-cm
+          />
+          <p
+            id="calorie-hint-height-cm"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.heightCmHint}
+          </p>
+          <p
+            id="calorie-error-height-cm"
+            class="field-error mt-1"
+            hidden
+            data-error-height-cm
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-height-cm></span>
+          </p>
+        </div>
+
+        <fieldset class="min-w-0" data-height-imperial hidden>
+          <legend class="text-label text-text-primary">
+            {tool.heightImperialHint}
+          </legend>
+          <div class="mt-2 grid grid-cols-2 gap-4">
+            <div>
+              <label
+                for="calorie-height-feet"
+                class="text-label text-text-primary"
+              >
+                {tool.heightFeetLabel}
+              </label>
+              <input
+                id="calorie-height-feet"
+                name="heightFeet"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                spellcheck="false"
+                class="input mt-2 font-mono tabular-nums"
+                aria-describedby="calorie-error-height-feet"
+                disabled
+                data-height-feet
+              />
+              <p
+                id="calorie-error-height-feet"
+                class="field-error mt-1"
+                hidden
+                data-error-height-feet
+              >
+                <span aria-hidden="true" set:html={alertIcon} />
+                <span data-error-text-height-feet></span>
+              </p>
+            </div>
+            <div>
+              <label
+                for="calorie-height-inches"
+                class="text-label text-text-primary"
+              >
+                {tool.heightInchesLabel}
+              </label>
+              <input
+                id="calorie-height-inches"
+                name="heightInches"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                spellcheck="false"
+                class="input mt-2 font-mono tabular-nums"
+                aria-describedby="calorie-error-height-inches"
+                disabled
+                data-height-inches
+              />
+              <p
+                id="calorie-error-height-inches"
+                class="field-error mt-1"
+                hidden
+                data-error-height-inches
+              >
+                <span aria-hidden="true" set:html={alertIcon} />
+                <span data-error-text-height-inches></span>
+              </p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div data-weight-metric>
+          <label for="calorie-weight-kg" class="text-label text-text-primary">
+            {tool.weightKgLabel}
+          </label>
+          <input
+            id="calorie-weight-kg"
+            name="weightKg"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="calorie-error-weight-kg"
+            data-weight-kg
+          />
+          <p
+            id="calorie-error-weight-kg"
+            class="field-error mt-1"
+            hidden
+            data-error-weight-kg
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-weight-kg></span>
+          </p>
+        </div>
+
+        <div data-weight-imperial hidden>
+          <label for="calorie-weight-lb" class="text-label text-text-primary">
+            {tool.weightLbLabel}
+          </label>
+          <input
+            id="calorie-weight-lb"
+            name="weightLb"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="calorie-error-weight-lb"
+            disabled
+            data-weight-lb
+          />
+          <p
+            id="calorie-error-weight-lb"
+            class="field-error mt-1"
+            hidden
+            data-error-weight-lb
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-weight-lb></span>
+          </p>
+        </div>
+
+        <fieldset class="min-w-0">
+          <legend class="text-label text-text-primary">
+            {tool.activityLegend}
+          </legend>
+          <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {ACTIVITY_LEVELS.map((activity) => (
+              <label
+                class="flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-border-control bg-surface p-3 hover:bg-surface-subtle has-[:checked]:border-accent has-[:checked]:bg-accent-subtle has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus-ring"
+                data-activity-option={activity}
+              >
+                <input
+                  type="radio"
+                  name="activity"
+                  value={activity}
+                  class="sr-only"
+                  checked={activity === defaultActivity}
+                />
+                <span>
+                  <span class="block text-label text-text-primary">
+                    {tool.activities[activity].label}
+                  </span>
+                  <span class="mt-0.5 block text-caption text-text-muted">
+                    {tool.activities[activity].hint}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="mt-6">
+        <button type="submit" class="btn btn-primary w-full">
+          {t.calculator.calculate}
+        </button>
+        <button type="button" class="btn btn-secondary mt-3 w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div
+    class="mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase">
+      {tool.resultHeading}
+    </p>
+    <p
+      class="mt-2 font-mono text-mono-result tabular-nums text-text-disabled"
+      data-tdee
+    >
+      —
+    </p>
+    <p class="mt-1 text-caption text-text-muted" data-result-caption>
+      {tool.emptyCaption}
+    </p>
+    <dl class="mt-5 space-y-2 border-t border-accent-subtle-border pt-4 text-small">
+      <div class="flex items-baseline justify-between gap-4">
+        <dt class="text-text-secondary">{tool.bmrLabel}</dt>
+        <dd class="font-mono tabular-nums text-text-disabled" data-bmr>
+          —
+        </dd>
+      </div>
+      <div class="flex items-baseline justify-between gap-4">
+        <dt class="text-text-secondary">{tool.factorLabel}</dt>
+        <dd class="font-mono tabular-nums text-text-disabled" data-factor>
+          —
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="mt-4 flex items-start gap-3 rounded-md border border-border-subtle bg-surface-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-warning [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={alertIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.disclaimerTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.disclaimerBody}</p>
+    </div>
+  </div>
+
+  <div class="mt-4 flex items-start gap-3 rounded-md border border-accent-subtle-border bg-accent-subtle p-3">
+    <span
+      class="mt-0.5 h-5 w-5 shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-5"
+      aria-hidden="true"
+      set:html={shieldCheckIcon}
+    />
+    <div>
+      <p class="text-label text-text-primary">{tool.privacyTitle}</p>
+      <p class="mt-1 text-caption text-text-secondary">{tool.privacyBody}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { parseLocaleNumber } from "../lib/number-input";
+  import {
+    ACTIVITY_LEVELS,
+    CALORIE_AGE_MAX,
+    CALORIE_AGE_MIN,
+    CALORIE_HEIGHT_CM_MAX,
+    CALORIE_HEIGHT_CM_MIN,
+    CALORIE_HEIGHT_FEET_MAX,
+    CALORIE_HEIGHT_FEET_MIN,
+    CALORIE_HEIGHT_INCHES_MAX,
+    CALORIE_WEIGHT_KG_MAX,
+    CALORIE_WEIGHT_KG_MIN,
+    CALORIE_WEIGHT_LB_MAX,
+    CALORIE_WEIGHT_LB_MIN,
+    calculateCalories,
+    cmFromFeetInches,
+    formatCalorieNumber,
+    kgFromLb,
+    type ActivityLevel,
+    type CalorieInput,
+    type CalorieSex,
+  } from "../lib/calorie";
+  import type {
+    CalorieCalculatorToolStrings,
+    CalculatorStrings,
+  } from "../i18n/dictionary";
+
+  const root = document.querySelector<HTMLElement>("[data-calorie-calculator]");
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: CalorieCalculatorToolStrings;
+      intlLocale: string;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Calorie calculator: missing ${selector}`);
+      return el;
+    };
+
+    const form = requireEl<HTMLFormElement>("[data-calorie-form]");
+    const ageInput = requireEl<HTMLInputElement>("[data-age]");
+    const heightCmInput = requireEl<HTMLInputElement>("[data-height-cm]");
+    const feetInput = requireEl<HTMLInputElement>("[data-height-feet]");
+    const inchesInput = requireEl<HTMLInputElement>("[data-height-inches]");
+    const weightKgInput = requireEl<HTMLInputElement>("[data-weight-kg]");
+    const weightLbInput = requireEl<HTMLInputElement>("[data-weight-lb]");
+    const heightMetric = requireEl<HTMLElement>("[data-height-metric]");
+    const heightImperial = requireEl<HTMLElement>("[data-height-imperial]");
+    const weightMetric = requireEl<HTMLElement>("[data-weight-metric]");
+    const weightImperial = requireEl<HTMLElement>("[data-weight-imperial]");
+    const tdeeEl = requireEl<HTMLElement>("[data-tdee]");
+    const bmrEl = requireEl<HTMLElement>("[data-bmr]");
+    const factorEl = requireEl<HTMLElement>("[data-factor]");
+    const resultCaption = requireEl<HTMLElement>("[data-result-caption]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+
+    const { calculator, tool, intlLocale } = i18n;
+
+    type FieldName =
+      | "age"
+      | "heightCm"
+      | "heightFeet"
+      | "heightInches"
+      | "weightKg"
+      | "weightLb";
+
+    const fieldRefs = {
+      age: {
+        input: ageInput,
+        error: requireEl<HTMLElement>("[data-error-age]"),
+        text: requireEl<HTMLElement>("[data-error-text-age]"),
+      },
+      heightCm: {
+        input: heightCmInput,
+        error: requireEl<HTMLElement>("[data-error-height-cm]"),
+        text: requireEl<HTMLElement>("[data-error-text-height-cm]"),
+      },
+      heightFeet: {
+        input: feetInput,
+        error: requireEl<HTMLElement>("[data-error-height-feet]"),
+        text: requireEl<HTMLElement>("[data-error-text-height-feet]"),
+      },
+      heightInches: {
+        input: inchesInput,
+        error: requireEl<HTMLElement>("[data-error-height-inches]"),
+        text: requireEl<HTMLElement>("[data-error-text-height-inches]"),
+      },
+      weightKg: {
+        input: weightKgInput,
+        error: requireEl<HTMLElement>("[data-error-weight-kg]"),
+        text: requireEl<HTMLElement>("[data-error-text-weight-kg]"),
+      },
+      weightLb: {
+        input: weightLbInput,
+        error: requireEl<HTMLElement>("[data-error-weight-lb]"),
+        text: requireEl<HTMLElement>("[data-error-text-weight-lb]"),
+      },
+    } as const;
+
+    const clearFieldError = (name: FieldName): void => {
+      const refs = fieldRefs[name];
+      refs.error.hidden = true;
+      refs.text.textContent = "";
+      refs.input.removeAttribute("aria-invalid");
+    };
+
+    const showFieldError = (name: FieldName, message: string): void => {
+      const refs = fieldRefs[name];
+      refs.error.hidden = false;
+      refs.text.textContent = message;
+      refs.input.setAttribute("aria-invalid", "true");
+    };
+
+    const clearAllErrors = (): void => {
+      for (const name of Object.keys(fieldRefs) as FieldName[]) {
+        clearFieldError(name);
+      }
+    };
+
+    const clearResult = (): void => {
+      tdeeEl.textContent = "—";
+      tdeeEl.classList.replace("text-text-primary", "text-text-disabled");
+      bmrEl.textContent = "—";
+      bmrEl.classList.replace("text-text-primary", "text-text-disabled");
+      factorEl.textContent = "—";
+      factorEl.classList.replace("text-text-primary", "text-text-disabled");
+      resultCaption.textContent = tool.emptyCaption;
+    };
+
+    const selectedUnit = (): "metric" | "imperial" =>
+      root.querySelector<HTMLInputElement>('input[name="units"]:checked')
+        ?.value === "imperial"
+        ? "imperial"
+        : "metric";
+
+    const selectedSex = (): CalorieSex =>
+      root.querySelector<HTMLInputElement>('input[name="sex"]:checked')
+        ?.value === "female"
+        ? "female"
+        : "male";
+
+    const selectedActivity = (): ActivityLevel => {
+      const value =
+        root.querySelector<HTMLInputElement>('input[name="activity"]:checked')
+          ?.value ?? "moderate";
+      return (ACTIVITY_LEVELS as readonly string[]).includes(value)
+        ? (value as ActivityLevel)
+        : "moderate";
+    };
+
+    const syncUnits = (): void => {
+      const imperial = selectedUnit() === "imperial";
+      heightMetric.hidden = imperial;
+      heightImperial.hidden = !imperial;
+      weightMetric.hidden = imperial;
+      weightImperial.hidden = !imperial;
+      heightCmInput.disabled = imperial;
+      feetInput.disabled = !imperial;
+      inchesInput.disabled = !imperial;
+      weightKgInput.disabled = imperial;
+      weightLbInput.disabled = !imperial;
+    };
+
+    const readValue = (
+      name: FieldName,
+      requiredMessage: string,
+      errors: Partial<Record<FieldName, string>>,
+    ): number | null => {
+      const input = fieldRefs[name].input;
+      if (input.value.trim() === "") {
+        errors[name] = requiredMessage;
+        return null;
+      }
+      const parsed = parseLocaleNumber(input.value, intlLocale);
+      if (!parsed.ok) {
+        errors[name] =
+          parsed.issue === "ambiguous"
+            ? calculator.ambiguousNumber
+            : calculator.invalidNumber;
+        return null;
+      }
+      return parsed.value;
+    };
+
+    const validate = (
+      showErrors: boolean,
+    ): { input?: CalorieInput; firstInvalid?: FieldName } => {
+      const errors: Partial<Record<FieldName, string>> = {};
+      const unit = selectedUnit();
+
+      const ageRaw = readValue("age", tool.errors.ageRequired, errors);
+      let age: number | null = null;
+      if (ageRaw !== null) {
+        if (!Number.isInteger(ageRaw)) {
+          errors.age = tool.errors.ageInvalid;
+        } else if (ageRaw < CALORIE_AGE_MIN || ageRaw > CALORIE_AGE_MAX) {
+          errors.age = tool.errors.ageRange;
+        } else {
+          age = ageRaw;
+        }
+      }
+
+      let heightCm: number | null = null;
+      let weightKg: number | null = null;
+
+      if (unit === "metric") {
+        const heightRaw = readValue(
+          "heightCm",
+          tool.errors.heightCmRequired,
+          errors,
+        );
+        if (heightRaw !== null) {
+          if (
+            heightRaw < CALORIE_HEIGHT_CM_MIN ||
+            heightRaw > CALORIE_HEIGHT_CM_MAX
+          ) {
+            errors.heightCm = tool.errors.heightCmRange;
+          } else {
+            heightCm = heightRaw;
+          }
+        }
+        const weightRaw = readValue(
+          "weightKg",
+          tool.errors.weightRequired,
+          errors,
+        );
+        if (weightRaw !== null) {
+          if (
+            weightRaw < CALORIE_WEIGHT_KG_MIN ||
+            weightRaw > CALORIE_WEIGHT_KG_MAX
+          ) {
+            errors.weightKg = tool.errors.weightRange;
+          } else {
+            weightKg = weightRaw;
+          }
+        }
+      } else {
+        const feetRaw = readValue(
+          "heightFeet",
+          tool.errors.heightFeetRequired,
+          errors,
+        );
+        let feet: number | null = null;
+        if (feetRaw !== null) {
+          if (
+            !Number.isInteger(feetRaw) ||
+            feetRaw < CALORIE_HEIGHT_FEET_MIN ||
+            feetRaw > CALORIE_HEIGHT_FEET_MAX
+          ) {
+            errors.heightFeet = tool.errors.heightFeetRange;
+          } else {
+            feet = feetRaw;
+          }
+        }
+        const inchesRaw = readValue(
+          "heightInches",
+          tool.errors.heightInchesRequired,
+          errors,
+        );
+        let inches: number | null = null;
+        if (inchesRaw !== null) {
+          if (
+            !Number.isInteger(inchesRaw) ||
+            inchesRaw < 0 ||
+            inchesRaw > CALORIE_HEIGHT_INCHES_MAX
+          ) {
+            errors.heightInches = tool.errors.heightInchesRange;
+          } else {
+            inches = inchesRaw;
+          }
+        }
+        if (feet !== null && inches !== null) {
+          heightCm = cmFromFeetInches(feet, inches);
+        }
+        const weightRaw = readValue(
+          "weightLb",
+          tool.errors.weightRequired,
+          errors,
+        );
+        if (weightRaw !== null) {
+          if (
+            weightRaw < CALORIE_WEIGHT_LB_MIN ||
+            weightRaw > CALORIE_WEIGHT_LB_MAX
+          ) {
+            errors.weightLb = tool.errors.weightRange;
+          } else {
+            weightKg = kgFromLb(weightRaw);
+          }
+        }
+      }
+
+      const names = Object.keys(errors) as FieldName[];
+      if (showErrors) {
+        clearAllErrors();
+        for (const name of names) {
+          const message = errors[name];
+          if (message) showFieldError(name, message);
+        }
+      }
+
+      const firstInvalid = names.find(
+        (name) => !fieldRefs[name].input.disabled,
+      );
+      if (
+        names.length > 0 ||
+        age === null ||
+        heightCm === null ||
+        weightKg === null
+      ) {
+        return { firstInvalid };
+      }
+
+      return {
+        input: {
+          sex: selectedSex(),
+          ageYears: age,
+          heightCm,
+          weightKg,
+          activity: selectedActivity(),
+        },
+      };
+    };
+
+    const renderResult = (input: CalorieInput, dispatch: boolean): void => {
+      const result = calculateCalories(input);
+      if (!result) {
+        clearResult();
+        return;
+      }
+      const tdeeText = `${formatCalorieNumber(result.tdee, intlLocale)} ${tool.unit}`;
+      const bmrText = `${formatCalorieNumber(result.bmr, intlLocale)} ${tool.unit}`;
+      tdeeEl.textContent = tdeeText;
+      tdeeEl.classList.replace("text-text-disabled", "text-text-primary");
+      bmrEl.textContent = bmrText;
+      bmrEl.classList.replace("text-text-disabled", "text-text-primary");
+      factorEl.textContent = `×${result.factor.toLocaleString(intlLocale, {
+        maximumFractionDigits: 3,
+      })}`;
+      factorEl.classList.replace("text-text-disabled", "text-text-primary");
+      resultCaption.textContent = tool.resultCaption;
+      if (dispatch) {
+        root.dispatchEvent(
+          new CustomEvent("appkitx:tool-complete", {
+            bubbles: true,
+            detail: { kind: "live" },
+          }),
+        );
+      }
+    };
+
+    const recalculate = (): void => {
+      const { input } = validate(false);
+      if (!input) {
+        clearResult();
+        return;
+      }
+      clearAllErrors();
+      renderResult(input, true);
+    };
+
+    for (const name of Object.keys(fieldRefs) as FieldName[]) {
+      fieldRefs[name].input.addEventListener("input", () => {
+        clearFieldError(name);
+        recalculate();
+      });
+    }
+
+    for (const radio of root.querySelectorAll<HTMLInputElement>(
+      'input[name="units"]',
+    )) {
+      radio.addEventListener("change", () => {
+        clearAllErrors();
+        syncUnits();
+        recalculate();
+      });
+    }
+
+    for (const name of ["sex", "activity"] as const) {
+      for (const radio of root.querySelectorAll<HTMLInputElement>(
+        `input[name="${name}"]`,
+      )) {
+        radio.addEventListener("change", recalculate);
+      }
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearAllErrors();
+      const { input, firstInvalid } = validate(true);
+      if (!input) {
+        clearResult();
+        if (firstInvalid) fieldRefs[firstInvalid].input.focus();
+        return;
+      }
+      renderResult(input, true);
+    });
+
+    resetButton.addEventListener("click", () => {
+      form.reset();
+      clearAllErrors();
+      syncUnits();
+      clearResult();
+      ageInput.focus();
+    });
+
+    syncUnits();
+    clearResult();
+  }
+</script>

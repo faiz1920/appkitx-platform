@@ -319,10 +319,12 @@ describe("tool category mapping", () => {
     "/color-blindness-simulator": "color-accessibility",
     "/image-compressor": "image-tools",
     "/image-resizer": "image-tools",
+    "/calorie-calculator": "health-fitness",
+    "/sleep-calculator": "health-fitness",
   };
 
   it("maps every registered tool to its exact registry category", () => {
-    expect(tools).toHaveLength(35);
+    expect(tools).toHaveLength(37);
     const actual = Object.fromEntries(
       tools.map((tool) => [tool.href, CATEGORY_SLUGS[tool.category]]),
     );
