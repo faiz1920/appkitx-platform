@@ -307,6 +307,7 @@ describe("tool category mapping", () => {
     "/uuid-generator": "developer-tools",
     "/hash-generator": "developer-tools",
     "/random-number-generator": "developer-tools",
+    "/password-generator": "developer-tools",
     "/xml-formatter": "developer-tools",
     "/date-calculator": "date-time",
     "/time-zone-converter": "date-time",
@@ -324,7 +325,7 @@ describe("tool category mapping", () => {
   };
 
   it("maps every registered tool to its exact registry category", () => {
-    expect(tools).toHaveLength(37);
+    expect(tools).toHaveLength(38);
     const actual = Object.fromEntries(
       tools.map((tool) => [tool.href, CATEGORY_SLUGS[tool.category]]),
     );

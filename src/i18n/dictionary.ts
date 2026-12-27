@@ -38,6 +38,7 @@ import type { ColorPaletteSlot, ColorVisionType } from "../lib/color";
 import type { ImageOutputFormat } from "../lib/image-tools";
 import type { ActivityLevel, CalorieSex } from "../lib/calorie";
 import type { SleepMode } from "../lib/sleep";
+import type { PasswordStrength } from "../lib/password";
 
 /*
  * Shared dictionary contract for every registered locale (audit M1, extended
@@ -1189,6 +1190,53 @@ export interface RandomNumberGeneratorToolStrings {
   sections: readonly ProseSectionStrings[];
 }
 
+/** Password Generator page labels and interface strings. */
+export interface PasswordGeneratorToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  lengthLabel: string;
+  lengthHint: string;
+  charsetsLegend: string;
+  lowercaseLabel: string;
+  lowercaseHint: string;
+  uppercaseLabel: string;
+  uppercaseHint: string;
+  numbersLabel: string;
+  numbersHint: string;
+  symbolsLabel: string;
+  symbolsHint: string;
+  excludeAmbiguousLabel: string;
+  excludeAmbiguousHint: string;
+  generate: string;
+  copy: string;
+  copied: string;
+  copyFailed: string;
+  resultsHeading: string;
+  strengthLabel: string;
+  strengthLabels: Record<PasswordStrength, string>;
+  /** Entropy readout; token: {bits}. */
+  entropyValue: string;
+  entropyCaption: string;
+  privacyTitle: string;
+  privacyBody: string;
+  errors: {
+    length: string;
+    charsets: string;
+    unsupportedTitle: string;
+    unsupportedBody: string;
+  };
+  /** Explanation sections rendered by ProseText below the tool. */
+  sections: readonly ProseSectionStrings[];
+}
+
 /** Word Counter page labels and interface strings. */
 export interface WordCounterToolStrings {
   title: string;
@@ -2187,6 +2235,7 @@ export interface ToolsStrings {
   uuidGenerator: UuidGeneratorToolStrings;
   hashGenerator: HashGeneratorToolStrings;
   randomNumberGenerator: RandomNumberGeneratorToolStrings;
+  passwordGenerator: PasswordGeneratorToolStrings;
   wordCounter: WordCounterToolStrings;
   characterCounter: CharacterCounterToolStrings;
   caseConverter: CaseConverterToolStrings;

@@ -324,6 +324,12 @@ describe("searchTools", () => {
   });
 
   it("finds the developer tools by name and keyword", () => {
+    expect(searchTools("password", tools).map((tool) => tool.href)).toEqual([
+      "/password-generator",
+    ]);
+    expect(searchTools("passphrase", tools).map((tool) => tool.href)).toEqual([
+      "/password-generator",
+    ]);
     expect(searchTools("base64", tools).map((tool) => tool.href)).toEqual([
       "/base64-encoder",
     ]);
@@ -363,6 +369,7 @@ describe("searchTools", () => {
       "/uuid-generator",
       "/hash-generator",
       "/random-number-generator",
+      "/password-generator",
       "/xml-formatter",
     ]);
   });
@@ -608,6 +615,9 @@ describe("localized search catalogs", () => {
       searchTools("número aleatorio", catalog).map((tool) => tool.href),
     ).toEqual(["/random-number-generator"]);
     expect(
+      searchTools("generador de contraseñas", catalog).map((tool) => tool.href),
+    ).toEqual(["/password-generator"]);
+    expect(
       searchTools("herramientas de desarrollo", catalog).map(
         (tool) => tool.href,
       ),
@@ -618,6 +628,7 @@ describe("localized search catalogs", () => {
       "/uuid-generator",
       "/hash-generator",
       "/random-number-generator",
+      "/password-generator",
       "/xml-formatter",
     ]);
   });

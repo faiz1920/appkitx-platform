@@ -2997,7 +2997,7 @@ export const es: Dictionary = {
             "Los saltos de línea, los espacios finales y las mayúsculas son significativos: `abc`, `ABC` y `abc ` producen hashes distintos.",
             "La interfaz rechaza la entrada vacía; las funciones SHA-2 tienen un resumen definido para la cadena vacía, pero esta página exige texto.",
             "La salida hexadecimal siempre está en minúsculas. Compara el resumen completo, no un prefijo corto, al comprobar la integridad.",
-            "Para codificar un hash y transportarlo, usa el [codificador Base64](/base64-encoder); para crear un identificador en lugar de un resumen, usa el [generador de UUID](/uuid-generator).",
+            "Para codificar un hash y transportarlo, usa el [codificador Base64](/base64-encoder); para crear un identificador en lugar de un resumen, usa el [generador de UUID](/uuid-generator); para un secreto como una contraseña, usa el [generador de contraseñas](/password-generator) en lugar de un hash rápido.",
           ],
         },
       ],
@@ -3084,7 +3084,7 @@ export const es: Dictionary = {
           heading: "Cómo usar los resultados",
           paragraphs: [
             "Orden ascendente solo cambia el orden de presentación, así que puedes leer el mismo lote de menor a mayor sin volver a generarlo. Copia un valor desde su fila o todo el lote con Copiar todo.",
-            "Los valores generados y el rango se quedan en la página. No se sube nada, no se guarda nada y no se envía nada a analíticas. Para crear identificadores, usa el [generador de UUID](/uuid-generator); para comprobar archivos descargados, usa el [generador de hash](/hash-generator).",
+            "Los valores generados y el rango se quedan en la página. No se sube nada, no se guarda nada y no se envía nada a analíticas. Para crear identificadores, usa el [generador de UUID](/uuid-generator); para comprobar archivos descargados, usa el [generador de hash](/hash-generator); para crear un secreto fuerte, usa el [generador de contraseñas](/password-generator).",
           ],
         },
         {
@@ -3094,6 +3094,99 @@ export const es: Dictionary = {
             "El cero y los valores negativos son válidos; un rango puede cruzar el cero.",
             "Hasta 100 números por lote. Vuelve a generar para obtener otro lote.",
             "Si el navegador no puede ofrecer una fuente aleatoria, la generación se desactiva en lugar de usar un método menos seguro.",
+          ],
+        },
+      ],
+    },
+    passwordGenerator: {
+      title: "Generador de contraseñas — AppKitX",
+      metaDescription:
+        "Generador de contraseñas gratis: crea contraseñas aleatorias en tu navegador con Web Crypto, elige longitud y conjuntos de caracteres, excluye caracteres ambiguos y cópialas con una estimación de entropía y fortaleza.",
+      name: "Generador de contraseñas",
+      description:
+        "Genera contraseñas aleatorias con la fuente criptográfica de tu navegador, longitud y conjuntos de caracteres seleccionables y una estimación de entropía; nada sale de esta página.",
+      cardDescription:
+        "Genera contraseñas aleatorias con conjuntos de caracteres seleccionables y una estimación de entropía.",
+      keywords: [
+        "contraseña",
+        "generador de contraseñas",
+        "contraseña segura",
+        "contraseña aleatoria",
+        "clave segura",
+        "frase de contraseña",
+        "conjuntos de caracteres",
+        "entropía",
+      ],
+      lengthLabel: "Longitud de la contraseña",
+      lengthHint: "Elige entre 8 y 64 caracteres. Por defecto, 16.",
+      charsetsLegend: "Conjuntos de caracteres",
+      lowercaseLabel: "Letras minúsculas",
+      lowercaseHint: "a–z",
+      uppercaseLabel: "Letras mayúsculas",
+      uppercaseHint: "A–Z",
+      numbersLabel: "Números",
+      numbersHint: "0–9",
+      symbolsLabel: "Símbolos",
+      symbolsHint: "Puntuación ASCII común.",
+      excludeAmbiguousLabel: "Excluir caracteres ambiguos",
+      excludeAmbiguousHint:
+        "Omite 0, O, 1, l e I para que la contraseña sea más fácil de leer en voz alta.",
+      generate: "Generar contraseña",
+      copy: "Copiar contraseña",
+      copied: "Copiado al portapapeles.",
+      copyFailed:
+        "No se pudo copiar: selecciona la contraseña y cópiala manualmente.",
+      resultsHeading: "Contraseña generada",
+      strengthLabel: "Fortaleza",
+      strengthLabels: {
+        weak: "Débil",
+        fair: "Aceptable",
+        strong: "Fuerte",
+        veryStrong: "Muy fuerte",
+      },
+      entropyValue: "{bits} bits de entropía estimada",
+      entropyCaption:
+        "Se estima a partir de la longitud de la contraseña y del tamaño del conjunto de caracteres seleccionado. Es una orientación, no una garantía.",
+      privacyTitle: "Generada localmente",
+      privacyBody:
+        "Las contraseñas proceden del generador aleatorio Web Crypto de tu navegador. No se envían a ningún servidor, no se guardan ni se registran; copia la contraseña antes de cerrar o recargar la página.",
+      errors: {
+        length: "Introduce un número entero del 8 al 64.",
+        charsets: "Selecciona al menos un conjunto de caracteres.",
+        unsupportedTitle: "Web Crypto no está disponible",
+        unsupportedBody:
+          "Este navegador no ofrece un generador criptográfico de números aleatorios, así que no se pueden crear contraseñas seguras. Prueba una versión actual de Chrome, Firefox, Safari o Edge.",
+      },
+      sections: [
+        {
+          heading: "Cómo funciona",
+          paragraphs: [
+            "Elige una longitud de 8 a 64, marca al menos un conjunto de caracteres y pulsa Generar contraseña. Se toma al menos un carácter de cada conjunto seleccionado, el resto procede del conjunto combinado y el resultado se mezcla antes de mostrarse.",
+          ],
+        },
+        {
+          heading: "Entropía y fortaleza",
+          paragraphs: [
+            "La entropía estimada multiplica la longitud de la contraseña por el logaritmo en base 2 del tamaño del conjunto de caracteres. Añadir longitud suele aumentar la fortaleza más rápido que añadir caracteres poco habituales, porque cada carácter extra multiplica el número de combinaciones posibles.",
+            "Las etiquetas son una orientación aproximada, no una garantía. La seguridad real también depende de usar una contraseña única para cada cuenta, guardarla en un gestor de contraseñas y activar la autenticación multifactor cuando esté disponible. Una frase de contraseña larga formada por palabras sin relación también puede ser fuerte.",
+          ],
+        },
+        {
+          heading: "Usar las contraseñas con seguridad",
+          paragraphs: [
+            "No reutilices una contraseña entre servicios y no envíes contraseñas generadas por correo electrónico o chat. Pega el valor directamente en el campo de contraseña del servicio o en tu gestor de contraseñas. Las contraseñas de cuenta deben guardarse con un algoritmo lento y con sal para hash de contraseñas, como Argon2, scrypt o bcrypt; un resumen rápido del [generador de hash](/hash-generator) sirve para sumas de comprobación, no para almacenar contraseñas. Para un identificador aleatorio en lugar de un secreto, consulta el [generador de UUID](/uuid-generator) o usa el [generador de números aleatorios](/random-number-generator) para obtener números sin sesgo.",
+          ],
+        },
+        {
+          heading: "Privacidad y supuestos",
+          paragraphs: [
+            "El generador funciona por completo en esta página. Ninguna contraseña se sube, se guarda en el almacenamiento local, se escribe en cookies ni se incluye en eventos de analítica. Recargar o cerrar la página borra el valor mostrado.",
+          ],
+          items: [
+            "La longitud debe ser un número entero del 8 al 64; por defecto es 16.",
+            "Debe quedar seleccionado al menos un conjunto de caracteres, y se incluye al menos un carácter de cada conjunto seleccionado.",
+            "Los símbolos proceden de un conjunto fijo de puntuación ASCII y las contraseñas no contienen espacios.",
+            "Si Web Crypto no está disponible, la generación se detiene en lugar de recurrir a una fuente aleatoria más débil.",
           ],
         },
       ],

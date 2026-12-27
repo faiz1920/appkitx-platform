@@ -2944,7 +2944,7 @@ export const zh: Dictionary = {
             "行结尾、尾随空格和字母大小写都很重要：`abc`、`ABC` 和 `abc ` 生成不同的哈希值。",
             "接口拒绝空输入；底层 SHA-2 函数确实为空字符串定义了摘要，但此页面需要文本。",
             "十六进制输出始终为小写。检查完整性时，比较完整的摘要，而不是缩短的前缀。",
-            "要对哈希进行编码以进行传输，请使用 [Base64 编码器](/base64-encoder)；要创建标识符而不是摘要，请使用 [UUID 生成器](/uuid-generator)。",
+            "要对哈希进行编码以进行传输，请使用 [Base64 编码器](/base64-encoder)；要创建标识符而不是摘要，请使用 [UUID 生成器](/uuid-generator)；如果需要像密码这样的机密，请使用[密码生成器](/password-generator)，而不是快速哈希。",
           ],
         },
       ],
@@ -3027,7 +3027,7 @@ export const zh: Dictionary = {
           heading: "如何使用结果",
           paragraphs: [
             "升序排序仅更改显示顺序，因此同一批次可以从最低到最高读取，而无需重新生成。从其行中复制单个值或使用“全部复制”复制整个批次。",
-            "生成的值和范围保留在页面上。不会上传、存储任何内容或将任何内容添加到分析中。要创建标识符，请使用 [UUID 生成器](/uuid-generator);要检查下载的文件，请使用[哈希生成器](/hash-generator)。",
+            "生成的值和范围保留在页面上。不会上传、存储任何内容或将任何内容添加到分析中。要创建标识符，请使用 [UUID 生成器](/uuid-generator);要检查下载的文件，请使用[哈希生成器](/hash-generator);要创建强机密，请使用[密码生成器](/password-generator)。",
           ],
         },
         {
@@ -3037,6 +3037,95 @@ export const zh: Dictionary = {
             "零和负值有效；范围可能会过零。",
             "每批最多 100 个号码。再次生成另一批。",
             "如果浏览器无法提供随机源，则生成将被禁用，而不是回退到较弱的方法。",
+          ],
+        },
+      ],
+    },
+    passwordGenerator: {
+      title: "密码生成器 — AppKitX",
+      metaDescription:
+        "免费密码生成器：使用浏览器的 Web Crypto 随机生成密码，可选择长度和字符集、排除易混淆字符，并复制密码及查看熵值和强度估算。",
+      name: "密码生成器",
+      description:
+        "使用浏览器的加密随机源生成随机密码，可设置长度和字符集，并查看熵值估算——所有操作都在本页完成，不会发送任何内容。",
+      cardDescription: "生成随机密码，可选字符集并查看熵值估算。",
+      keywords: [
+        "密码",
+        "密码生成器",
+        "强密码",
+        "随机密码",
+        "安全密码",
+        "口令",
+        "字符集",
+        "熵",
+      ],
+      lengthLabel: "密码长度",
+      lengthHint: "选择 8 到 64 个字符，默认为 16。",
+      charsetsLegend: "字符集",
+      lowercaseLabel: "小写字母",
+      lowercaseHint: "a–z",
+      uppercaseLabel: "大写字母",
+      uppercaseHint: "A–Z",
+      numbersLabel: "数字",
+      numbersHint: "0–9",
+      symbolsLabel: "符号",
+      symbolsHint: "常用 ASCII 标点符号。",
+      excludeAmbiguousLabel: "排除易混淆字符",
+      excludeAmbiguousHint: "去掉 0、O、1、l 和 I，便于口头读出密码。",
+      generate: "生成密码",
+      copy: "复制密码",
+      copied: "已复制到剪贴板。",
+      copyFailed: "复制失败——请选中密码并手动复制。",
+      resultsHeading: "生成的密码",
+      strengthLabel: "强度",
+      strengthLabels: {
+        weak: "弱",
+        fair: "一般",
+        strong: "强",
+        veryStrong: "很强",
+      },
+      entropyValue: "预计熵值 {bits} 比特",
+      entropyCaption: "根据密码长度和所选字符池大小估算，仅供参考，并非保证。",
+      privacyTitle: "本地生成",
+      privacyBody:
+        "密码来自浏览器的 Web Crypto 随机数生成器。不会发送到服务器、保存或记录日志；关闭或刷新页面前请先复制密码。",
+      errors: {
+        length: "请输入 8 到 64 之间的整数。",
+        charsets: "请至少选择一种字符集。",
+        unsupportedTitle: "Web Crypto 不可用",
+        unsupportedBody:
+          "此浏览器未提供加密随机数生成器，因此无法创建安全密码。请尝试最新版本的 Chrome、Firefox、Safari 或 Edge。",
+      },
+      sections: [
+        {
+          heading: "使用方法",
+          paragraphs: [
+            "选择 8 到 64 的长度，勾选至少一种字符集，然后点击“生成密码”。每个已选字符集至少会抽取一个字符，其余字符从合并后的字符池中抽取，最后打乱顺序后再显示。",
+          ],
+        },
+        {
+          heading: "熵值与强度",
+          paragraphs: [
+            "预计熵值等于密码长度乘以字符池大小的以 2 为底的对数。增加长度通常比加入生僻字符更能提升强度，因为每增加一个字符，可能的组合数就会成倍增加。",
+            "这些标签只是粗略参考，并非保证。实际安全还取决于为每个账户使用独立密码、用密码管理器保存密码，以及在支持时开启多因素认证。由互不相关词语组成的长口令也可以很强。",
+          ],
+        },
+        {
+          heading: "安全使用密码",
+          paragraphs: [
+            "不要在多个服务中重复使用密码，也不要通过电子邮件或聊天发送生成的密码。请直接将密码粘贴到服务的密码框或密码管理器中。账户密码应使用带盐的慢速密码哈希算法保存，例如 Argon2、scrypt 或 bcrypt；[哈希生成器](/hash-generator)生成的快速摘要适用于校验和，不适合存储密码。如果需要的是随机标识符而不是机密，请使用 [UUID 生成器](/uuid-generator)，或用[随机数生成器](/random-number-generator)抽取无偏随机数。",
+          ],
+        },
+        {
+          heading: "隐私与前提",
+          paragraphs: [
+            "生成器完全在本页运行。密码不会被上传、写入本地存储或 Cookie，也不会包含在分析事件中。刷新或关闭页面会清除显示的值。",
+          ],
+          items: [
+            "长度必须是 8 到 64 的整数，默认值为 16。",
+            "必须至少保留一种字符集，并且每个已选字符集至少包含一个字符。",
+            "符号来自固定的 ASCII 标点集合，密码中不包含空格。",
+            "如果 Web Crypto 不可用，生成会停止，而不会退回到较弱的随机源。",
           ],
         },
       ],

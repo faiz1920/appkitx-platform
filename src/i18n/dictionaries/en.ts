@@ -2962,7 +2962,7 @@ export const en: Dictionary = {
             "Line endings, trailing spaces and letter case are significant: `abc`, `ABC` and `abc ` produce different hashes.",
             "The interface rejects empty input; the underlying SHA-2 functions do have defined digests for the empty string, but this page requires text.",
             "Hexadecimal output is always lowercase. Compare the complete digest, not a shortened prefix, when checking integrity.",
-            "To encode a hash for transport, use the [Base64 encoder](/base64-encoder); to create an identifier instead of a digest, use the [UUID generator](/uuid-generator).",
+            "To encode a hash for transport, use the [Base64 encoder](/base64-encoder); to create an identifier instead of a digest, use the [UUID generator](/uuid-generator); for a secret such as a password, use the [password generator](/password-generator) rather than a fast hash.",
           ],
         },
       ],
@@ -3048,7 +3048,7 @@ export const en: Dictionary = {
           heading: "How to use the results",
           paragraphs: [
             "Sort ascending changes only the display order, so the same batch can be read from lowest to highest without being regenerated. Copy a single value from its row or copy the whole batch with Copy all.",
-            "Generated values and the range stay on the page. Nothing is uploaded, stored, or added to analytics. To create identifiers, use the [UUID generator](/uuid-generator); to check downloaded files, use the [hash generator](/hash-generator).",
+            "Generated values and the range stay on the page. Nothing is uploaded, stored, or added to analytics. To create identifiers, use the [UUID generator](/uuid-generator); to check downloaded files, use the [hash generator](/hash-generator); to create a strong secret, use the [password generator](/password-generator).",
           ],
         },
         {
@@ -3058,6 +3058,98 @@ export const en: Dictionary = {
             "Zero and negative values are valid; a range may cross zero.",
             "Up to 100 numbers per batch. Generate again for another batch.",
             "If the browser cannot provide a random source, generation is disabled instead of falling back to a weaker method.",
+          ],
+        },
+      ],
+    },
+    passwordGenerator: {
+      title: "Password Generator — AppKitX",
+      metaDescription:
+        "Free password generator: create random passwords in your browser with Web Crypto, choose length and character sets, exclude ambiguous characters, and copy with an entropy and strength estimate.",
+      name: "Password Generator",
+      description:
+        "Generate random passwords with your browser's cryptographic random source, selectable length and character sets, and an entropy estimate — nothing leaves this page.",
+      cardDescription:
+        "Generate random passwords with selectable character sets and an entropy estimate.",
+      keywords: [
+        "password",
+        "password generator",
+        "strong password",
+        "random password",
+        "secure password",
+        "passphrase",
+        "character sets",
+        "entropy",
+      ],
+      lengthLabel: "Password length",
+      lengthHint: "Choose from 8 to 64 characters. Default is 16.",
+      charsetsLegend: "Character sets",
+      lowercaseLabel: "Lowercase letters",
+      lowercaseHint: "a–z",
+      uppercaseLabel: "Uppercase letters",
+      uppercaseHint: "A–Z",
+      numbersLabel: "Numbers",
+      numbersHint: "0–9",
+      symbolsLabel: "Symbols",
+      symbolsHint: "Common ASCII punctuation.",
+      excludeAmbiguousLabel: "Exclude ambiguous characters",
+      excludeAmbiguousHint:
+        "Leaves out 0, O, 1, l, and I to make passwords easier to read aloud.",
+      generate: "Generate password",
+      copy: "Copy password",
+      copied: "Copied to clipboard.",
+      copyFailed: "Copy failed — select the password and copy it manually.",
+      resultsHeading: "Generated password",
+      strengthLabel: "Strength",
+      strengthLabels: {
+        weak: "Weak",
+        fair: "Fair",
+        strong: "Strong",
+        veryStrong: "Very strong",
+      },
+      entropyValue: "{bits} bits estimated entropy",
+      entropyCaption:
+        "Estimated from the password length and the size of the selected character pool. A guide, not a guarantee.",
+      privacyTitle: "Generated locally",
+      privacyBody:
+        "Passwords come from your browser's Web Crypto random generator. Nothing is sent to a server, stored, or logged; copy the password before closing or reloading the page.",
+      errors: {
+        length: "Enter a whole number from 8 to 64.",
+        charsets: "Select at least one character set.",
+        unsupportedTitle: "Web Crypto is unavailable",
+        unsupportedBody:
+          "This browser does not provide a cryptographic random number generator, so secure passwords cannot be created. Try a current version of Chrome, Firefox, Safari, or Edge.",
+      },
+      sections: [
+        {
+          heading: "How it works",
+          paragraphs: [
+            "Choose a length from 8 to 64, pick at least one character set, and select Generate password. At least one character is drawn from each selected set, the rest come from the combined pool, and the result is shuffled before it appears.",
+          ],
+        },
+        {
+          heading: "Entropy and strength",
+          paragraphs: [
+            "Estimated entropy multiplies the password length by the base-2 logarithm of the character pool size. Adding length usually increases strength faster than adding unusual characters, because every extra character multiplies the number of possible combinations.",
+            "The labels are a rough guide, not a guarantee. Real-world safety also depends on using a unique password for every account, keeping it in a password manager, and turning on multi-factor authentication where it is offered. A long passphrase made of unrelated words can also be strong.",
+          ],
+        },
+        {
+          heading: "Using passwords safely",
+          paragraphs: [
+            "Never reuse a password across services, and do not send generated passwords through email or chat. Paste the value straight into the service's password field or your password manager. Account passwords should be stored with a slow, salted password-hashing algorithm such as Argon2, scrypt, or bcrypt; a fast digest from a [hash generator](/hash-generator) is meant for checksums, not password storage. For a random identifier instead of a secret, see the [UUID generator](/uuid-generator), or use the [random number generator](/random-number-generator) to draw unbiased numbers.",
+          ],
+        },
+        {
+          heading: "Privacy and assumptions",
+          paragraphs: [
+            "The generator runs entirely in this page. No password is uploaded, stored in local storage, written to cookies, or included in analytics events. Reloading or closing the page clears the shown value.",
+          ],
+          items: [
+            "Length must be a whole number from 8 to 64; the default is 16.",
+            "At least one character set must stay selected, and at least one character from each selected set is included.",
+            "Symbols come from a fixed ASCII punctuation set, and passwords contain no spaces.",
+            "If Web Crypto is unavailable, generation stops instead of falling back to a weaker random source.",
           ],
         },
       ],
