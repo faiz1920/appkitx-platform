@@ -133,7 +133,7 @@ describe("buildWebSiteJsonLd", () => {
 describe("buildOrganizationJsonLd", () => {
   const input = {
     url: "https://appkitx.com/",
-    logoUrl: "https://appkitx.com/favicon.svg",
+    logoUrl: "https://appkitx.com/brand/appkitx-icon.png",
     email: "appkitx@gmail.com",
   };
 
@@ -146,7 +146,7 @@ describe("buildOrganizationJsonLd", () => {
       url: "https://appkitx.com/",
       logo: {
         "@type": "ImageObject",
-        url: "https://appkitx.com/favicon.svg",
+        url: "https://appkitx.com/brand/appkitx-icon.png",
       },
       email: "appkitx@gmail.com",
       description:
@@ -160,7 +160,7 @@ describe("buildOrganizationJsonLd", () => {
       /must not be empty/,
     );
     expect(() =>
-      buildOrganizationJsonLd({ ...input, logoUrl: "/favicon.svg" }),
+      buildOrganizationJsonLd({ ...input, logoUrl: "/brand/appkitx-icon.png" }),
     ).toThrow(/absolute URL/);
     expect(() => buildOrganizationJsonLd({ ...input, email: " " })).toThrow(
       /must not be empty/,

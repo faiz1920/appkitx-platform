@@ -105,7 +105,7 @@ const organizationJsonLd = noindex
   ? null
   : buildOrganizationJsonLd({
       url: siteUrl("/", Astro.site),
-      logoUrl: siteAssetUrl("/favicon.svg", Astro.site),
+      logoUrl: siteAssetUrl("/brand/appkitx-icon.png", Astro.site),
       email: CONTACT_EMAIL,
     });
 const documents = organizationJsonLd ? [organizationJsonLd, ...jsonLd] : jsonLd;
@@ -133,6 +133,7 @@ const documents = organizationJsonLd ? [organizationJsonLd, ...jsonLd] : jsonLd;
       crossorigin="anonymous"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/brand/appkitx-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     {alternates.map((link) => (

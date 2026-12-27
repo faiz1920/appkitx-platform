@@ -1,12 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#0f766e" />
-  <text
-    x="16"
-    y="22"
-    font-family="system-ui, sans-serif"
-    font-size="18"
-    font-weight="600"
-    fill="#ffffff"
-    text-anchor="middle"
-  >A</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="AppKitX symbol">
+  <rect width="120" height="120" rx="28" fill="#0f766e"/>
+  <polygon points="24,24 96,96 102.6,89.4 30.6,17.4" fill="#ffffff"/>
+  <polygon points="24,24 96,96 89.4,102.6 17.4,30.6" fill="#e2e8f0"/>
+  <polygon points="89.4,17.4 17.4,89.4 30.6,102.6 102.6,30.6" fill="#0f766e" stroke="#0f766e" stroke-width="6.5" stroke-linejoin="miter"/>
+  <polygon points="96,24 24,96 30.6,102.6 102.6,30.6" fill="#0f172a"/>
+  <polygon points="96,24 24,96 17.4,89.4 89.4,17.4" fill="#334155"/>
 </svg>

@@ -37,11 +37,13 @@ Tool visuals are live UI or original SVG diagrams.
 
 ## Original assets
 
-- AppKitX wordmark and logo mark: original works of the project, all rights reserved.
-  The final logo mark is pending design; the wordmark is approved for interim use.
+- AppKitX "Folded X" logo mark, outlined wordmark, and icon lockups: original works
+  of the project, all rights reserved. The light and dark SVG lockups ship as
+  `public/brand/appkitx-logo.svg` and `public/brand/appkitx-logo-dark.svg`; the
+  icon mark drives `public/favicon.svg` and `public/brand/appkitx-icon.png`.
 - Social preview image (`public/images/appkitx-og.png`): original AppKitX artwork
-  built from the project wordmark, logo mark, and design tokens. No stock imagery
-  or third-party artwork is included.
+  built from the Folded X logo, brand palette, Inter, and JetBrains Mono tokens.
+  No stock imagery or third-party artwork is included.
 
 ## Policy
 

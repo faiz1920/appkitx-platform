@@ -309,3 +309,48 @@ test("navigation and footer links show pressed states", async ({ page }) => {
   await page.mouse.move(4, 4);
   await page.mouse.up();
 });
+
+test("global nav uses the AppKitX Folded X logo with brand icon metadata", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const logoLink = page
+    .getByRole("banner")
+    .getByRole("link", { name: "AppKitX" });
+  await expect(logoLink).toHaveAttribute("href", "/");
+
+  const logo = logoLink.locator("img");
+  await expect(logo).toBeVisible();
+  await expect(logo).toHaveAttribute("src", "/brand/appkitx-logo.svg");
+  await expect(logo).toHaveAttribute("alt", "AppKitX");
+  expect(
+    await logo.evaluate(
+      (image: HTMLImageElement) => image.complete && image.naturalWidth > 0,
+    ),
+  ).toBe(true);
+
+  const box = await logo.boundingBox();
+  expect(Math.round(box?.height ?? 0)).toBe(48);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+    "href",
+    "/favicon.svg",
+  );
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+    "href",
+    "/brand/appkitx-icon.png",
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://appkitx.com/images/appkitx-og.png",
+  );
+
+  await page.getByRole("banner").screenshot({
+    path: "test-results/brand-logo-header.png",
+  });
+
+  await page.goto("/es/");
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: "AppKitX" }),
+  ).toHaveAttribute("href", "/es/");
+});

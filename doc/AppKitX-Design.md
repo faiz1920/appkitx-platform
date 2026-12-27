@@ -326,7 +326,7 @@ WCAG 2.2 AA baseline. These are requirements, not guidelines:
 ### Global navigation
 
 - White surface, `1px` border-bottom (`--color-border-subtle`), height `--layout-nav-height` (64px), sticky.
-- Left: AppKitX logo (original mark + wordmark, Inter 600 18px, `--color-text-primary`).
+- Left: AppKitX logo (Folded X mark + outlined wordmark, `/brand/appkitx-logo.svg`, 48px high at 356×152 intrinsic size). Dark surfaces use `/brand/appkitx-logo-dark.svg` when a dark theme is added.
 - Center/right: primary links (Tools, Categories) in `--text-label`, `--color-text-secondary`; hover → `--color-text-primary`. Each links to its homepage section from every page.
 - Right: **search trigger** — the visual anchor of the nav: 44px outlined button (border-control, radius-md) with search icon, "Search" label, and a `⌘K` hint in a `--color-surface-muted` chip with `--color-text-secondary` text. Opens the search palette.
 - Next to the search trigger (desktop): **language switcher** — 44px outlined disclosure button with a globe icon, the visible current language, and a chevron. See Language switcher.
@@ -520,7 +520,7 @@ Local file tools extend the same Precision grammar without uploading files:
 
 - **Fonts**: Inter and JetBrains Mono via Fontsource, SIL OFL 1.1, self-hosted. No proprietary fonts, no CDN loading.
 - **Icons**: Lucide (ISC license). Retain the copyright and license notice — see `LICENSES.md`. Icons render inline as SVG at 16/20/24px with `stroke-width: 2`, color `currentColor`.
-- **Logo**: the AppKitX wordmark and mark are original works. The final logo mark is pending design; the wordmark (Inter 600) is approved for interim use.
+- **Logo**: the AppKitX "Folded X" mark and outlined wordmark are original works of the project. Light and dark lockups ship as `/brand/appkitx-logo.svg` and `/brand/appkitx-logo-dark.svg`; the icon mark is `/favicon.svg` and `/brand/appkitx-icon.png` (also the Apple touch icon and Organization logo). The identity uses Teal `#0F766E`, Ink `#0F172A`, Canvas `#F8FAFC`, and Mint `#5EEAD4` on dark surfaces.
 - **Imagery**: no stock photography or third-party illustrations. Tool visuals are live UI or original SVG diagrams only.
 - **Policy**: any new third-party asset (icon set, illustration, font, image) requires its source and license documented in `LICENSES.md` before merge. Public accessibility of an asset does not imply a license to use it.
 

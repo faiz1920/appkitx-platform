@@ -102,7 +102,7 @@ test("homepage exposes Open Graph, Twitter, and WebSite structured data", async 
     url: "https://appkitx.com/",
     logo: {
       "@type": "ImageObject",
-      url: "https://appkitx.com/favicon.svg",
+      url: "https://appkitx.com/brand/appkitx-icon.png",
     },
     email: "appkitx@gmail.com",
     description:
