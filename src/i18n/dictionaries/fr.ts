@@ -3103,7 +3103,7 @@ export const fr: Dictionary = {
             "Les fins de ligne, les espaces de fin et la casse des lettres sont importants : `abc`, `ABC` et `abc ` produisent des hachages différents.",
             "L'interface rejette les entrées vides ; les fonctions SHA-2 sous-jacentes ont défini des résumés pour la chaîne vide, mais cette page nécessite du texte.",
             "La sortie hexadécimale est toujours en minuscules. Comparez le résumé complet, et non un préfixe abrégé, lors de la vérification de l'intégrité.",
-            "Pour encoder un hachage pour le transport, utilisez l'[encodeur Base64](/base64-encoder); pour créer un identifiant au lieu d'un résumé, utilisez le [générateur d'UUID](/uuid-generator).",
+            "Pour encoder un hachage pour le transport, utilisez l'[encodeur Base64](/base64-encoder); pour créer un identifiant au lieu d'un résumé, utilisez le [générateur d'UUID](/uuid-generator); pour un secret comme un mot de passe, utilisez le [générateur de mots de passe](/password-generator) plutôt qu'un hachage rapide.",
           ],
         },
       ],
@@ -3191,7 +3191,7 @@ export const fr: Dictionary = {
           heading: "Comment utiliser les résultats",
           paragraphs: [
             "Le tri croissant modifie uniquement l'ordre d'affichage, de sorte qu'un même lot peut être lu du plus bas au plus élevé sans être régénéré. Copiez une seule valeur de sa ligne ou copiez l'ensemble du lot avec Copier tout.",
-            "Les valeurs générées et la plage restent sur la page. Rien n'est téléchargé, stocké ou ajouté aux analyses. Pour créer des identifiants, utilisez le [générateur d'UUID](/uuid-generator); pour vérifier les fichiers téléchargés, utilisez le [générateur de hachage](/hash-generator).",
+            "Les valeurs générées et la plage restent sur la page. Rien n'est téléchargé, stocké ou ajouté aux analyses. Pour créer des identifiants, utilisez le [générateur d'UUID](/uuid-generator); pour vérifier les fichiers téléchargés, utilisez le [générateur de hachage](/hash-generator); pour créer un secret fort, utilisez le [générateur de mots de passe](/password-generator).",
           ],
         },
         {
@@ -3201,6 +3201,99 @@ export const fr: Dictionary = {
             "Les valeurs nulles et négatives sont valides ; une plage peut dépasser zéro.",
             "Jusqu'à 100 numéros par lot. Générez à nouveau pour un autre lot.",
             "Si le navigateur ne peut pas fournir de source aléatoire, la génération est désactivée au lieu de revenir à une méthode plus faible.",
+          ],
+        },
+      ],
+    },
+    passwordGenerator: {
+      title: "Générateur de mots de passe — AppKitX",
+      metaDescription:
+        "Générateur de mots de passe gratuit : créez des mots de passe aléatoires dans votre navigateur avec Web Crypto, choisissez la longueur et les jeux de caractères, excluez les caractères ambigus et copiez le résultat avec une estimation d'entropie et de robustesse.",
+      name: "Générateur de mots de passe",
+      description:
+        "Générez des mots de passe aléatoires avec la source cryptographique de votre navigateur, une longueur et des jeux de caractères au choix, et une estimation d'entropie — rien ne quitte cette page.",
+      cardDescription:
+        "Générez des mots de passe aléatoires avec des jeux de caractères au choix et une estimation d'entropie.",
+      keywords: [
+        "mot de passe",
+        "générateur de mots de passe",
+        "mot de passe fort",
+        "mot de passe aléatoire",
+        "mot de passe sécurisé",
+        "phrase de passe",
+        "jeux de caractères",
+        "entropie",
+      ],
+      lengthLabel: "Longueur du mot de passe",
+      lengthHint: "Choisissez entre 8 et 64 caractères. Par défaut, 16.",
+      charsetsLegend: "Jeux de caractères",
+      lowercaseLabel: "Lettres minuscules",
+      lowercaseHint: "a–z",
+      uppercaseLabel: "Lettres majuscules",
+      uppercaseHint: "A–Z",
+      numbersLabel: "Chiffres",
+      numbersHint: "0–9",
+      symbolsLabel: "Symboles",
+      symbolsHint: "Ponctuation ASCII courante.",
+      excludeAmbiguousLabel: "Exclure les caractères ambigus",
+      excludeAmbiguousHint:
+        "Retire 0, O, 1, l et I pour faciliter la lecture à voix haute.",
+      generate: "Générer un mot de passe",
+      copy: "Copier le mot de passe",
+      copied: "Copié dans le presse-papiers.",
+      copyFailed:
+        "Échec de la copie — sélectionnez le mot de passe et copiez-le manuellement.",
+      resultsHeading: "Mot de passe généré",
+      strengthLabel: "Robustesse",
+      strengthLabels: {
+        weak: "Faible",
+        fair: "Moyenne",
+        strong: "Forte",
+        veryStrong: "Très forte",
+      },
+      entropyValue: "{bits} bits d'entropie estimée",
+      entropyCaption:
+        "Estimée à partir de la longueur du mot de passe et de la taille du jeu de caractères sélectionné. Une indication, pas une garantie.",
+      privacyTitle: "Généré localement",
+      privacyBody:
+        "Les mots de passe proviennent du générateur aléatoire Web Crypto de votre navigateur. Rien n'est envoyé à un serveur, stocké ni journalisé ; copiez le mot de passe avant de fermer ou de recharger la page.",
+      errors: {
+        length: "Saisissez un nombre entier compris entre 8 et 64.",
+        charsets: "Sélectionnez au moins un jeu de caractères.",
+        unsupportedTitle: "Web Crypto est indisponible",
+        unsupportedBody:
+          "Ce navigateur ne fournit pas de générateur cryptographique de nombres aléatoires ; des mots de passe sûrs ne peuvent donc pas être créés. Essayez une version récente de Chrome, Firefox, Safari ou Edge.",
+      },
+      sections: [
+        {
+          heading: "Fonctionnement",
+          paragraphs: [
+            "Choisissez une longueur de 8 à 64, cochez au moins un jeu de caractères et sélectionnez Générer un mot de passe. Au moins un caractère est tiré de chaque jeu sélectionné, le reste provient de la combinaison de tous les jeux, puis le résultat est mélangé avant de s'afficher.",
+          ],
+        },
+        {
+          heading: "Entropie et robustesse",
+          paragraphs: [
+            "L'entropie estimée multiplie la longueur du mot de passe par le logarithme en base 2 de la taille du jeu de caractères. Augmenter la longueur renforce généralement davantage qu'ajouter des caractères inhabituels, car chaque caractère supplémentaire multiplie le nombre de combinaisons possibles.",
+            "Les libellés sont une indication approximative, pas une garantie. La sécurité réelle dépend aussi de l'emploi d'un mot de passe unique par compte, de son stockage dans un gestionnaire de mots de passe et de l'activation de l'authentification multifacteur lorsqu'elle est proposée. Une longue phrase de passe composée de mots sans rapport peut aussi être solide.",
+          ],
+        },
+        {
+          heading: "Utiliser les mots de passe en sécurité",
+          paragraphs: [
+            "N'utilisez jamais le même mot de passe pour plusieurs services et n'envoyez pas de mots de passe générés par e-mail ou messagerie. Collez la valeur directement dans le champ de mot de passe du service ou dans votre gestionnaire de mots de passe. Les mots de passe de compte doivent être stockés avec un algorithme de hachage lent et salé comme Argon2, scrypt ou bcrypt ; un condensé rapide du [générateur de hachage](/hash-generator) sert aux sommes de contrôle, pas au stockage des mots de passe. Pour un identifiant aléatoire plutôt qu'un secret, consultez le [générateur d'UUID](/uuid-generator) ou utilisez le [générateur de nombres aléatoires](/random-number-generator) pour tirer des nombres sans biais.",
+          ],
+        },
+        {
+          heading: "Confidentialité et hypothèses",
+          paragraphs: [
+            "Le générateur fonctionne entièrement dans cette page. Aucun mot de passe n'est téléversé, stocké dans le stockage local, écrit dans des cookies ni inclus dans des événements d'analyse. Recharger ou fermer la page efface la valeur affichée.",
+          ],
+          items: [
+            "La longueur doit être un nombre entier de 8 à 64 ; la valeur par défaut est 16.",
+            "Au moins un jeu de caractères doit rester sélectionné, et au moins un caractère de chaque jeu sélectionné est inclus.",
+            "Les symboles proviennent d'un ensemble fixe de ponctuation ASCII et les mots de passe ne contiennent pas d'espaces.",
+            "Si Web Crypto est indisponible, la génération s'arrête au lieu de recourir à une source aléatoire plus faible.",
           ],
         },
       ],

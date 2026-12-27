@@ -493,6 +493,25 @@ export const tools: readonly Tool[] = [
     dictionaryKey: "randomNumberGenerator",
   },
   {
+    title: "Password Generator",
+    href: "/password-generator",
+    description:
+      "Generate random passwords with selectable character sets and an entropy estimate.",
+    category: "Developer tools",
+    keywords: [
+      "password",
+      "password generator",
+      "strong password",
+      "random password",
+      "secure password",
+      "passphrase",
+      "character sets",
+      "entropy",
+    ],
+    icon: "key-round",
+    dictionaryKey: "passwordGenerator",
+  },
+  {
     title: "XML Formatter",
     href: "/xml-formatter",
     description: "Format, minify, and validate XML in your browser.",

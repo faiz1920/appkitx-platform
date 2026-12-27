@@ -59,6 +59,11 @@ const REQUIRED_EDGES: ReadonlyArray<readonly [string, string]> = [
   ["/uuid-generator", "/hash-generator"],
   ["/hash-generator", "/base64-encoder"],
   ["/hash-generator", "/uuid-generator"],
+  ["/hash-generator", "/password-generator"],
+  ["/random-number-generator", "/password-generator"],
+  ["/password-generator", "/hash-generator"],
+  ["/password-generator", "/uuid-generator"],
+  ["/password-generator", "/random-number-generator"],
   ["/word-counter", "/case-converter"],
   ["/case-converter", "/word-counter"],
 ];

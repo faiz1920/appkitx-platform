@@ -95,6 +95,7 @@ describe("category membership", () => {
         "/uuid-generator",
         "/hash-generator",
         "/random-number-generator",
+        "/password-generator",
         "/xml-formatter",
       ],
     );
@@ -143,6 +144,7 @@ describe("category membership", () => {
     expect(toolCategory("/uuid-generator")).toBe("Developer tools");
     expect(toolCategory("/hash-generator")).toBe("Developer tools");
     expect(toolCategory("/random-number-generator")).toBe("Developer tools");
+    expect(toolCategory("/password-generator")).toBe("Developer tools");
     expect(toolCategory("/xml-formatter")).toBe("Developer tools");
     expect(toolCategory("/date-calculator")).toBe("Date & time");
     expect(toolCategory("/time-zone-converter")).toBe("Date & time");

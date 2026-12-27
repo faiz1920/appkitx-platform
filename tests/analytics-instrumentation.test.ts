@@ -15,6 +15,7 @@ const TOOL_COMPONENTS = [
   "HashGenerator",
   "JsonFormatter",
   "LoanCalculator",
+  "PasswordGenerator",
   "PercentageCalculator",
   "QrCodeGenerator",
   "RandomNumberGenerator",

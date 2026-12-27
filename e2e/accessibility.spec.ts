@@ -69,6 +69,8 @@ const REPRESENTATIVE_ROUTES = [
   { path: "/calorie-calculator/", lang: "en" },
   { path: "/es/sleep-calculator/", lang: "es" },
   { path: "/health-fitness/", lang: "en" },
+  { path: "/password-generator/", lang: "en" },
+  { path: "/es/password-generator/", lang: "es" },
   { path: "/this-page-does-not-exist/", lang: "en", notFound: true },
 ] as const;
 

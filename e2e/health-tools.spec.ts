@@ -443,7 +443,7 @@ test("health tool pages expose canonical, alternates, structured data, sitemap e
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  expect(urls).toHaveLength(434);
+  expect(urls).toHaveLength(441);
   for (const path of [
     "calorie-calculator",
     "sleep-calculator",
