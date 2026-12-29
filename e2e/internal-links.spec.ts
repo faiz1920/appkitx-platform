@@ -40,9 +40,9 @@ test("all indexable routes keep canonical internal links and working chrome", as
   page,
   request,
 }) => {
-  /* 441 routes with per-page assertions exceed the default 30s on Firefox. */
-  test.setTimeout(1_200_000);
-  expect(INDEXABLE_ROUTES).toHaveLength(441);
+  /* 455 routes with per-page assertions exceed the default 30s on Firefox. */
+  test.setTimeout(1_800_000);
+  expect(INDEXABLE_ROUTES).toHaveLength(455);
 
   const internalPaths = new Set<string>();
 

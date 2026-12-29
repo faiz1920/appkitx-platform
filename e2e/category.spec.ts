@@ -34,7 +34,7 @@ test("the English category page lists the registered calculators", async ({
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Open tool" });
-  await expect(cards).toHaveCount(15);
+  await expect(cards).toHaveCount(17);
   await expect(cards.nth(0)).toContainText("Percentage Calculator");
   await expect(cards.nth(0)).toHaveAttribute("href", "/percentage-calculator/");
   await expect(cards.nth(1)).toContainText("Discount Calculator");
@@ -74,6 +74,13 @@ test("the English category page lists the registered calculators", async ({
   await expect(cards.nth(13)).toHaveAttribute("href", "/tip-calculator/");
   await expect(cards.nth(14)).toContainText("SGPA Calculator");
   await expect(cards.nth(14)).toHaveAttribute("href", "/sgpa-calculator/");
+  await expect(cards.nth(15)).toContainText("Fuel Cost Calculator");
+  await expect(cards.nth(15)).toHaveAttribute("href", "/fuel-cost-calculator/");
+  await expect(cards.nth(16)).toContainText("Electricity Cost Calculator");
+  await expect(cards.nth(16)).toHaveAttribute(
+    "href",
+    "/electricity-cost-calculator/",
+  );
 
   /* The converters belong to another category. */
   await expect(page.getByRole("main").getByText("Unit Converter")).toHaveCount(
@@ -115,7 +122,7 @@ test("the Spanish category page is fully localized", async ({ page }) => {
     .getByRole("main")
     .getByRole("link")
     .filter({ hasText: "Abrir herramienta" });
-  await expect(cards).toHaveCount(15);
+  await expect(cards).toHaveCount(17);
   await expect(cards.nth(0)).toContainText("Calculadora de porcentajes");
   await expect(cards.nth(0)).toHaveAttribute(
     "href",
@@ -171,6 +178,20 @@ test("the Spanish category page is fully localized", async ({ page }) => {
   await expect(cards.nth(13)).toHaveAttribute("href", "/es/tip-calculator/");
   await expect(cards.nth(14)).toContainText("Calculadora de SGPA");
   await expect(cards.nth(14)).toHaveAttribute("href", "/es/sgpa-calculator/");
+  await expect(cards.nth(15)).toContainText(
+    "Calculadora de coste de combustible",
+  );
+  await expect(cards.nth(15)).toHaveAttribute(
+    "href",
+    "/es/fuel-cost-calculator/",
+  );
+  await expect(cards.nth(16)).toContainText(
+    "Calculadora de coste de electricidad",
+  );
+  await expect(cards.nth(16)).toHaveAttribute(
+    "href",
+    "/es/electricity-cost-calculator/",
+  );
 
   await page.screenshot({
     path: "test-results/category-calculators-es.png",

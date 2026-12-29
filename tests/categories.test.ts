@@ -82,6 +82,8 @@ describe("category membership", () => {
       "/marks-calculator",
       "/tip-calculator",
       "/sgpa-calculator",
+      "/fuel-cost-calculator",
+      "/electricity-cost-calculator",
     ]);
     expect(toolsInCategory("Converters").map((tool) => tool.href)).toEqual([
       "/unit-converter",
@@ -138,6 +140,8 @@ describe("category membership", () => {
     expect(toolCategory("/gpa-calculator")).toBe("Calculators");
     expect(toolCategory("/sgpa-calculator")).toBe("Calculators");
     expect(toolCategory("/tip-calculator")).toBe("Calculators");
+    expect(toolCategory("/fuel-cost-calculator")).toBe("Calculators");
+    expect(toolCategory("/electricity-cost-calculator")).toBe("Calculators");
     expect(toolCategory("/unit-converter")).toBe("Converters");
     expect(toolCategory("/speed-converter")).toBe("Converters");
     expect(toolCategory("/qr-code-generator")).toBe("Developer tools");

@@ -454,6 +454,162 @@ export const fr: Dictionary = {
         },
       ],
     },
+    fuelCostCalculator: {
+      title: "Calculateur de coût du carburant — AppKitX",
+      metaDescription:
+        "Calculateur gratuit de coût du carburant : estimez la consommation et le coût d'un trajet à partir de la distance, en L/100 km ou mpg (US/RU), et d'un prix dans n'importe quelle devise.",
+      name: "Calculateur de coût du carburant",
+      description:
+        "Estimez le carburant consommé par un trajet et son coût, avec des L/100 km ou des mpg US/RU et un prix dans n'importe quelle devise.",
+      cardDescription:
+        "Estimez la consommation et le coût d'un trajet selon la distance, l'efficacité et le prix.",
+      keywords: [
+        "coût du carburant",
+        "calculateur de carburant",
+        "coût du trajet",
+        "consommation de carburant",
+        "mpg",
+        "l/100 km",
+        "efficacité énergétique",
+        "prix du carburant",
+        "essence",
+      ],
+      distanceLabel: "Distance du trajet",
+      distanceHint: "La distance parcourue, en kilomètres ou en miles.",
+      efficiencyLabel: "Consommation de carburant",
+      efficiencyHint:
+        "Utilisez L/100 km, mpg (US) ou mpg (RU), selon votre voiture.",
+      priceLabel: "Prix du carburant",
+      priceHint: "Prix par litre ou par gallon dans n'importe quelle devise.",
+      distanceUnitLegend: "Unité de distance",
+      efficiencyUnitLegend: "Unité de consommation",
+      priceUnitLegend: "Unité du prix",
+      priceUnits: {
+        l: "Par litre",
+        galUS: "Par gallon US",
+        galUK: "Par gallon RU",
+      },
+      costLabel: "Coût estimé du carburant",
+      fuelUsedLabel: "Carburant nécessaire",
+      caption:
+        "Un trajet de {distance} {distanceUnit} à {efficiency} {efficiencyUnit} consomme {volume} {volumeUnit}.",
+      copyText:
+        "Coût estimé du carburant : {cost}\nCarburant nécessaire : {volume} {volumeUnit}",
+      errors: {
+        distancePositive: "Saisissez une distance supérieure à 0.",
+        efficiencyPositive: "Saisissez une consommation supérieure à 0.",
+        priceNonNegative: "Saisissez un prix de 0 ou plus.",
+        overflow:
+          "Le résultat est trop grand pour être affiché. Essayez des valeurs plus petites.",
+      },
+      sections: [
+        {
+          heading: "Fonctionnement",
+          paragraphs: [
+            "Saisissez la distance du trajet, la consommation et le prix du carburant, choisissez les unités correspondantes puis sélectionnez Calculer. Le calculateur affiche le carburant nécessaire et le coût estimé dans la même devise que le prix saisi ; aucun symbole monétaire n'est supposé. Pour l'énergie domestique, essayez le [calculateur de coût de l'électricité](/electricity-cost-calculator).",
+          ],
+        },
+        {
+          heading: "Formules et conversions",
+          paragraphs: [
+            "Pour les L/100 km, le carburant en litres vaut distance en km × L/100 km ÷ 100. Pour les mpg, le carburant vaut distance en miles ÷ mpg, en gallons US pour mpg (US) ou en gallons RU pour mpg (RU). Le calculateur convertit tout via les litres avec des définitions exactes : 1 mile = 1,609344 km, 1 gallon US = 3,785411784 L et 1 gallon RU = 4,54609 L.",
+            "Si le prix est par gallon US ou RU, le volume est converti dans ce gallon avant la multiplication par le prix. Quand la distance et la consommation utilisent des systèmes différents, comme les kilomètres et les mpg, la distance est convertie en miles pour le calcul.",
+          ],
+        },
+        {
+          heading: "Exemples",
+          paragraphs: [
+            "Un trajet de 500 km à 6 L/100 km consomme 500 × 6 ÷ 100 = 30 L. À 1,80 par litre, le coût est 30 × 1,80 = 54.",
+            "Un trajet de 100 miles à 30 mpg (US) consomme 100 ÷ 30 = 3,33 gallons US. À 3,50 par gallon US, le coût est d'environ 11,67.",
+          ],
+        },
+        {
+          heading: "Hypothèses et cas limites",
+          items: [
+            "La distance doit être supérieure à 0, la consommation supérieure à 0 et le prix peut être 0 ou plus. Les valeurs invalides affichent une erreur sous le champ au lieu d'être devinées.",
+            "Le calculateur est indépendant de la devise : il multiplie le volume par le nombre saisi et ne consulte jamais de taux de change ni de prix régionaux.",
+            "Les prix, la consommation et la distance sont des estimations issues de vos données ; la conduite, la circulation, la charge, la météo et les arrondis peuvent modifier la consommation réelle.",
+            "mpg (US) utilise le gallon liquide américain ; mpg (RU) utilise le gallon impérial. Ce sont des unités différentes, non interchangeables.",
+          ],
+        },
+      ],
+    },
+    electricityCostCalculator: {
+      title: "Calculateur de coût de l'électricité — AppKitX",
+      metaDescription:
+        "Calculateur gratuit de coût de l'électricité : estimez la consommation en kWh et le coût d'un appareil à partir des watts ou kilowatts, des heures par jour, des jours et de votre tarif.",
+      name: "Calculateur de coût de l'électricité",
+      description:
+        "Estimez l'électricité consommée par un appareil en kWh et son coût sur n'importe quel nombre de jours, avec votre propre tarif dans n'importe quelle devise.",
+      cardDescription:
+        "Estimez la consommation en kWh et le coût d'un appareil selon les watts, les heures et votre tarif.",
+      keywords: [
+        "coût de l'électricité",
+        "calculateur d'électricité",
+        "coût énergétique",
+        "calculateur kwh",
+        "coût des appareils",
+        "facture d'électricité",
+        "consommation électrique",
+        "coût de fonctionnement",
+      ],
+      powerLabel: "Puissance",
+      powerHint:
+        "Trouvez les watts ou kilowatts sur l'étiquette de l'appareil ou dans son manuel.",
+      powerUnitLegend: "Unité de puissance",
+      powerUnits: {
+        w: "Watts (W)",
+        kw: "Kilowatts (kW)",
+      },
+      hoursLabel: "Heures par jour",
+      hoursHint:
+        "Durée de fonctionnement quotidienne de l'appareil, de 0 à 24.",
+      daysLabel: "Nombre de jours",
+      daysHint:
+        "Par exemple, 1 jour, 30 jours pour un mois ou 365 jours pour une année.",
+      rateLabel: "Tarif de l'électricité",
+      rateHint:
+        "Prix par kWh dans n'importe quelle devise ; aucun symbole monétaire n'est supposé.",
+      costLabel: "Coût estimé de l'électricité",
+      energyUsedLabel: "Énergie consommée",
+      caption:
+        "{power} {powerUnit} pendant {hours} heures par jour sur {days} jours consomment {energy} kWh.",
+      copyText:
+        "Coût estimé de l'électricité : {cost}\nÉnergie consommée : {energy} kWh",
+      errors: {
+        powerPositive: "Saisissez une puissance supérieure à 0.",
+        hoursRange:
+          "Saisissez des heures par jour supérieures à 0 et au maximum 24.",
+        daysPositive: "Saisissez un nombre de jours supérieur à 0.",
+        rateNonNegative: "Saisissez un tarif de 0 ou plus.",
+        overflow:
+          "Le résultat est trop grand pour être affiché. Essayez des valeurs plus petites.",
+      },
+      sections: [
+        {
+          heading: "Fonctionnement",
+          paragraphs: [
+            "Saisissez la puissance de l'appareil, son nombre d'heures par jour, le nombre de jours à mesurer et votre tarif par kWh. Sélectionnez Calculer pour voir l'énergie en kWh et le coût estimé dans la même devise que le tarif ; aucun symbole monétaire n'est supposé. Pour les coûts de trajet, utilisez le [calculateur de coût du carburant](/fuel-cost-calculator).",
+          ],
+        },
+        {
+          heading: "Formule et exemples",
+          paragraphs: [
+            "La puissance est convertie en kilowatts en divisant les watts par 1000. L'énergie en kWh vaut kilowatts × heures par jour × jours, et le coût vaut énergie en kWh × prix par kWh.",
+            "Un appareil de 100 W utilisé 10 heures par jour pendant 30 jours consomme 0,1 kW × 10 × 30 = 30 kWh. À 0,20 par kWh, le coût est 6. Un appareil de 2000 W pendant 2 heures par jour sur 30 jours consomme 2 kW × 2 × 30 = 120 kWh ; à 0,15 par kWh, le coût est 18.",
+          ],
+        },
+        {
+          heading: "Hypothèses et limites",
+          items: [
+            "La puissance doit être supérieure à 0, les heures par jour supérieures à 0 et au maximum 24, les jours supérieurs à 0 et le tarif peut être 0 ou plus.",
+            "La puissance indiquée est généralement la consommation maximale. Les appareils qui fonctionnent par cycles, comme les radiateurs, réfrigérateurs ou climatiseurs, peuvent consommer moins en moyenne ; utilisez une puissance moyenne ou une prise de mesure pour une meilleure estimation.",
+            "Le calculateur utilise un tarif unique et un seul appareil. Il n'inclut pas les tarifs progressifs, les tarifs horaires, les taxes, les frais fixes ni la conversion de devise.",
+            "Les résultats sont des estimations issues de vos données et restent dans votre navigateur ; rien n'est envoyé ni stocké.",
+          ],
+        },
+      ],
+    },
     tipCalculator: {
       title: "Calculateur de pourboire — AppKitX",
       metaDescription:

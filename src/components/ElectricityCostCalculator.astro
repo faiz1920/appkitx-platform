@@ -1,0 +1,577 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import checkIcon from "lucide-static/icons/check.svg?raw";
+import copyIcon from "lucide-static/icons/copy.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+import {
+  ELECTRICITY_DEFAULT_POWER_UNIT,
+  ELECTRICITY_POWER_UNITS,
+} from "../lib/electricity-cost";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.electricityCostCalculator;
+const localeMeta = getLocale(locale);
+
+/*
+ * Strings for the client script — JSON-safe slice of the dictionary plus
+ * the locale's Intl formatting locale (calculation stays locale-free).
+ */
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+  intlLocale: localeMeta.intlLocale,
+};
+---
+
+<div data-electricity-cost-calculator data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-calculator-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <div class="space-y-5">
+        <div>
+          <label for="electricity-power" class="text-label text-text-primary">
+            {tool.powerLabel}
+          </label>
+          <input
+            id="electricity-power"
+            name="power"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="electricity-power-hint electricity-power-error"
+            data-input-power
+          />
+          <p
+            id="electricity-power-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.powerHint}
+          </p>
+          <p
+            id="electricity-power-error"
+            class="field-error mt-1"
+            role="alert"
+            aria-atomic="true"
+            hidden
+            data-error-power
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-power></span>
+          </p>
+        </div>
+
+        <fieldset class="min-w-0">
+          <legend class="text-label text-text-primary">
+            {tool.powerUnitLegend}
+          </legend>
+          <div class="segmented segmented--large segmented--wrap mt-2">
+            {ELECTRICITY_POWER_UNITS.map((unit) => (
+              <label>
+                <input
+                  type="radio"
+                  name="electricity-power-unit"
+                  value={unit}
+                  class="sr-only"
+                  checked={unit === ELECTRICITY_DEFAULT_POWER_UNIT}
+                />
+                {tool.powerUnits[unit]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="electricity-hours" class="text-label text-text-primary">
+            {tool.hoursLabel}
+          </label>
+          <input
+            id="electricity-hours"
+            name="hours"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="electricity-hours-hint electricity-hours-error"
+            data-input-hours
+          />
+          <p
+            id="electricity-hours-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.hoursHint}
+          </p>
+          <p
+            id="electricity-hours-error"
+            class="field-error mt-1"
+            role="alert"
+            aria-atomic="true"
+            hidden
+            data-error-hours
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-hours></span>
+          </p>
+        </div>
+
+        <div>
+          <label for="electricity-days" class="text-label text-text-primary">
+            {tool.daysLabel}
+          </label>
+          <input
+            id="electricity-days"
+            name="days"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="electricity-days-hint electricity-days-error"
+            data-input-days
+          />
+          <p
+            id="electricity-days-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.daysHint}
+          </p>
+          <p
+            id="electricity-days-error"
+            class="field-error mt-1"
+            role="alert"
+            aria-atomic="true"
+            hidden
+            data-error-days
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-days></span>
+          </p>
+        </div>
+
+        <div>
+          <label for="electricity-rate" class="text-label text-text-primary">
+            {tool.rateLabel}
+          </label>
+          <input
+            id="electricity-rate"
+            name="rate"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="electricity-rate-hint electricity-rate-error"
+            data-input-rate
+          />
+          <p
+            id="electricity-rate-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.rateHint}
+          </p>
+          <p
+            id="electricity-rate-error"
+            class="field-error mt-1"
+            role="alert"
+            aria-atomic="true"
+            hidden
+            data-error-rate
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-rate></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button type="submit" class="btn btn-primary w-full">
+          {t.calculator.calculate}
+        </button>
+        <button type="button" class="btn btn-secondary mt-3 w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div
+    class="relative mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase">
+      {t.calculator.resultLabel}
+    </p>
+    <div class="mt-2 pr-14">
+      <p class="text-caption text-text-secondary">{tool.costLabel}</p>
+      <p class="mt-1 text-mono-result text-text-disabled" data-cost>
+        —
+      </p>
+    </div>
+    <div class="mt-4 pr-14">
+      <p class="text-caption text-text-secondary">{tool.energyUsedLabel}</p>
+      <p
+        class="mt-1 font-mono text-body font-medium tabular-nums text-text-disabled"
+        data-energy
+      >
+        —
+      </p>
+    </div>
+    <p class="mt-3 pr-14 text-caption text-text-muted" data-result-caption>
+      {t.calculator.resultsPlaceholder}
+    </p>
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-success"
+      role="status"
+      hidden
+      data-copy-status-success
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={checkIcon}
+      />
+      {t.calculator.copied}
+    </p>
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-error"
+      role="alert"
+      hidden
+      data-copy-status-error
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={alertIcon}
+      />
+      {t.calculator.copyFailed}
+    </p>
+    <button
+      type="button"
+      class="btn btn-ghost absolute top-3 right-3 w-11 px-0"
+      aria-label={t.calculator.copyResult}
+      disabled
+      data-copy
+    >
+      <span
+        class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        data-copy-idle
+        set:html={copyIcon}
+      />
+      <span
+        class="h-5 w-5 text-success [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        hidden
+        data-copy-done
+        set:html={checkIcon}
+      />
+    </button>
+  </div>
+</div>
+
+<script>
+  import {
+    calculateElectricityCost,
+    electricityPowerSymbol,
+    formatElectricityCost,
+    formatElectricityEnergy,
+    type ElectricityCostIssue,
+    type ElectricityPowerUnit,
+  } from "../lib/electricity-cost";
+  import { parseLocaleNumber } from "../lib/number-input";
+  import type {
+    CalculatorStrings,
+    ElectricityCostToolStrings,
+  } from "../i18n/dictionary";
+  import { interpolate } from "../i18n/interpolate";
+
+  const root = document.querySelector<HTMLElement>(
+    "[data-electricity-cost-calculator]",
+  );
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: ElectricityCostToolStrings;
+      intlLocale: string;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el)
+        throw new Error(`Electricity cost calculator: missing ${selector}`);
+      return el;
+    };
+
+    type FieldName = "power" | "hours" | "days" | "rate";
+
+    const form = requireEl<HTMLFormElement>("[data-calculator-form]");
+    const fields: Record<
+      FieldName,
+      { input: HTMLInputElement; error: HTMLElement; errorText: HTMLElement }
+    > = {
+      power: {
+        input: requireEl<HTMLInputElement>("[data-input-power]"),
+        error: requireEl<HTMLElement>("[data-error-power]"),
+        errorText: requireEl<HTMLElement>("[data-error-text-power]"),
+      },
+      hours: {
+        input: requireEl<HTMLInputElement>("[data-input-hours]"),
+        error: requireEl<HTMLElement>("[data-error-hours]"),
+        errorText: requireEl<HTMLElement>("[data-error-text-hours]"),
+      },
+      days: {
+        input: requireEl<HTMLInputElement>("[data-input-days]"),
+        error: requireEl<HTMLElement>("[data-error-days]"),
+        errorText: requireEl<HTMLElement>("[data-error-text-days]"),
+      },
+      rate: {
+        input: requireEl<HTMLInputElement>("[data-input-rate]"),
+        error: requireEl<HTMLElement>("[data-error-rate]"),
+        errorText: requireEl<HTMLElement>("[data-error-text-rate]"),
+      },
+    };
+    const costEl = requireEl<HTMLElement>("[data-cost]");
+    const energyEl = requireEl<HTMLElement>("[data-energy]");
+    const resultCaption = requireEl<HTMLElement>("[data-result-caption]");
+    const copyButton = requireEl<HTMLButtonElement>("[data-copy]");
+    const copyIdle = requireEl<HTMLElement>("[data-copy-idle]");
+    const copyDone = requireEl<HTMLElement>("[data-copy-done]");
+    const copyStatusSuccess = requireEl<HTMLElement>(
+      "[data-copy-status-success]",
+    );
+    const copyStatusError = requireEl<HTMLElement>("[data-copy-status-error]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+
+    const intlLocale = i18n.intlLocale;
+    let copyTimer: number | undefined;
+    let copyBusy = false;
+    let lastCopyText = "";
+    let resultGeneration = 0;
+
+    const selectedPowerUnit = (): ElectricityPowerUnit => {
+      const input = root.querySelector<HTMLInputElement>(
+        'input[name="electricity-power-unit"]:checked',
+      );
+      if (!input) {
+        throw new Error("Electricity cost calculator: missing power unit");
+      }
+      return input.value as ElectricityPowerUnit;
+    };
+
+    const formatNumber = (value: number): string =>
+      formatElectricityEnergy(value, intlLocale);
+
+    const resetCopyFeedback = () => {
+      window.clearTimeout(copyTimer);
+      copyIdle.hidden = false;
+      copyDone.hidden = true;
+      copyStatusSuccess.hidden = true;
+      copyStatusError.hidden = true;
+    };
+
+    const clearError = (name: FieldName) => {
+      const field = fields[name];
+      field.error.hidden = true;
+      field.errorText.textContent = "";
+      field.input.removeAttribute("aria-invalid");
+    };
+
+    const clearAllErrors = () => {
+      clearError("power");
+      clearError("hours");
+      clearError("days");
+      clearError("rate");
+    };
+
+    const showError = (name: FieldName, message: string) => {
+      const field = fields[name];
+      field.input.setAttribute("aria-invalid", "true");
+      field.errorText.textContent = message;
+      field.error.hidden = false;
+    };
+
+    const showEmptyResult = () => {
+      resultGeneration += 1;
+      lastCopyText = "";
+      resetCopyFeedback();
+      costEl.textContent = "—";
+      costEl.classList.replace("text-text-primary", "text-text-disabled");
+      energyEl.textContent = "—";
+      energyEl.classList.replace("text-text-primary", "text-text-disabled");
+      resultCaption.textContent = i18n.calculator.resultsPlaceholder;
+      copyButton.disabled = true;
+    };
+
+    for (const name of ["power", "hours", "days", "rate"] as const) {
+      fields[name].input.addEventListener("input", () => {
+        clearError(name);
+        showEmptyResult();
+      });
+    }
+
+    form.addEventListener("change", (event) => {
+      const target = event.target;
+      if (target instanceof HTMLInputElement && target.type === "radio") {
+        showEmptyResult();
+      }
+    });
+
+    const issueMessage = (issue: ElectricityCostIssue): string => {
+      if (issue === "power") return i18n.tool.errors.powerPositive;
+      if (issue === "hours") return i18n.tool.errors.hoursRange;
+      if (issue === "days") return i18n.tool.errors.daysPositive;
+      if (issue === "rate") return i18n.tool.errors.rateNonNegative;
+      if (issue === "overflow") return i18n.tool.errors.overflow;
+      return i18n.calculator.invalidNumber;
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      let firstInvalid: HTMLInputElement | undefined;
+      const values: Partial<Record<FieldName, number>> = {};
+
+      for (const name of ["power", "hours", "days", "rate"] as const) {
+        const field = fields[name];
+        clearError(name);
+        const parsed = parseLocaleNumber(field.input.value, intlLocale);
+        if (!parsed.ok) {
+          showError(
+            name,
+            parsed.issue === "ambiguous"
+              ? i18n.calculator.ambiguousNumber
+              : i18n.calculator.invalidNumber,
+          );
+          firstInvalid ??= field.input;
+          continue;
+        }
+        if (name === "power" && parsed.value <= 0) {
+          showError(name, i18n.tool.errors.powerPositive);
+          firstInvalid ??= field.input;
+          continue;
+        }
+        if (name === "hours" && (parsed.value <= 0 || parsed.value > 24)) {
+          showError(name, i18n.tool.errors.hoursRange);
+          firstInvalid ??= field.input;
+          continue;
+        }
+        if (name === "days" && parsed.value <= 0) {
+          showError(name, i18n.tool.errors.daysPositive);
+          firstInvalid ??= field.input;
+          continue;
+        }
+        if (name === "rate" && parsed.value < 0) {
+          showError(name, i18n.tool.errors.rateNonNegative);
+          firstInvalid ??= field.input;
+          continue;
+        }
+        values[name] = parsed.value;
+      }
+
+      if (firstInvalid) {
+        showEmptyResult();
+        firstInvalid.focus();
+        return;
+      }
+
+      const powerUnit = selectedPowerUnit();
+      const result = calculateElectricityCost({
+        power: values.power ?? Number.NaN,
+        powerUnit,
+        hoursPerDay: values.hours ?? Number.NaN,
+        days: values.days ?? Number.NaN,
+        rate: values.rate ?? Number.NaN,
+      });
+
+      if (!result.ok) {
+        const name: FieldName =
+          result.issue === "hours"
+            ? "hours"
+            : result.issue === "days"
+              ? "days"
+              : result.issue === "rate"
+                ? "rate"
+                : "power";
+        showError(name, issueMessage(result.issue));
+        showEmptyResult();
+        fields[name].input.focus();
+        return;
+      }
+
+      const formattedCost = formatElectricityCost(result.cost, intlLocale);
+      const formattedEnergy = formatElectricityEnergy(
+        result.energyKwh,
+        intlLocale,
+      );
+
+      resultGeneration += 1;
+      resetCopyFeedback();
+      costEl.textContent = formattedCost;
+      costEl.classList.replace("text-text-disabled", "text-text-primary");
+      energyEl.textContent = `${formattedEnergy} kWh`;
+      energyEl.classList.replace("text-text-disabled", "text-text-primary");
+      resultCaption.textContent = interpolate(i18n.tool.caption, {
+        power: formatNumber(values.power ?? 0),
+        powerUnit: electricityPowerSymbol(powerUnit),
+        hours: formatNumber(values.hours ?? 0),
+        days: formatNumber(values.days ?? 0),
+        energy: formattedEnergy,
+      });
+      lastCopyText = interpolate(i18n.tool.copyText, {
+        cost: formattedCost,
+        energy: formattedEnergy,
+      });
+      copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
+    });
+
+    resetButton.addEventListener("click", () => {
+      form.reset();
+      clearAllErrors();
+      showEmptyResult();
+      fields.power.input.focus();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      if (!lastCopyText || copyBusy) return;
+      copyBusy = true;
+      const generation = resultGeneration;
+      resetCopyFeedback();
+      try {
+        await navigator.clipboard.writeText(lastCopyText);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
+        if (generation !== resultGeneration) return;
+        copyIdle.hidden = true;
+        copyDone.hidden = false;
+        copyStatusSuccess.hidden = false;
+        copyTimer = window.setTimeout(() => {
+          copyIdle.hidden = false;
+          copyDone.hidden = true;
+          copyStatusSuccess.hidden = true;
+        }, 2000);
+      } catch {
+        if (generation !== resultGeneration) return;
+        copyStatusError.hidden = false;
+      } finally {
+        copyBusy = false;
+      }
+    });
+  }
+</script>

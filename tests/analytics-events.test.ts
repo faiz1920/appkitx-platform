@@ -299,6 +299,8 @@ describe("tool category mapping", () => {
     "/attendance-calculator": "calculators",
     "/marks-calculator": "calculators",
     "/tip-calculator": "calculators",
+    "/fuel-cost-calculator": "calculators",
+    "/electricity-cost-calculator": "calculators",
     "/unit-converter": "converters",
     "/speed-converter": "converters",
     "/base64-encoder": "developer-tools",
@@ -325,7 +327,7 @@ describe("tool category mapping", () => {
   };
 
   it("maps every registered tool to its exact registry category", () => {
-    expect(tools).toHaveLength(38);
+    expect(tools).toHaveLength(40);
     const actual = Object.fromEntries(
       tools.map((tool) => [tool.href, CATEGORY_SLUGS[tool.category]]),
     );

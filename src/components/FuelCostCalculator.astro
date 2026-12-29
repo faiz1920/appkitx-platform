@@ -1,0 +1,571 @@
+---
+import alertIcon from "lucide-static/icons/circle-alert.svg?raw";
+import checkIcon from "lucide-static/icons/check.svg?raw";
+import copyIcon from "lucide-static/icons/copy.svg?raw";
+import {
+  defaultLocale,
+  getDictionary,
+  getLocale,
+  type LocaleCode,
+} from "../i18n/config";
+import {
+  FUEL_DEFAULT_UNITS,
+  FUEL_DISTANCE_UNITS,
+  FUEL_EFFICIENCY_UNITS,
+  FUEL_PRICE_UNITS,
+  FUEL_UNIT_SYMBOLS,
+} from "../lib/fuel-cost";
+
+interface Props {
+  locale?: LocaleCode;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const t = getDictionary(locale);
+const tool = t.tools.fuelCostCalculator;
+const localeMeta = getLocale(locale);
+
+/*
+ * Strings for the client script — JSON-safe slice of the dictionary plus
+ * the locale's Intl formatting locale (calculation stays locale-free).
+ */
+const scriptStrings = {
+  calculator: t.calculator,
+  tool,
+  intlLocale: localeMeta.intlLocale,
+};
+---
+
+<div data-fuel-cost-calculator data-i18n={JSON.stringify(scriptStrings)}>
+  <form novalidate data-calculator-form>
+    <div class="rounded-lg border border-border-subtle bg-surface p-(--layout-panel-padding)">
+      <div class="space-y-5">
+        <div>
+          <label for="fuel-distance" class="text-label text-text-primary">
+            {tool.distanceLabel}
+          </label>
+          <input
+            id="fuel-distance"
+            name="distance"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="fuel-distance-hint fuel-distance-error"
+            data-input-distance
+          />
+          <p id="fuel-distance-hint" class="mt-1 text-caption text-text-muted">
+            {tool.distanceHint}
+          </p>
+          <p
+            id="fuel-distance-error"
+            class="field-error mt-1"
+            role="alert"
+            aria-atomic="true"
+            hidden
+            data-error-distance
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-distance></span>
+          </p>
+        </div>
+
+        <fieldset class="min-w-0">
+          <legend class="text-label text-text-primary">
+            {tool.distanceUnitLegend}
+          </legend>
+          <div class="segmented segmented--large segmented--wrap mt-2">
+            {FUEL_DISTANCE_UNITS.map((unit) => (
+              <label>
+                <input
+                  type="radio"
+                  name="fuel-distance-unit"
+                  value={unit}
+                  class="sr-only"
+                  checked={unit === FUEL_DEFAULT_UNITS.distanceUnit}
+                />
+                {FUEL_UNIT_SYMBOLS.distance[unit]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="fuel-efficiency" class="text-label text-text-primary">
+            {tool.efficiencyLabel}
+          </label>
+          <input
+            id="fuel-efficiency"
+            name="efficiency"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="fuel-efficiency-hint fuel-efficiency-error"
+            data-input-efficiency
+          />
+          <p
+            id="fuel-efficiency-hint"
+            class="mt-1 text-caption text-text-muted"
+          >
+            {tool.efficiencyHint}
+          </p>
+          <p
+            id="fuel-efficiency-error"
+            class="field-error mt-1"
+            role="alert"
+            aria-atomic="true"
+            hidden
+            data-error-efficiency
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-efficiency></span>
+          </p>
+        </div>
+
+        <fieldset class="min-w-0">
+          <legend class="text-label text-text-primary">
+            {tool.efficiencyUnitLegend}
+          </legend>
+          <div class="segmented segmented--large segmented--wrap mt-2">
+            {FUEL_EFFICIENCY_UNITS.map((unit) => (
+              <label>
+                <input
+                  type="radio"
+                  name="fuel-efficiency-unit"
+                  value={unit}
+                  class="sr-only"
+                  checked={unit === FUEL_DEFAULT_UNITS.efficiencyUnit}
+                />
+                {FUEL_UNIT_SYMBOLS.efficiency[unit]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="fuel-price" class="text-label text-text-primary">
+            {tool.priceLabel}
+          </label>
+          <input
+            id="fuel-price"
+            name="price"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            class="input mt-2 font-mono tabular-nums"
+            aria-describedby="fuel-price-hint fuel-price-error"
+            data-input-price
+          />
+          <p id="fuel-price-hint" class="mt-1 text-caption text-text-muted">
+            {tool.priceHint}
+          </p>
+          <p
+            id="fuel-price-error"
+            class="field-error mt-1"
+            role="alert"
+            aria-atomic="true"
+            hidden
+            data-error-price
+          >
+            <span aria-hidden="true" set:html={alertIcon} />
+            <span data-error-text-price></span>
+          </p>
+        </div>
+
+        <fieldset class="min-w-0">
+          <legend class="text-label text-text-primary">
+            {tool.priceUnitLegend}
+          </legend>
+          <div class="segmented segmented--large segmented--wrap mt-2">
+            {FUEL_PRICE_UNITS.map((unit) => (
+              <label>
+                <input
+                  type="radio"
+                  name="fuel-price-unit"
+                  value={unit}
+                  class="sr-only"
+                  checked={unit === FUEL_DEFAULT_UNITS.priceUnit}
+                />
+                {tool.priceUnits[unit]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="mt-6">
+        <button type="submit" class="btn btn-primary w-full">
+          {t.calculator.calculate}
+        </button>
+        <button type="button" class="btn btn-secondary mt-3 w-full" data-reset>
+          {t.calculator.reset}
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div
+    class="relative mt-6 rounded-lg bg-accent-subtle p-(--layout-card-padding)"
+    aria-live="polite"
+    data-result-region
+  >
+    <p class="text-overline text-text-secondary uppercase">
+      {t.calculator.resultLabel}
+    </p>
+    <div class="mt-2 pr-14">
+      <p class="text-caption text-text-secondary">{tool.costLabel}</p>
+      <p class="mt-1 text-mono-result text-text-disabled" data-cost>
+        —
+      </p>
+    </div>
+    <div class="mt-4 pr-14">
+      <p class="text-caption text-text-secondary">{tool.fuelUsedLabel}</p>
+      <p
+        class="mt-1 font-mono text-body font-medium tabular-nums text-text-disabled"
+        data-fuel-used
+      >
+        —
+      </p>
+    </div>
+    <p class="mt-3 pr-14 text-caption text-text-muted" data-result-caption>
+      {t.calculator.resultsPlaceholder}
+    </p>
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-success"
+      role="status"
+      hidden
+      data-copy-status-success
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={checkIcon}
+      />
+      {t.calculator.copied}
+    </p>
+    <p
+      class="mt-2 flex items-center gap-1.5 text-caption text-error"
+      role="alert"
+      hidden
+      data-copy-status-error
+    >
+      <span
+        class="h-3.5 w-3.5 [&_svg]:h-3.5 [&_svg]:w-3.5"
+        aria-hidden="true"
+        set:html={alertIcon}
+      />
+      {t.calculator.copyFailed}
+    </p>
+    <button
+      type="button"
+      class="btn btn-ghost absolute top-3 right-3 w-11 px-0"
+      aria-label={t.calculator.copyResult}
+      disabled
+      data-copy
+    >
+      <span
+        class="h-5 w-5 [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        data-copy-idle
+        set:html={copyIcon}
+      />
+      <span
+        class="h-5 w-5 text-success [&_svg]:h-5 [&_svg]:w-5"
+        aria-hidden="true"
+        hidden
+        data-copy-done
+        set:html={checkIcon}
+      />
+    </button>
+  </div>
+</div>
+
+<script>
+  import {
+    calculateFuelCost,
+    formatFuelCost,
+    formatFuelVolume,
+    FUEL_UNIT_SYMBOLS,
+    type FuelCostIssue,
+    type FuelDistanceUnit,
+    type FuelEfficiencyUnit,
+    type FuelPriceUnit,
+  } from "../lib/fuel-cost";
+  import { parseLocaleNumber } from "../lib/number-input";
+  import type {
+    CalculatorStrings,
+    FuelCostToolStrings,
+  } from "../i18n/dictionary";
+  import { interpolate } from "../i18n/interpolate";
+
+  const root = document.querySelector<HTMLElement>(
+    "[data-fuel-cost-calculator]",
+  );
+
+  if (root) {
+    const i18n: {
+      calculator: CalculatorStrings;
+      tool: FuelCostToolStrings;
+      intlLocale: string;
+    } = JSON.parse(root.dataset.i18n ?? "{}");
+
+    const requireEl = <T extends Element>(selector: string): T => {
+      const el = root.querySelector<T>(selector);
+      if (!el) throw new Error(`Fuel cost calculator: missing ${selector}`);
+      return el;
+    };
+
+    type FieldName = "distance" | "efficiency" | "price";
+
+    const form = requireEl<HTMLFormElement>("[data-calculator-form]");
+    const fields: Record<
+      FieldName,
+      { input: HTMLInputElement; error: HTMLElement; errorText: HTMLElement }
+    > = {
+      distance: {
+        input: requireEl<HTMLInputElement>("[data-input-distance]"),
+        error: requireEl<HTMLElement>("[data-error-distance]"),
+        errorText: requireEl<HTMLElement>("[data-error-text-distance]"),
+      },
+      efficiency: {
+        input: requireEl<HTMLInputElement>("[data-input-efficiency]"),
+        error: requireEl<HTMLElement>("[data-error-efficiency]"),
+        errorText: requireEl<HTMLElement>("[data-error-text-efficiency]"),
+      },
+      price: {
+        input: requireEl<HTMLInputElement>("[data-input-price]"),
+        error: requireEl<HTMLElement>("[data-error-price]"),
+        errorText: requireEl<HTMLElement>("[data-error-text-price]"),
+      },
+    };
+    const costEl = requireEl<HTMLElement>("[data-cost]");
+    const fuelUsedEl = requireEl<HTMLElement>("[data-fuel-used]");
+    const resultCaption = requireEl<HTMLElement>("[data-result-caption]");
+    const copyButton = requireEl<HTMLButtonElement>("[data-copy]");
+    const copyIdle = requireEl<HTMLElement>("[data-copy-idle]");
+    const copyDone = requireEl<HTMLElement>("[data-copy-done]");
+    const copyStatusSuccess = requireEl<HTMLElement>(
+      "[data-copy-status-success]",
+    );
+    const copyStatusError = requireEl<HTMLElement>("[data-copy-status-error]");
+    const resetButton = requireEl<HTMLButtonElement>("[data-reset]");
+
+    const intlLocale = i18n.intlLocale;
+    let copyTimer: number | undefined;
+    let copyBusy = false;
+    let lastCopyText = "";
+    let resultGeneration = 0;
+
+    const selectedUnit = <T extends string>(name: string): T => {
+      const input = root.querySelector<HTMLInputElement>(
+        `input[name="${name}"]:checked`,
+      );
+      if (!input) throw new Error(`Fuel cost calculator: missing ${name}`);
+      return input.value as T;
+    };
+
+    const resetCopyFeedback = () => {
+      window.clearTimeout(copyTimer);
+      copyIdle.hidden = false;
+      copyDone.hidden = true;
+      copyStatusSuccess.hidden = true;
+      copyStatusError.hidden = true;
+    };
+
+    const clearError = (name: FieldName) => {
+      const field = fields[name];
+      field.error.hidden = true;
+      field.errorText.textContent = "";
+      field.input.removeAttribute("aria-invalid");
+    };
+
+    const clearAllErrors = () => {
+      clearError("distance");
+      clearError("efficiency");
+      clearError("price");
+    };
+
+    const showError = (name: FieldName, message: string) => {
+      const field = fields[name];
+      field.input.setAttribute("aria-invalid", "true");
+      field.errorText.textContent = message;
+      field.error.hidden = false;
+    };
+
+    const showEmptyResult = () => {
+      resultGeneration += 1;
+      lastCopyText = "";
+      resetCopyFeedback();
+      costEl.textContent = "—";
+      costEl.classList.replace("text-text-primary", "text-text-disabled");
+      fuelUsedEl.textContent = "—";
+      fuelUsedEl.classList.replace("text-text-primary", "text-text-disabled");
+      resultCaption.textContent = i18n.calculator.resultsPlaceholder;
+      copyButton.disabled = true;
+    };
+
+    for (const name of ["distance", "efficiency", "price"] as const) {
+      fields[name].input.addEventListener("input", () => {
+        clearError(name);
+        showEmptyResult();
+      });
+    }
+
+    form.addEventListener("change", (event) => {
+      const target = event.target;
+      if (target instanceof HTMLInputElement && target.type === "radio") {
+        showEmptyResult();
+      }
+    });
+
+    const issueMessage = (issue: FuelCostIssue): string => {
+      if (issue === "distance") return i18n.tool.errors.distancePositive;
+      if (issue === "efficiency") return i18n.tool.errors.efficiencyPositive;
+      if (issue === "price") return i18n.tool.errors.priceNonNegative;
+      if (issue === "overflow") return i18n.tool.errors.overflow;
+      return i18n.calculator.invalidNumber;
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      let firstInvalid: HTMLInputElement | undefined;
+      const values: Partial<Record<FieldName, number>> = {};
+
+      for (const name of ["distance", "efficiency", "price"] as const) {
+        const field = fields[name];
+        clearError(name);
+        const parsed = parseLocaleNumber(field.input.value, intlLocale);
+        if (!parsed.ok) {
+          showError(
+            name,
+            parsed.issue === "ambiguous"
+              ? i18n.calculator.ambiguousNumber
+              : i18n.calculator.invalidNumber,
+          );
+          firstInvalid ??= field.input;
+          continue;
+        }
+        if (name === "distance" && parsed.value <= 0) {
+          showError(name, i18n.tool.errors.distancePositive);
+          firstInvalid ??= field.input;
+          continue;
+        }
+        if (name === "efficiency" && parsed.value <= 0) {
+          showError(name, i18n.tool.errors.efficiencyPositive);
+          firstInvalid ??= field.input;
+          continue;
+        }
+        if (name === "price" && parsed.value < 0) {
+          showError(name, i18n.tool.errors.priceNonNegative);
+          firstInvalid ??= field.input;
+          continue;
+        }
+        values[name] = parsed.value;
+      }
+
+      if (firstInvalid) {
+        showEmptyResult();
+        firstInvalid.focus();
+        return;
+      }
+
+      const result = calculateFuelCost({
+        distance: values.distance ?? Number.NaN,
+        distanceUnit: selectedUnit<FuelDistanceUnit>("fuel-distance-unit"),
+        efficiency: values.efficiency ?? Number.NaN,
+        efficiencyUnit: selectedUnit<FuelEfficiencyUnit>(
+          "fuel-efficiency-unit",
+        ),
+        price: values.price ?? Number.NaN,
+        priceUnit: selectedUnit<FuelPriceUnit>("fuel-price-unit"),
+      });
+
+      if (!result.ok) {
+        const name: FieldName =
+          result.issue === "efficiency"
+            ? "efficiency"
+            : result.issue === "price"
+              ? "price"
+              : "distance";
+        showError(name, issueMessage(result.issue));
+        showEmptyResult();
+        fields[name].input.focus();
+        return;
+      }
+
+      const distanceUnit = selectedUnit<FuelDistanceUnit>("fuel-distance-unit");
+      const efficiencyUnit = selectedUnit<FuelEfficiencyUnit>(
+        "fuel-efficiency-unit",
+      );
+      const priceUnit = selectedUnit<FuelPriceUnit>("fuel-price-unit");
+      const distanceSymbol = FUEL_UNIT_SYMBOLS.distance[distanceUnit];
+      const efficiencySymbol = FUEL_UNIT_SYMBOLS.efficiency[efficiencyUnit];
+      const volumeSymbol = FUEL_UNIT_SYMBOLS.volume[priceUnit];
+      const formattedCost = formatFuelCost(result.cost, intlLocale);
+      const formattedVolume = formatFuelVolume(result.fuelVolume, intlLocale);
+
+      resultGeneration += 1;
+      resetCopyFeedback();
+      costEl.textContent = formattedCost;
+      costEl.classList.replace("text-text-disabled", "text-text-primary");
+      fuelUsedEl.textContent = `${formattedVolume} ${volumeSymbol}`;
+      fuelUsedEl.classList.replace("text-text-disabled", "text-text-primary");
+      resultCaption.textContent = interpolate(i18n.tool.caption, {
+        distance: formatFuelVolume(values.distance ?? 0, intlLocale),
+        distanceUnit: distanceSymbol,
+        efficiency: formatFuelVolume(values.efficiency ?? 0, intlLocale),
+        efficiencyUnit: efficiencySymbol,
+        volume: formattedVolume,
+        volumeUnit: volumeSymbol,
+      });
+      lastCopyText = interpolate(i18n.tool.copyText, {
+        cost: formattedCost,
+        volume: formattedVolume,
+        volumeUnit: volumeSymbol,
+      });
+      copyButton.disabled = false;
+      root.dispatchEvent(
+        new CustomEvent("appkitx:tool-complete", { bubbles: true }),
+      );
+    });
+
+    resetButton.addEventListener("click", () => {
+      form.reset();
+      clearAllErrors();
+      showEmptyResult();
+      fields.distance.input.focus();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      if (!lastCopyText || copyBusy) return;
+      copyBusy = true;
+      const generation = resultGeneration;
+      resetCopyFeedback();
+      try {
+        await navigator.clipboard.writeText(lastCopyText);
+        root.dispatchEvent(
+          new CustomEvent("appkitx:result-copy", { bubbles: true }),
+        );
+        if (generation !== resultGeneration) return;
+        copyIdle.hidden = true;
+        copyDone.hidden = false;
+        copyStatusSuccess.hidden = false;
+        copyTimer = window.setTimeout(() => {
+          copyIdle.hidden = false;
+          copyDone.hidden = true;
+          copyStatusSuccess.hidden = true;
+        }, 2000);
+      } catch {
+        if (generation !== resultGeneration) return;
+        copyStatusError.hidden = false;
+      } finally {
+        copyBusy = false;
+      }
+    });
+  }
+</script>
