@@ -503,7 +503,7 @@ test("image tool pages expose canonical, alternates, structured data, sitemap en
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  expect(urls).toHaveLength(441);
+  expect(urls).toHaveLength(455);
   for (const path of ["image-compressor", "image-resizer", "image-tools"]) {
     expect(urls).toContain(`https://appkitx.com/${path}/`);
     expect(urls).toContain(`https://appkitx.com/es/${path}/`);

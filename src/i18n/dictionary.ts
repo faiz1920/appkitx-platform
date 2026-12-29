@@ -39,6 +39,8 @@ import type { ImageOutputFormat } from "../lib/image-tools";
 import type { ActivityLevel, CalorieSex } from "../lib/calorie";
 import type { SleepMode } from "../lib/sleep";
 import type { PasswordStrength } from "../lib/password";
+import type { FuelPriceUnit } from "../lib/fuel-cost";
+import type { ElectricityPowerUnit } from "../lib/electricity-cost";
 
 /*
  * Shared dictionary contract for every registered locale (audit M1, extended
@@ -1084,6 +1086,88 @@ export interface UuidGeneratorToolStrings {
     quantity: string;
     unsupportedTitle: string;
     unsupportedBody: string;
+  };
+  /** Explanation sections rendered by ProseText below the tool. */
+  sections: readonly ProseSectionStrings[];
+}
+
+/** Fuel Cost Calculator page labels and interface strings. */
+export interface FuelCostToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  distanceLabel: string;
+  distanceHint: string;
+  efficiencyLabel: string;
+  efficiencyHint: string;
+  priceLabel: string;
+  priceHint: string;
+  distanceUnitLegend: string;
+  efficiencyUnitLegend: string;
+  priceUnitLegend: string;
+  priceUnits: Record<FuelPriceUnit, string>;
+  costLabel: string;
+  fuelUsedLabel: string;
+  /**
+   * Result caption; tokens: {distance}, {distanceUnit}, {efficiency},
+   * {efficiencyUnit}, {volume}, {volumeUnit}.
+   */
+  caption: string;
+  /** Clipboard template; tokens: {cost}, {volume}, {volumeUnit}. */
+  copyText: string;
+  errors: {
+    distancePositive: string;
+    efficiencyPositive: string;
+    priceNonNegative: string;
+    overflow: string;
+  };
+  /** Explanation sections rendered by ProseText below the tool. */
+  sections: readonly ProseSectionStrings[];
+}
+
+/** Electricity Cost Calculator page labels and interface strings. */
+export interface ElectricityCostToolStrings {
+  title: string;
+  metaDescription: string;
+  /** H1, breadcrumb, and related-tools label. */
+  name: string;
+  /** Tool page subline (long form). */
+  description: string;
+  /** Homepage, related-tools, and search card text (short form). */
+  cardDescription: string;
+  /** Localized search terms for the search palette. */
+  keywords: readonly string[];
+  powerLabel: string;
+  powerHint: string;
+  powerUnitLegend: string;
+  powerUnits: Record<ElectricityPowerUnit, string>;
+  hoursLabel: string;
+  hoursHint: string;
+  daysLabel: string;
+  daysHint: string;
+  rateLabel: string;
+  rateHint: string;
+  costLabel: string;
+  energyUsedLabel: string;
+  /**
+   * Result caption; tokens: {power}, {powerUnit}, {hours}, {days}, {energy}.
+   */
+  caption: string;
+  /** Clipboard template; tokens: {cost}, {energy}. */
+  copyText: string;
+  errors: {
+    powerPositive: string;
+    hoursRange: string;
+    daysPositive: string;
+    rateNonNegative: string;
+    overflow: string;
   };
   /** Explanation sections rendered by ProseText below the tool. */
   sections: readonly ProseSectionStrings[];
@@ -2213,6 +2297,8 @@ export interface SleepCalculatorToolStrings {
 export interface ToolsStrings {
   percentage: PercentageToolStrings;
   discount: DiscountToolStrings;
+  fuelCostCalculator: FuelCostToolStrings;
+  electricityCostCalculator: ElectricityCostToolStrings;
   tipCalculator: TipCalculatorToolStrings;
   loanCalculator: LoanCalculatorToolStrings;
   emiCalculator: EmiCalculatorToolStrings;

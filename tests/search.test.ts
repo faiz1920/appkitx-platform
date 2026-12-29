@@ -127,7 +127,7 @@ describe("searchTools", () => {
     expect(
       searchTools("developer tools", fixture).map((tool) => tool.title),
     ).toEqual(["Beta Utility"]);
-    expect(searchTools("calculators", tools)).toHaveLength(15);
+    expect(searchTools("calculators", tools)).toHaveLength(17);
   });
 
   it("matches by description", () => {
@@ -183,6 +183,8 @@ describe("searchTools", () => {
       "/marks-calculator",
       "/tip-calculator",
       "/sgpa-calculator",
+      "/fuel-cost-calculator",
+      "/electricity-cost-calculator",
       "/date-calculator",
       "/age-calculator",
       "/calorie-calculator",
@@ -323,6 +325,18 @@ describe("searchTools", () => {
     ]);
   });
 
+  it("finds the fuel and electricity cost calculators by term", () => {
+    expect(searchTools("mpg", tools).map((tool) => tool.href)).toEqual([
+      "/fuel-cost-calculator",
+    ]);
+    expect(searchTools("kwh", tools).map((tool) => tool.href)).toEqual([
+      "/electricity-cost-calculator",
+    ]);
+    expect(
+      searchTools("electricity bill", tools).map((tool) => tool.href),
+    ).toEqual(["/electricity-cost-calculator"]);
+  });
+
   it("finds the developer tools by name and keyword", () => {
     expect(searchTools("password", tools).map((tool) => tool.href)).toEqual([
       "/password-generator",
@@ -457,6 +471,8 @@ describe("localized search catalogs", () => {
       "/marks-calculator",
       "/tip-calculator",
       "/sgpa-calculator",
+      "/fuel-cost-calculator",
+      "/electricity-cost-calculator",
     ]);
   });
 

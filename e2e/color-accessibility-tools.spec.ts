@@ -605,7 +605,7 @@ test("color tool pages expose canonical, alternates, structured data, sitemap en
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  expect(urls).toHaveLength(441);
+  expect(urls).toHaveLength(455);
   for (const path of [
     "color-contrast-checker",
     "color-converter",

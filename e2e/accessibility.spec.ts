@@ -71,6 +71,8 @@ const REPRESENTATIVE_ROUTES = [
   { path: "/health-fitness/", lang: "en" },
   { path: "/password-generator/", lang: "en" },
   { path: "/es/password-generator/", lang: "es" },
+  { path: "/fuel-cost-calculator/", lang: "en" },
+  { path: "/es/electricity-cost-calculator/", lang: "es" },
   { path: "/this-page-does-not-exist/", lang: "en", notFound: true },
 ] as const;
 
@@ -95,6 +97,9 @@ test("every representative page has one H1, ordered headings, landmarks, and a w
   page,
   browserName,
 }) => {
+  /* Representative routes with per-page assertions exceed 30s on Firefox. */
+  test.setTimeout(120_000);
+
   for (const route of REPRESENTATIVE_ROUTES) {
     const response = await page.goto(route.path);
     if ("notFound" in route) {

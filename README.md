@@ -8,7 +8,7 @@ The visual system and UI requirements are defined in [AppKitX-Design.md](./doc/A
 
 ## Status
 
-Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (teal "Precision" theme). Thirty-eight tools are shipped across eight categories, each built on the reusable `ToolLayout` template with cross-linked related tools. `src/lib/tools.ts` is the authoritative registry; the original eighteen tools are listed below:
+Homepage, navigation, and footer implemented to the AppKitX Design System v1.0 (teal "Precision" theme). Forty tools are shipped across eight categories, each built on the reusable `ToolLayout` template with cross-linked related tools. `src/lib/tools.ts` is the authoritative registry; the original eighteen tools are listed below:
 
 | Tool                         | Category        | English route                   | Spanish route                      |
 | ---------------------------- | --------------- | ------------------------------- | ---------------------------------- |
@@ -84,6 +84,15 @@ The Health & Fitness category (`/health-fitness`, localized under every register
 - **Sleep Calculator** (`/sleep-calculator`) plans from a wake-up time or a bedtime using 4, 5, or 6 complete 90-minute cycles plus a 15-minute fall-asleep allowance. It shows suggested bedtimes or wake times, planned time in bed, and whether each falls on the previous, same, or next calendar day. It is a planning estimate, not medical advice.
 
 Both tools calculate locally with no uploads, accounts, or storage, and localize their results and day labels.
+
+### Fuel and Electricity Cost Calculators
+
+Two currency-neutral everyday cost calculators live under Calculators in every registered locale:
+
+- **Fuel Cost Calculator** (`/fuel-cost-calculator`) estimates trip fuel and cost from distance, efficiency in L/100 km, mpg (US), or mpg (UK), and a fuel price per liter, US gallon, or UK gallon. It converts through liters using exact definitions (`1 mile = 1.609344 km`, `1 US gallon = 3.785411784 L`, `1 UK gallon = 4.54609 L`).
+- **Electricity Cost Calculator** (`/electricity-cost-calculator`) estimates appliance energy use in kWh and running cost from power in watts or kilowatts, hours per day (0–24), number of days, and a rate per kWh.
+
+Both validate inputs inline, copy the result, keep all inputs in the browser, and make no regional price, tariff, or exchange-rate assumptions. Inputs and results are localized in every registered locale.
 
 ### Password Generator
 

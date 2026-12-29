@@ -439,6 +439,153 @@ export const zh: Dictionary = {
         },
       ],
     },
+    fuelCostCalculator: {
+      title: "燃油费用计算器 — AppKitX",
+      metaDescription:
+        "免费燃油费用计算器：根据行程距离、L/100 km 或美制/英制 mpg 以及任意货币的燃油价格，估算行程油耗和费用。",
+      name: "燃油费用计算器",
+      description:
+        "使用 L/100 km 或美制/英制 mpg 和任意货币的燃油价格，估算一次行程的油耗与费用。",
+      cardDescription: "根据距离、油耗和油价估算行程油耗与费用。",
+      keywords: [
+        "燃油费用",
+        "油耗计算器",
+        "油费计算",
+        "行程费用",
+        "汽油费用",
+        "mpg",
+        "l/100 km",
+        "燃油效率",
+        "油耗",
+        "油价",
+      ],
+      distanceLabel: "行程距离",
+      distanceHint: "行驶距离，可按公里或英里输入。",
+      efficiencyLabel: "燃油效率",
+      efficiencyHint: "选择与车辆一致的 L/100 km、美制 mpg 或英制 mpg。",
+      priceLabel: "燃油价格",
+      priceHint: "每升或每加仑的价格，可使用任意货币。",
+      distanceUnitLegend: "距离单位",
+      efficiencyUnitLegend: "燃油效率单位",
+      priceUnitLegend: "油价单位",
+      priceUnits: {
+        l: "每升",
+        galUS: "每美制加仑",
+        galUK: "每英制加仑",
+      },
+      costLabel: "预计燃油费用",
+      fuelUsedLabel: "所需燃油",
+      caption:
+        "{distance} {distanceUnit}，油耗 {efficiency} {efficiencyUnit}，需要 {volume} {volumeUnit}。",
+      copyText: "预计燃油费用：{cost}\n所需燃油：{volume} {volumeUnit}",
+      errors: {
+        distancePositive: "请输入大于 0 的距离。",
+        efficiencyPositive: "请输入大于 0 的燃油效率。",
+        priceNonNegative: "请输入大于或等于 0 的价格。",
+        overflow: "结果过大，无法显示。请尝试更小的数值。",
+      },
+      sections: [
+        {
+          heading: "使用方法",
+          paragraphs: [
+            "输入行程距离、燃油效率和燃油价格，选择对应单位，然后点击“计算”。计算器会显示所需燃油以及与输入价格相同货币下的预计费用，不会假定任何货币符号。若想估算家庭用电费用，请使用[电费计算器](/electricity-cost-calculator)。",
+          ],
+        },
+        {
+          heading: "公式与换算",
+          paragraphs: [
+            "使用 L/100 km 时，燃油升数 = 公里数 × L/100 km ÷ 100。使用 mpg 时，燃油量 = 英里数 ÷ mpg，美制 mpg 得到美制加仑，英制 mpg 得到英制加仑。计算器通过升统一换算，采用精确定义：1 英里 = 1.609344 公里，1 美制加仑 = 3.785411784 升，1 英制加仑 = 4.54609 升。",
+            "如果价格按美制或英制加仑计，燃油体积会先换算成该加仑单位，再乘以价格。当距离与燃油效率使用不同体系时（例如公里和 mpg），计算燃油前会把距离换算为英里。",
+          ],
+        },
+        {
+          heading: "计算示例",
+          paragraphs: [
+            "行驶 500 公里、油耗 6 L/100 km，耗油 500 × 6 ÷ 100 = 30 升。若每升 1.80，费用为 30 × 1.80 = 54。",
+            "行驶 100 英里、油耗 30 mpg（美制），耗油 100 ÷ 30 = 3.33 美制加仑。若每美制加仑 3.50，费用约为 11.67。",
+          ],
+        },
+        {
+          heading: "假设与边界情况",
+          items: [
+            "距离必须大于 0，燃油效率必须大于 0，价格可以为 0 或更大。无效输入会在字段旁显示错误，而不会自动猜测。",
+            "计算器不依赖特定货币：它只用燃油量乘以输入价格，不会查询汇率或地区油价。",
+            "油价、油耗和距离均来自您的输入，属于估算；驾驶习惯、交通、载重、天气和四舍五入都会影响实际油耗。",
+            "美制 mpg 使用美制液体加仑，英制 mpg 使用英制加仑；两者是不同单位，不能互换。",
+          ],
+        },
+      ],
+    },
+    electricityCostCalculator: {
+      title: "电费计算器 — AppKitX",
+      metaDescription:
+        "免费电费计算器：根据电器功率（瓦或千瓦）、每日使用小时数、天数和电价，估算耗电量（kWh）和运行费用。",
+      name: "电费计算器",
+      description:
+        "使用任意货币电价，估算电器在任意天数内的耗电量（kWh）和运行费用。",
+      cardDescription:
+        "根据功率、使用小时数和电价估算电器耗电量（kWh）与费用。",
+      keywords: [
+        "电费",
+        "电费计算器",
+        "用电费用",
+        "kwh 计算器",
+        "电器电费",
+        "电费账单",
+        "耗电量",
+        "功率费用",
+        "运行费用",
+      ],
+      powerLabel: "额定功率",
+      powerHint: "可在电器标签或说明书中查找瓦特或千瓦数。",
+      powerUnitLegend: "功率单位",
+      powerUnits: {
+        w: "瓦特（W）",
+        kw: "千瓦（kW）",
+      },
+      hoursLabel: "每日小时数",
+      hoursHint: "电器每天运行的时间，范围为 0 到 24。",
+      daysLabel: "天数",
+      daysHint: "例如 1 天、一个月 30 天或一年 365 天。",
+      rateLabel: "电价",
+      rateHint: "每 kWh 的价格，可使用任意货币；不会假定货币符号。",
+      costLabel: "预计电费",
+      energyUsedLabel: "耗电量",
+      caption:
+        "{power} {powerUnit}，每天 {hours} 小时，共 {days} 天，耗电 {energy} kWh。",
+      copyText: "预计电费：{cost}\n耗电量：{energy} kWh",
+      errors: {
+        powerPositive: "请输入大于 0 的功率。",
+        hoursRange: "请输入大于 0 且不超过 24 的每日小时数。",
+        daysPositive: "请输入大于 0 的天数。",
+        rateNonNegative: "请输入大于或等于 0 的电价。",
+        overflow: "结果过大，无法显示。请尝试更小的数值。",
+      },
+      sections: [
+        {
+          heading: "使用方法",
+          paragraphs: [
+            "输入电器功率、每天使用小时数、要计算的天数以及每 kWh 电价。点击“计算”查看耗电量（kWh）和与电价相同货币下的预计费用，不会假定货币符号。若想估算行车费用，请使用[燃油费用计算器](/fuel-cost-calculator)。",
+          ],
+        },
+        {
+          heading: "公式与示例",
+          paragraphs: [
+            "功率除以 1000 换算为千瓦。耗电量（kWh）= 千瓦 × 每日小时数 × 天数，费用 = 耗电量（kWh）× 每 kWh 电价。",
+            "100 W 的电器每天运行 10 小时、共 30 天，耗电 0.1 kW × 10 × 30 = 30 kWh。若每 kWh 0.20，费用为 6。2000 W 的电器每天运行 2 小时、共 30 天，耗电 2 kW × 2 × 30 = 120 kWh；若每 kWh 0.15，费用为 18。",
+          ],
+        },
+        {
+          heading: "假设与限制",
+          items: [
+            "功率必须大于 0，每日小时数必须大于 0 且不超过 24，天数必须大于 0，电价可以为 0 或更大。",
+            "额定功率通常表示最大功率。会间歇运行的电器（如取暖器、冰箱或空调）平均耗电可能更低；如需更准确的估算，请使用平均功率或插座式电量计。",
+            "计算器只使用单一电价和一台电器，不包含阶梯电价、分时电价、税费、固定费用或货币换算。",
+            "结果是根据输入得到的估算值，数据只保留在浏览器中；不会上传或存储任何内容。",
+          ],
+        },
+      ],
+    },
     tipCalculator: {
       title: "小费计算器 — AppKitX",
       metaDescription:

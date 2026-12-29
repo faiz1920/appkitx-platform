@@ -456,6 +456,161 @@ export const en: Dictionary = {
         },
       ],
     },
+    fuelCostCalculator: {
+      title: "Fuel Cost Calculator — AppKitX",
+      metaDescription:
+        "Free fuel cost calculator: estimate trip fuel and cost from distance, L/100 km or mpg (US/UK), and a fuel price in any currency. Runs in your browser.",
+      name: "Fuel Cost Calculator",
+      description:
+        "Estimate how much fuel a trip uses and what it costs, using L/100 km or US/UK mpg and a fuel price in any currency.",
+      cardDescription:
+        "Estimate trip fuel use and cost from distance, efficiency, and fuel price.",
+      keywords: [
+        "fuel cost",
+        "fuel cost calculator",
+        "fuel calculator",
+        "trip cost",
+        "gas cost",
+        "petrol cost",
+        "mpg",
+        "l/100 km",
+        "fuel efficiency",
+        "fuel consumption",
+        "fuel price",
+      ],
+      distanceLabel: "Trip distance",
+      distanceHint: "How far you travel, in kilometers or miles.",
+      efficiencyLabel: "Fuel efficiency",
+      efficiencyHint:
+        "Use L/100 km, US mpg, or UK mpg — whichever matches your car.",
+      priceLabel: "Fuel price",
+      priceHint: "Price per liter or gallon in any currency.",
+      distanceUnitLegend: "Distance unit",
+      efficiencyUnitLegend: "Efficiency unit",
+      priceUnitLegend: "Fuel price unit",
+      priceUnits: {
+        l: "Per liter",
+        galUS: "Per US gallon",
+        galUK: "Per UK gallon",
+      },
+      costLabel: "Estimated fuel cost",
+      fuelUsedLabel: "Fuel needed",
+      caption:
+        "{distance} {distanceUnit} at {efficiency} {efficiencyUnit} uses {volume} {volumeUnit}.",
+      copyText:
+        "Estimated fuel cost: {cost}\nFuel needed: {volume} {volumeUnit}",
+      errors: {
+        distancePositive: "Enter a distance greater than 0.",
+        efficiencyPositive: "Enter a fuel efficiency greater than 0.",
+        priceNonNegative: "Enter a price of 0 or more.",
+        overflow: "The result is too large to display. Try smaller values.",
+      },
+      sections: [
+        {
+          heading: "How it works",
+          paragraphs: [
+            "Enter the trip distance, fuel efficiency, and fuel price, then choose the matching units and select Calculate. The calculator shows the fuel needed and the estimated cost in the same currency as the price you entered; no currency symbol is assumed. For home energy use, try the [electricity cost calculator](/electricity-cost-calculator).",
+          ],
+        },
+        {
+          heading: "Formulas and conversions",
+          paragraphs: [
+            "For L/100 km, fuel in liters is distance in km × L/100 km ÷ 100. For mpg, fuel is distance in miles ÷ mpg, giving US gallons for mpg (US) or UK gallons for mpg (UK). The calculator converts everything through liters using exact definitions: 1 mile = 1.609344 km, 1 US gallon = 3.785411784 L, and 1 UK gallon = 4.54609 L.",
+            "If the price is per US or UK gallon, the fuel volume is converted to that gallon before multiplying by the price. When distance and efficiency use different systems, such as kilometers and mpg, the distance is converted to miles for the fuel calculation.",
+          ],
+        },
+        {
+          heading: "Worked examples",
+          paragraphs: [
+            "A 500 km trip at 6 L/100 km uses 500 × 6 ÷ 100 = 30 L. At 1.80 per liter, the cost is 30 × 1.80 = 54.",
+            "A 100 mile trip at 30 mpg (US) uses 100 ÷ 30 = 3.33 US gal. At 3.50 per US gallon, the cost is about 11.67.",
+          ],
+        },
+        {
+          heading: "Assumptions and edge cases",
+          items: [
+            "Distance must be greater than 0, efficiency must be greater than 0, and price can be 0 or more. Invalid values show an inline error instead of being guessed.",
+            "The calculator is currency-neutral: it multiplies the fuel volume by the number you enter and never looks up exchange rates or regional fuel prices.",
+            "Fuel prices, efficiency, and distance are estimates from your inputs; driving style, traffic, load, weather, and rounding can change real fuel use.",
+            "mpg (US) uses the US liquid gallon; mpg (UK) uses the imperial gallon. They are different units, not interchangeable.",
+          ],
+        },
+      ],
+    },
+    electricityCostCalculator: {
+      title: "Electricity Cost Calculator — AppKitX",
+      metaDescription:
+        "Free electricity cost calculator: estimate energy use in kWh and running cost from appliance watts or kilowatts, hours per day, days, and your electricity rate.",
+      name: "Electricity Cost Calculator",
+      description:
+        "Estimate how much electricity an appliance uses in kWh and what it costs over any number of days, using your own rate in any currency.",
+      cardDescription:
+        "Estimate appliance energy use in kWh and running cost from watts, hours, and your rate.",
+      keywords: [
+        "electricity cost",
+        "electricity cost calculator",
+        "energy cost",
+        "kwh calculator",
+        "appliance cost",
+        "power cost",
+        "electric bill",
+        "electricity bill",
+        "electricity usage",
+        "wattage cost",
+        "running cost",
+      ],
+      powerLabel: "Power rating",
+      powerHint:
+        "Find watts or kilowatts on the appliance label or in its manual.",
+      powerUnitLegend: "Power unit",
+      powerUnits: {
+        w: "Watts (W)",
+        kw: "Kilowatts (kW)",
+      },
+      hoursLabel: "Hours per day",
+      hoursHint: "How long the appliance runs each day, from 0 to 24.",
+      daysLabel: "Number of days",
+      daysHint:
+        "For example, 1 day, 30 days for a month, or 365 days for a year.",
+      rateLabel: "Electricity rate",
+      rateHint: "Price per kWh in any currency; no currency symbol is assumed.",
+      costLabel: "Estimated electricity cost",
+      energyUsedLabel: "Energy used",
+      caption:
+        "{power} {powerUnit} for {hours} hours per day over {days} days uses {energy} kWh.",
+      copyText: "Estimated electricity cost: {cost}\nEnergy used: {energy} kWh",
+      errors: {
+        powerPositive: "Enter a power rating greater than 0.",
+        hoursRange: "Enter hours per day greater than 0 and no more than 24.",
+        daysPositive: "Enter a number of days greater than 0.",
+        rateNonNegative: "Enter a rate of 0 or more.",
+        overflow: "The result is too large to display. Try smaller values.",
+      },
+      sections: [
+        {
+          heading: "How it works",
+          paragraphs: [
+            "Enter the appliance power, how many hours it runs per day, how many days you want to measure, and your electricity rate per kWh. Select Calculate to see the energy used in kWh and the estimated running cost in the same currency as the rate; no currency symbol is assumed. For driving costs, use the [fuel cost calculator](/fuel-cost-calculator).",
+          ],
+        },
+        {
+          heading: "Formula and examples",
+          paragraphs: [
+            "Power is converted to kilowatts by dividing watts by 1000. Energy in kWh is kilowatts × hours per day × days, and cost is energy in kWh × price per kWh.",
+            "A 100 W appliance running 10 hours per day for 30 days uses 0.1 kW × 10 × 30 = 30 kWh. At 0.20 per kWh, the cost is 6. A 2000 W appliance for 2 hours per day over 30 days uses 2 kW × 2 × 30 = 120 kWh; at 0.15 per kWh, the cost is 18.",
+          ],
+        },
+        {
+          heading: "Assumptions and limits",
+          items: [
+            "Power must be greater than 0, hours per day must be greater than 0 and no more than 24, days must be greater than 0, and rate can be 0 or more.",
+            "The power rating is usually the maximum draw. Appliances that cycle, such as heaters, fridges, or air conditioners, may use less on average; use an average wattage or a plug-in meter for a better estimate.",
+            "The calculator uses one flat rate and one appliance. It does not include tiered pricing, time-of-use rates, taxes, standing charges, or currency conversion.",
+            "Results are estimates from your inputs and stay in your browser; nothing is uploaded or stored.",
+          ],
+        },
+      ],
+    },
     tipCalculator: {
       title: "Tip Calculator — AppKitX",
       metaDescription:

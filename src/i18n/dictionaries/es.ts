@@ -474,6 +474,162 @@ export const es: Dictionary = {
         },
       ],
     },
+    fuelCostCalculator: {
+      title: "Calculadora de coste de combustible — AppKitX",
+      metaDescription:
+        "Calculadora gratuita de coste de combustible: estima el consumo y el coste del viaje a partir de la distancia, L/100 km o mpg (EE. UU./RU) y un precio en cualquier moneda.",
+      name: "Calculadora de coste de combustible",
+      description:
+        "Estima cuánto combustible consume un viaje y cuánto cuesta, usando L/100 km o mpg de EE. UU./RU y un precio en cualquier moneda.",
+      cardDescription:
+        "Estima el consumo y el coste del viaje según distancia, eficiencia y precio.",
+      keywords: [
+        "coste de combustible",
+        "calculadora de combustible",
+        "gasto de gasolina",
+        "coste del viaje",
+        "consumo de combustible",
+        "mpg",
+        "l/100 km",
+        "eficiencia de combustible",
+        "precio del combustible",
+      ],
+      distanceLabel: "Distancia del viaje",
+      distanceHint: "Cuánto recorres, en kilómetros o millas.",
+      efficiencyLabel: "Eficiencia de combustible",
+      efficiencyHint:
+        "Usa L/100 km, mpg de EE. UU. o mpg del RU, según tu coche.",
+      priceLabel: "Precio del combustible",
+      priceHint: "Precio por litro o galón en cualquier moneda.",
+      distanceUnitLegend: "Unidad de distancia",
+      efficiencyUnitLegend: "Unidad de eficiencia",
+      priceUnitLegend: "Unidad del precio",
+      priceUnits: {
+        l: "Por litro",
+        galUS: "Por galón de EE. UU.",
+        galUK: "Por galón del RU",
+      },
+      costLabel: "Coste estimado del combustible",
+      fuelUsedLabel: "Combustible necesario",
+      caption:
+        "Un trayecto de {distance} {distanceUnit} a {efficiency} {efficiencyUnit} usa {volume} {volumeUnit}.",
+      copyText:
+        "Coste estimado del combustible: {cost}\nCombustible necesario: {volume} {volumeUnit}",
+      errors: {
+        distancePositive: "Introduce una distancia mayor que 0.",
+        efficiencyPositive:
+          "Introduce una eficiencia de combustible mayor que 0.",
+        priceNonNegative: "Introduce un precio de 0 o más.",
+        overflow:
+          "El resultado es demasiado grande para mostrarse. Prueba valores más pequeños.",
+      },
+      sections: [
+        {
+          heading: "Cómo funciona",
+          paragraphs: [
+            "Introduce la distancia del viaje, la eficiencia de combustible y el precio, elige las unidades correspondientes y pulsa Calcular. La calculadora muestra el combustible necesario y el coste estimado en la misma moneda que el precio introducido; no presupone ningún símbolo de moneda. Para la energía del hogar, prueba la [calculadora de coste de electricidad](/electricity-cost-calculator).",
+          ],
+        },
+        {
+          heading: "Fórmulas y conversiones",
+          paragraphs: [
+            "Con L/100 km, el combustible en litros es distancia en km × L/100 km ÷ 100. Con mpg, el combustible es distancia en millas ÷ mpg: galones de EE. UU. para mpg (EE. UU.) o galones del RU para mpg (RU). La calculadora convierte todo mediante litros con definiciones exactas: 1 milla = 1,609344 km, 1 galón de EE. UU. = 3,785411784 L y 1 galón del RU = 4,54609 L.",
+            "Si el precio es por galón de EE. UU. o del RU, el volumen se convierte a ese galón antes de multiplicarlo por el precio. Cuando la distancia y la eficiencia usan sistemas distintos, como kilómetros y mpg, la distancia se convierte a millas para calcular el combustible.",
+          ],
+        },
+        {
+          heading: "Ejemplos resueltos",
+          paragraphs: [
+            "Un viaje de 500 km a 6 L/100 km usa 500 × 6 ÷ 100 = 30 L. A 1,80 por litro, el coste es 30 × 1,80 = 54.",
+            "Un viaje de 100 millas a 30 mpg (EE. UU.) usa 100 ÷ 30 = 3,33 galones de EE. UU. A 3,50 por galón de EE. UU., el coste es aproximadamente 11,67.",
+          ],
+        },
+        {
+          heading: "Supuestos y casos límite",
+          items: [
+            "La distancia debe ser mayor que 0, la eficiencia mayor que 0 y el precio puede ser 0 o más. Los valores no válidos muestran un error junto al campo en lugar de adivinarse.",
+            "La calculadora no depende de una moneda: multiplica el volumen de combustible por el número introducido y nunca consulta tipos de cambio ni precios regionales.",
+            "Los precios, la eficiencia y la distancia son estimaciones basadas en tus datos; la conducción, el tráfico, la carga, el clima y el redondeo pueden cambiar el consumo real.",
+            "mpg (EE. UU.) usa el galón líquido estadounidense; mpg (RU) usa el galón imperial. Son unidades distintas y no intercambiables.",
+          ],
+        },
+      ],
+    },
+    electricityCostCalculator: {
+      title: "Calculadora de coste de electricidad — AppKitX",
+      metaDescription:
+        "Calculadora gratuita de coste de electricidad: estima el consumo en kWh y el coste de un electrodoméstico a partir de vatios o kilovatios, horas al día, días y tu tarifa.",
+      name: "Calculadora de coste de electricidad",
+      description:
+        "Estima cuánta electricidad consume un electrodoméstico en kWh y cuánto cuesta durante cualquier número de días, con tu propia tarifa en cualquier moneda.",
+      cardDescription:
+        "Estima el consumo en kWh y el coste de un electrodoméstico según vatios, horas y tarifa.",
+      keywords: [
+        "coste de electricidad",
+        "calculadora de electricidad",
+        "coste energético",
+        "calculadora kwh",
+        "coste de electrodomésticos",
+        "factura de luz",
+        "consumo eléctrico",
+        "coste de potencia",
+        "coste de funcionamiento",
+      ],
+      powerLabel: "Potencia",
+      powerHint:
+        "Busca los vatios o kilovatios en la etiqueta del aparato o en su manual.",
+      powerUnitLegend: "Unidad de potencia",
+      powerUnits: {
+        w: "Vatios (W)",
+        kw: "Kilovatios (kW)",
+      },
+      hoursLabel: "Horas al día",
+      hoursHint: "Cuánto tiempo funciona el aparato cada día, de 0 a 24.",
+      daysLabel: "Número de días",
+      daysHint:
+        "Por ejemplo, 1 día, 30 días para un mes o 365 días para un año.",
+      rateLabel: "Tarifa eléctrica",
+      rateHint:
+        "Precio por kWh en cualquier moneda; no se presupone ningún símbolo de moneda.",
+      costLabel: "Coste estimado de electricidad",
+      energyUsedLabel: "Energía consumida",
+      caption:
+        "{power} {powerUnit} durante {hours} horas al día por {days} días usa {energy} kWh.",
+      copyText:
+        "Coste estimado de electricidad: {cost}\nEnergía consumida: {energy} kWh",
+      errors: {
+        powerPositive: "Introduce una potencia mayor que 0.",
+        hoursRange: "Introduce horas al día mayores que 0 y no más de 24.",
+        daysPositive: "Introduce un número de días mayor que 0.",
+        rateNonNegative: "Introduce una tarifa de 0 o más.",
+        overflow:
+          "El resultado es demasiado grande para mostrarse. Prueba valores más pequeños.",
+      },
+      sections: [
+        {
+          heading: "Cómo funciona",
+          paragraphs: [
+            "Introduce la potencia del aparato, cuántas horas funciona al día, cuántos días quieres medir y tu tarifa por kWh. Pulsa Calcular para ver la energía consumida en kWh y el coste estimado en la misma moneda que la tarifa; no se presupone ningún símbolo de moneda. Para el coste de conducir, usa la [calculadora de coste de combustible](/fuel-cost-calculator).",
+          ],
+        },
+        {
+          heading: "Fórmula y ejemplos",
+          paragraphs: [
+            "La potencia se convierte a kilovatios dividiendo los vatios entre 1000. La energía en kWh es kilovatios × horas al día × días, y el coste es energía en kWh × precio por kWh.",
+            "Un aparato de 100 W que funciona 10 horas al día durante 30 días consume 0,1 kW × 10 × 30 = 30 kWh. A 0,20 por kWh, el coste es 6. Un aparato de 2000 W durante 2 horas al día y 30 días consume 2 kW × 2 × 30 = 120 kWh; a 0,15 por kWh, el coste es 18.",
+          ],
+        },
+        {
+          heading: "Supuestos y límites",
+          items: [
+            "La potencia debe ser mayor que 0, las horas al día mayores que 0 y no más de 24, los días mayores que 0 y la tarifa puede ser 0 o más.",
+            "La potencia nominal suele ser el consumo máximo. Los aparatos que funcionan por ciclos, como calefactores, frigoríficos o aires acondicionados, pueden consumir menos de media; usa una potencia media o un medidor de enchufe para una mejor estimación.",
+            "La calculadora usa una tarifa plana y un solo aparato. No incluye precios por tramos, tarifas por horas, impuestos, cargos fijos ni conversión de moneda.",
+            "Los resultados son estimaciones basadas en tus datos y se quedan en tu navegador; nada se sube ni se guarda.",
+          ],
+        },
+      ],
+    },
     tipCalculator: {
       title: "Calculadora de propinas — AppKitX",
       metaDescription:
